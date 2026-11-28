@@ -6,6 +6,17 @@
   var STORE_PHONES = "021-77341312 | 09125183142";
   var LOGO_SRC = "./1760785858698.jpg";
 
+  var WEIGHT_OPTIONS = [
+    "0.5 کیلو (نیم کیلو)",
+    "1 کیلو",
+    "1.5 کیلو",
+    "2 کیلو",
+    "2.5 کیلو",
+    "3 کیلو",
+    "4 کیلو",
+    "5 کیلو"
+  ];
+
   var GRIND_OPTIONS = [
     "",
     "دانه کامل",
@@ -33,20 +44,41 @@
     }
   }
 
+  function isUnitOnlyItem(name, id) {
+    var hay = (String(name || "") + " " + String(id || "")).toLowerCase();
+    return (
+      hay.indexOf("مشاوره") !== -1 ||
+      hay.indexOf("consult") !== -1 ||
+      hay.indexOf("سرو") !== -1 ||
+      hay.indexOf("لیوان") !== -1 ||
+      hay.indexOf("تک") !== -1
+    );
+  }
+
   function normalizeItems(list) {
     if (!Array.isArray(list)) return [];
     var out = [];
     for (var i = 0; i < list.length; i++) {
       var row = list[i];
       if (!row || !row.name) continue;
+      var unitOnly = Boolean(row.unitOnly) || isUnitOnlyItem(row.name, row.id);
       var qty = parseInt(row.qty, 10);
-      if (!qty || qty <= 0) continue;
-      var grind = row.grind ? String(row.grind).trim() : "";
+      if (!qty || qty <= 0) qty = 1;
+
+      var weightVal = row.weight ? String(row.weight).trim() : "";
+      if (!unitOnly && !weightVal) {
+        weightVal = "0.5 کیلو (نیم کیلو)";
+      }
+
+      var grindVal = row.grind ? String(row.grind).trim() : "";
+
       out.push({
         id: String(row.id || ("item-" + i + "-" + row.name)),
         name: String(row.name).trim(),
+        unitOnly: unitOnly,
         qty: qty,
-        grind: grind
+        weight: weightVal,
+        grind: grindVal
       });
     }
     return out;
@@ -84,11 +116,14 @@
   }
 
   function getTotalCount() {
-    var total = 0;
-    for (var i = 0; i < state.items.length; i++) {
-      total += (parseInt(state.items[i].qty, 10) || 0);
+    return state.items.length;
+  }
+
+  function getItemAmountLabel(item) {
+    if (item.unitOnly) {
+      return (parseInt(item.qty, 10) || 1) + " عدد";
     }
-    return total;
+    return item.weight || "0.5 کیلو (نیم کیلو)";
   }
 
   function getTodayFaDate() {
@@ -108,11 +143,11 @@
   }
 
   function formatItemLine(item, index) {
-    var base = (index + 1) + ". " + item.name + " (تعداد: " + item.qty + ")";
+    var line = (index + 1) + ". " + item.name + " [" + getItemAmountLabel(item) + "]";
     if (item.grind) {
-      base += " — آسیاب: " + item.grind;
+      line += " — آسیاب: " + item.grind;
     }
-    return base;
+    return line;
   }
 
   function buildOrderText() {
@@ -139,7 +174,7 @@
     }
 
     lines.push(sep);
-    lines.push("اقلام سفارش (همراه با نوع آسیاب هر قلم):");
+    lines.push("اقلام سفارش (وزن / مقدار و نوع آسیاب هر قلم):");
     lines.push(sep);
 
     if (!state.items.length) {
@@ -151,7 +186,7 @@
     }
 
     lines.push(sep);
-    lines.push("جمع کل تعداد اقلام: " + getTotalCount());
+    lines.push("تعداد ردیف اقلام: " + state.items.length);
 
     if (state.note && state.note.trim()) {
       lines.push("📝 توضیحات: " + state.note.trim());
@@ -179,13 +214,15 @@
       ".sc-item{background:#faf3e8;border:1px solid #e7d2b2;border-radius:14px;padding:9px 11px;margin-bottom:8px;box-shadow:0 2px 7px rgba(43,20,9,0.03);}",
       ".sc-item-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}",
       ".sc-item-name{font-weight:bold;font-size:12px;color:#26130a;flex:1;min-width:0;text-align:right;}",
-      ".sc-item-grind-row{margin-top:7px;}",
-      ".sc-grind-select{width:100%;box-sizing:border-box;border:1px solid #dfc39c;background:#fffdf9;color:#4a3728;border-radius:9px;padding:5px 8px;font-size:11px;font-family:Tahoma,sans-serif;}",
-      ".sc-grind-select:focus{outline:none;border-color:#c9731b;}",
+      ".sc-remove-btn{border:1px solid #f2c4c4;background:#fff5f5;color:#991b1b;border-radius:8px;padding:3px 8px;font-size:10.5px;font-weight:bold;cursor:pointer;font-family:Tahoma,sans-serif;flex-shrink:0;}",
+      ".sc-item-controls{display:grid;grid-template-columns:1fr;gap:6px;margin-top:7px;}",
+      ".sc-item-controls.has-grind{grid-template-columns:1fr 1fr;}",
+      ".sc-select{width:100%;box-sizing:border-box;border:1px solid #dfc39c;background:#fffdf9;color:#4a3728;border-radius:9px;padding:6px 8px;font-size:11px;font-family:Tahoma,sans-serif;}",
+      ".sc-select:focus{outline:none;border-color:#c9731b;}",
       ".sc-qty-box{display:flex;align-items:center;gap:6px;flex-shrink:0;}",
       ".sc-qty-btn{width:26px;height:26px;border:1px solid #d5b282;background:#fffdf9;color:#2b1409;border-radius:8px;font-weight:bold;font-size:13px;cursor:pointer;font-family:Tahoma,sans-serif;line-height:1;}",
       ".sc-qty-btn:active{background:#f5e6cf;}",
-      ".sc-qty-val{min-width:18px;text-align:center;font-weight:bold;font-size:12px;color:#2b1409;}",
+      ".sc-qty-val{min-width:22px;text-align:center;font-weight:bold;font-size:11.5px;color:#2b1409;}",
       ".sc-field{width:100%;box-sizing:border-box;border:1px solid #dfc39c;background:#fffdf9;color:#26130a;border-radius:11px;padding:8px 10px;margin-bottom:8px;font-size:11.5px;font-family:Tahoma,sans-serif;}",
       ".sc-field:focus{outline:none;border-color:#c9731b;box-shadow:0 0 0 3px rgba(201,115,27,0.12);}",
       ".sc-actions{display:grid;grid-template-columns:1.25fr 1fr auto;gap:7px;margin-top:8px;}",
@@ -264,8 +301,8 @@
   }
 
   function drawInvoiceCanvas(logoImg) {
-    var rows = state.items.length ? state.items : [{ name: "موردی ثبت نشده است", qty: 0, grind: "" }];
-    var rowH = 52;
+    var rows = state.items.length ? state.items : [{ name: "موردی ثبت نشده است", qty: 0, weight: "", grind: "", unitOnly: true }];
+    var rowH = 54;
     var extraMeta = 0;
     if (state.customerName && state.customerName.trim()) extraMeta += 24;
     if (state.customerContact && state.customerContact.trim()) extraMeta += 24;
@@ -370,7 +407,7 @@
     ctx.fillText("ردیف", width - 44, tableTop + 25);
     ctx.fillText("نام کالا / نوع آسیاب", width - 125, tableTop + 25);
     ctx.textAlign = "center";
-    ctx.fillText("تعداد", xLeft + 75, tableTop + 25);
+    ctx.fillText("وزن / مقدار", xLeft + 105, tableTop + 25);
 
     for (var i = 0; i < rows.length; i++) {
       var ry = tableTop + 40 + i * rowH;
@@ -383,24 +420,24 @@
       ctx.textAlign = "right";
       ctx.fillStyle = "#26130a";
       ctx.font = "bold 13.5px Tahoma, sans-serif";
-      ctx.fillText(String(i + 1), width - 58, ry + 22);
-      ctx.fillText(rows[i].name, width - 125, ry + 21);
+      ctx.fillText(String(i + 1), width - 58, ry + 23);
+      ctx.fillText(rows[i].name, width - 125, ry + 22);
 
       ctx.fillStyle = "#6f5640";
       ctx.font = "11.5px Tahoma, sans-serif";
-      ctx.fillText(rows[i].grind ? ("آسیاب: " + rows[i].grind) : "آسیاب: مشخص نشده", width - 125, ry + 41);
+      ctx.fillText(rows[i].grind ? ("آسیاب: " + rows[i].grind) : "آسیاب: مشخص نشده", width - 125, ry + 42);
 
       ctx.textAlign = "center";
       ctx.fillStyle = "#26130a";
-      ctx.font = "bold 13.5px Tahoma, sans-serif";
-      ctx.fillText(String(rows[i].qty), xLeft + 75, ry + 31);
+      ctx.font = "bold 12.5px Tahoma, sans-serif";
+      ctx.fillText(rows[i].qty === 0 ? "-" : getItemAmountLabel(rows[i]), xLeft + 105, ry + 32);
     }
 
     var footY = tableTop + tableH + 26;
     ctx.textAlign = "right";
     ctx.fillStyle = "#26130a";
     ctx.font = "bold 14px Tahoma, sans-serif";
-    ctx.fillText("جمع کل تعداد اقلام: " + getTotalCount(), width - 44, footY);
+    ctx.fillText("تعداد ردیف اقلام: " + state.items.length, width - 44, footY);
 
     ctx.fillStyle = "#6f5640";
     ctx.font = "12px Tahoma, sans-serif";
@@ -432,12 +469,22 @@
     tempImg.src = LOGO_SRC;
   }
 
+  function buildWeightOptionsHtml(selectedVal) {
+    var html = "";
+    for (var i = 0; i < WEIGHT_OPTIONS.length; i++) {
+      var w = WEIGHT_OPTIONS[i];
+      var sel = w === selectedVal ? ' selected="selected"' : "";
+      html += '<option value="' + escapeHtml(w) + '"' + sel + '>' + escapeHtml("وزن: " + w) + '</option>';
+    }
+    return html;
+  }
+
   function buildGrindOptionsHtml(selectedVal) {
     var html = "";
     for (var i = 0; i < GRIND_OPTIONS.length; i++) {
       var opt = GRIND_OPTIONS[i];
       var sel = opt === selectedVal ? ' selected="selected"' : "";
-      var label = opt ? ("نوع آسیاب این قلم: " + opt) : "نوع آسیاب این قلم (اختیاری)";
+      var label = opt ? ("آسیاب: " + opt) : "نوع آسیاب (اختیاری)";
       html += '<option value="' + escapeHtml(opt) + '"' + sel + '>' + escapeHtml(label) + '</option>';
     }
     return html;
@@ -603,20 +650,43 @@
     var html = "";
     for (var i = 0; i < state.items.length; i++) {
       var it = state.items[i];
+      var showGrind = !it.unitOnly;
+
+      var amountHtml = "";
+      if (it.unitOnly) {
+        amountHtml = [
+          '<div class="sc-qty-box">',
+          '  <button type="button" class="sc-qty-btn" data-sc-idx="' + i + '" data-sc-delta="-1" aria-label="کم کردن">-</button>',
+          '  <span class="sc-qty-val">' + it.qty + '</span>',
+          '  <button type="button" class="sc-qty-btn" data-sc-idx="' + i + '" data-sc-delta="1" aria-label="زیاد کردن">+</button>',
+          '</div>'
+        ].join("");
+      } else {
+        amountHtml = [
+          '<select class="sc-select" data-sc-weight-idx="' + i + '" aria-label="وزن ' + escapeHtml(it.name) + '">',
+          buildWeightOptionsHtml(it.weight),
+          '</select>'
+        ].join("");
+      }
+
+      var controlsClass = showGrind ? "sc-item-controls has-grind" : "sc-item-controls";
+      var controlsInner = amountHtml;
+      if (showGrind) {
+        controlsInner += [
+          '<select class="sc-select" data-sc-grind-idx="' + i + '" aria-label="نوع آسیاب ' + escapeHtml(it.name) + '">',
+          buildGrindOptionsHtml(it.grind),
+          '</select>'
+        ].join("");
+      }
+
       html += [
         '<div class="sc-item">',
         '  <div class="sc-item-top">',
         '    <span class="sc-item-name">' + escapeHtml(it.name) + '</span>',
-        '    <div class="sc-qty-box">',
-        '      <button type="button" class="sc-qty-btn" data-sc-idx="' + i + '" data-sc-delta="-1" aria-label="کم کردن">-</button>',
-        '      <span class="sc-qty-val">' + it.qty + '</span>',
-        '      <button type="button" class="sc-qty-btn" data-sc-idx="' + i + '" data-sc-delta="1" aria-label="زیاد کردن">+</button>',
-        '    </div>',
+        '    <button type="button" class="sc-remove-btn" data-sc-remove-idx="' + i + '">حذف</button>',
         '  </div>',
-        '  <div class="sc-item-grind-row">',
-        '    <select class="sc-grind-select" data-sc-grind-idx="' + i + '" aria-label="نوع آسیاب ' + escapeHtml(it.name) + '">',
-        buildGrindOptionsHtml(it.grind),
-        '    </select>',
+        '  <div class="' + controlsClass + '">',
+        controlsInner,
         '  </div>',
         '</div>'
       ].join("");
@@ -632,7 +702,29 @@
       });
     }
 
-    var grindSelects = container.querySelectorAll(".sc-grind-select");
+    var removeBtns = container.querySelectorAll(".sc-remove-btn");
+    for (var r = 0; r < removeBtns.length; r++) {
+      removeBtns[r].addEventListener("click", function () {
+        var idx = parseInt(this.getAttribute("data-sc-remove-idx"), 10);
+        if (!state.items[idx]) return;
+        state.items.splice(idx, 1);
+        saveState();
+        syncAllUI();
+      });
+    }
+
+    var weightSelects = container.querySelectorAll("[data-sc-weight-idx]");
+    for (var w = 0; w < weightSelects.length; w++) {
+      weightSelects[w].addEventListener("change", function () {
+        var idx = parseInt(this.getAttribute("data-sc-weight-idx"), 10);
+        if (!state.items[idx]) return;
+        state.items[idx].weight = String(this.value || "0.5 کیلو (نیم کیلو)").trim();
+        saveState();
+        updateBaleLink();
+      });
+    }
+
+    var grindSelects = container.querySelectorAll("[data-sc-grind-idx]");
     for (var g = 0; g < grindSelects.length; g++) {
       grindSelects[g].addEventListener("change", function () {
         var idx = parseInt(this.getAttribute("data-sc-grind-idx"), 10);
@@ -656,6 +748,7 @@
     var cleanName = String(name || "").trim();
     if (!cleanName) return;
     var cleanId = String(id || "").trim();
+    var unitOnly = isUnitOnlyItem(cleanName, cleanId);
 
     var found = null;
     for (var i = 0; i < state.items.length; i++) {
@@ -666,12 +759,21 @@
     }
 
     if (found) {
-      found.qty = (parseInt(found.qty, 10) || 0) + 1;
+      if (found.unitOnly) {
+        found.qty = (parseInt(found.qty, 10) || 0) + 1;
+      } else {
+        var curIdx = WEIGHT_OPTIONS.indexOf(found.weight);
+        if (curIdx !== -1 && curIdx < WEIGHT_OPTIONS.length - 1) {
+          found.weight = WEIGHT_OPTIONS[curIdx + 1];
+        }
+      }
     } else {
       state.items.push({
         id: cleanId || ("item-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6)),
         name: cleanName,
+        unitOnly: unitOnly,
         qty: 1,
+        weight: unitOnly ? "" : "0.5 کیلو (نیم کیلو)",
         grind: ""
       });
     }
