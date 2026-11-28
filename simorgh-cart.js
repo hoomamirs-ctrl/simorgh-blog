@@ -1,11 +1,15 @@
 (function () {
   var STORAGE_KEY = "simorgh_user_invoice_items_v2";
   var BALE_HANDLE = "simorgh_coffee";
-  var STORE_LABEL = "کلبه چای و قهوه سیمرغ (تهرانپارس)";
+  var STORE_NAME = "کلبه چای و قهوه سیمرغ";
+  var STORE_ADDR = "تهران، تهرانپارس، خیابان جشنواره، روبروی بهزیستی، پلاک ۴۸";
+  var STORE_PHONES = "021-77341312 | 09125183142";
+  var LOGO_SRC = "./1760785858698.jpg";
 
   var state = {
     items: [],
     customerName: "",
+    customerContact: "",
     deliveryType: "",
     grindType: "",
     note: ""
@@ -49,6 +53,7 @@
       } else if (parsed && typeof parsed === "object") {
         state.items = normalizeItems(parsed.items || []);
         state.customerName = String(parsed.customerName || "");
+        state.customerContact = String(parsed.customerContact || "");
         state.deliveryType = String(parsed.deliveryType || "");
         state.grindType = String(parsed.grindType || "");
         state.note = String(parsed.note || "");
@@ -75,6 +80,14 @@
     return total;
   }
 
+  function getTodayFaDate() {
+    try {
+      return new Date().toLocaleDateString("fa-IR");
+    } catch (e) {
+      return "";
+    }
+  }
+
   function escapeHtml(str) {
     return String(str || "")
       .replace(/&/g, "&amp;")
@@ -84,26 +97,50 @@
   }
 
   function buildOrderText() {
-    var lines = ["سفارش " + STORE_LABEL + ":"];
+    var sep = "────────────────────";
+    var lines = [
+      "🧾 صورتحساب سفارش — " + STORE_NAME,
+      "📍 " + STORE_ADDR,
+      "📞 " + STORE_PHONES
+    ];
+
+    var todayStr = getTodayFaDate();
+    if (todayStr) {
+      lines.push("🗓 تاریخ: " + todayStr);
+    }
+
+    if (state.customerName && state.customerName.trim()) {
+      lines.push("👤 خریدار: " + state.customerName.trim());
+    }
+    if (state.customerContact && state.customerContact.trim()) {
+      lines.push("📱 تماس / آدرس: " + state.customerContact.trim());
+    }
+
+    lines.push(sep);
+    lines.push("ردیف | نام کالا / خدمات | تعداد");
+    lines.push(sep);
+
     if (!state.items.length) {
       lines.push("• هنوز موردی به فاکتور اضافه نشده است.");
     } else {
       for (var i = 0; i < state.items.length; i++) {
-        lines.push("• " + state.items[i].name + " — تعداد: " + state.items[i].qty);
+        lines.push((i + 1) + ". " + state.items[i].name + "  —  تعداد: " + state.items[i].qty);
       }
     }
-    if (state.customerName && state.customerName.trim()) {
-      lines.push("نام مشتری: " + state.customerName.trim());
-    }
+
+    lines.push(sep);
+    lines.push("جمع تعداد اقلام: " + getTotalCount());
+
     if (state.deliveryType && state.deliveryType.trim()) {
-      lines.push("نوع تحویل: " + state.deliveryType.trim());
+      lines.push("🚚 نوع تحویل: " + state.deliveryType.trim());
     }
     if (state.grindType && state.grindType.trim()) {
-      lines.push("نوع آسیاب: " + state.grindType.trim());
+      lines.push("⚙️ نوع آسیاب: " + state.grindType.trim());
     }
     if (state.note && state.note.trim()) {
-      lines.push("توضیحات: " + state.note.trim());
+      lines.push("📝 توضیحات: " + state.note.trim());
     }
+
     return lines.join("\n");
   }
 
@@ -133,11 +170,21 @@
       ".sc-field:focus{outline:none;border-color:#c9731b;box-shadow:0 0 0 3px rgba(201,115,27,0.12);}",
       ".sc-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:8px;}",
       ".sc-grid-2 .sc-field{margin-bottom:0;}",
-      ".sc-actions{display:grid;grid-template-columns:1.25fr 1fr auto;gap:7px;margin-top:10px;}",
+      ".sc-actions{display:grid;grid-template-columns:1.25fr 1fr auto;gap:7px;margin-top:8px;}",
+      ".sc-img-row{margin-top:7px;}",
+      ".sc-img-btn{width:100%;border:1px solid #d49b4b;background:linear-gradient(180deg,#fffaf0 0%,#f7ead6 100%);color:#431f0e;border-radius:12px;padding:8px 10px;font-weight:bold;font-size:11.5px;cursor:pointer;font-family:Tahoma,sans-serif;}",
+      ".sc-img-btn:active{background:#f3e1c3;}",
       ".sc-send-bale{display:flex;align-items:center;justify-content:center;text-decoration:none;background:linear-gradient(180deg,#0ea5e9 0%,#0284c7 100%);color:#fff;border-radius:12px;padding:9px 10px;font-weight:bold;font-size:11.5px;box-shadow:0 4px 10px rgba(2,132,199,0.22);}",
       ".sc-btn-sec{border:1px solid #d8bc94;background:#fffdf9;color:#2b1409;border-radius:12px;padding:9px 10px;font-weight:bold;font-size:11.5px;cursor:pointer;font-family:Tahoma,sans-serif;}",
       ".sc-btn-sec:active{background:#f5e6cf;}",
-      ".sc-toast{position:fixed;bottom:64px;left:50%;transform:translateX(-50%) translateY(10px);background:linear-gradient(135deg,#261108 0%,#431f0e 100%);color:#ffedd5;border:1px solid #c9731b;padding:7px 15px;border-radius:999px;font-size:11.5px;font-weight:bold;z-index:100000;opacity:0;pointer-events:none;transition:opacity 0.18s ease,transform 0.18s ease;white-space:nowrap;font-family:Tahoma,sans-serif;box-shadow:0 8px 20px rgba(38,17,8,0.25);}",
+      ".sc-preview-backdrop{position:fixed;inset:0;background:rgba(24,10,4,0.72);backdrop-filter:blur(3px);z-index:100001;display:none;align-items:center;justify-content:center;padding:14px;direction:rtl;}",
+      ".sc-preview-backdrop.open{display:flex;}",
+      ".sc-preview-card{width:100%;max-width:440px;max-height:88vh;overflow-y:auto;background:#fffefb;border:1px solid #e5cfa9;border-radius:20px;padding:14px;box-shadow:0 20px 44px rgba(0,0,0,0.35);font-family:Tahoma,'IranSans',sans-serif;}",
+      ".sc-preview-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-weight:bold;font-size:12.5px;color:#26130a;}",
+      ".sc-preview-img{width:100%;height:auto;display:block;border:1px solid #ead9c1;border-radius:14px;background:#fff;}",
+      ".sc-preview-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}",
+      ".sc-download-link{display:flex;align-items:center;justify-content:center;text-decoration:none;background:linear-gradient(180deg,#16a34a 0%,#15803d 100%);color:#fff;border-radius:11px;padding:9px 10px;font-weight:bold;font-size:11.5px;}",
+      ".sc-toast{position:fixed;bottom:64px;left:50%;transform:translateX(-50%) translateY(10px);background:linear-gradient(135deg,#261108 0%,#431f0e 100%);color:#ffedd5;border:1px solid #c9731b;padding:7px 15px;border-radius:999px;font-size:11.5px;font-weight:bold;z-index:100002;opacity:0;pointer-events:none;transition:opacity 0.18s ease,transform 0.18s ease;white-space:nowrap;font-family:Tahoma,sans-serif;box-shadow:0 8px 20px rgba(38,17,8,0.25);}",
       ".sc-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}"
     ].join("\n");
     document.head.appendChild(style);
@@ -159,6 +206,215 @@
     }, 1500);
   }
 
+  function ensurePreviewModal() {
+    var existing = document.getElementById("simorghInvoicePreviewModal");
+    if (existing) return existing;
+
+    var wrap = document.createElement("div");
+    wrap.id = "simorghInvoicePreviewModal";
+    wrap.className = "sc-preview-backdrop";
+    wrap.setAttribute("role", "dialog");
+    wrap.setAttribute("aria-modal", "true");
+    wrap.setAttribute("aria-label", "پیش‌نمایش تصویر فاکتور");
+
+    wrap.innerHTML = [
+      '<div class="sc-preview-card" onclick="event.stopPropagation()">',
+      '  <div class="sc-preview-head">',
+      '    <span>تصویر صورتحساب سیمرغ</span>',
+      '    <button type="button" class="sc-close" id="scPreviewCloseBtn">بستن</button>',
+      '  </div>',
+      '  <img id="scPreviewImg" class="sc-preview-img" alt="تصویر فاکتور سفارش" />',
+      '  <div class="sc-preview-actions">',
+      '    <a id="scDownloadImgBtn" class="sc-download-link" download="simorgh-invoice.png">دانلود عکس فاکتور</a>',
+      '    <button type="button" class="sc-btn-sec" id="scPreviewBackBtn">بازگشت به فاکتور</button>',
+      '  </div>',
+      '</div>'
+    ].join("\n");
+
+    document.body.appendChild(wrap);
+
+    wrap.addEventListener("click", function () {
+      wrap.classList.remove("open");
+    });
+
+    var c1 = document.getElementById("scPreviewCloseBtn");
+    var c2 = document.getElementById("scPreviewBackBtn");
+    if (c1) c1.addEventListener("click", function () { wrap.classList.remove("open"); });
+    if (c2) c2.addEventListener("click", function () { wrap.classList.remove("open"); });
+
+    return wrap;
+  }
+
+  function drawInvoiceCanvas(logoImg) {
+    var rows = state.items.length ? state.items : [{ name: "موردی ثبت نشده است", qty: 0 }];
+    var rowH = 44;
+    var baseTop = 275;
+    var extraMeta = 0;
+    if (state.customerName && state.customerName.trim()) extraMeta += 24;
+    if (state.customerContact && state.customerContact.trim()) extraMeta += 24;
+    if (state.deliveryType && state.deliveryType.trim()) extraMeta += 24;
+    if (state.grindType && state.grindType.trim()) extraMeta += 24;
+    if (state.note && state.note.trim()) extraMeta += 24;
+
+    var tableTop = baseTop + extraMeta;
+    var tableH = 42 + rows.length * rowH;
+    var height = tableTop + tableH + 115;
+    var width = 760;
+
+    var canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+
+    ctx.direction = "rtl";
+    ctx.fillStyle = "#fffefb";
+    ctx.fillRect(0, 0, width, height);
+
+    var grad = ctx.createLinearGradient(0, 0, width, 0);
+    grad.addColorStop(0, "#261108");
+    grad.addColorStop(1, "#431f0e");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, 128);
+
+    ctx.fillStyle = "#d49b4b";
+    ctx.fillRect(0, 128, width, 5);
+
+    if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(width - 74, 64, 38, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+      ctx.drawImage(logoImg, width - 112, 26, 76, 76);
+      ctx.restore();
+      ctx.strokeStyle = "#e8bd78";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(width - 74, 64, 38, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#ffedd5";
+    ctx.font = "bold 22px Tahoma, sans-serif";
+    ctx.fillText(STORE_NAME, width - 128, 56);
+
+    ctx.fillStyle = "#f4e2ca";
+    ctx.font = "13px Tahoma, sans-serif";
+    ctx.fillText("صورتحساب سفارش — " + STORE_ADDR, width - 128, 84);
+    ctx.fillText("تلفن: " + STORE_PHONES + "  |  بله: @" + BALE_HANDLE, width - 128, 108);
+
+    var dateText = getTodayFaDate();
+    if (dateText) {
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#ffedd5";
+      ctx.font = "bold 13px Tahoma, sans-serif";
+      ctx.fillText("تاریخ: " + dateText, 28, 66);
+    }
+
+    ctx.textAlign = "right";
+    var yMeta = 166;
+    ctx.fillStyle = "#faf3e8";
+    ctx.fillRect(28, 144, width - 56, extraMeta + 62);
+    ctx.strokeStyle = "#e5cfa9";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(28, 144, width - 56, extraMeta + 62);
+
+    ctx.fillStyle = "#26130a";
+    ctx.font = "bold 14px Tahoma, sans-serif";
+    ctx.fillText("مشخصات سفارش", width - 44, yMeta);
+    yMeta += 26;
+
+    ctx.font = "13.5px Tahoma, sans-serif";
+    ctx.fillStyle = "#4a3728";
+    if (state.customerName && state.customerName.trim()) {
+      ctx.fillText("نام خریدار: " + state.customerName.trim(), width - 44, yMeta);
+      yMeta += 24;
+    }
+    if (state.customerContact && state.customerContact.trim()) {
+      ctx.fillText("شماره تماس / آدرس: " + state.customerContact.trim(), width - 44, yMeta);
+      yMeta += 24;
+    }
+    if (state.deliveryType && state.deliveryType.trim()) {
+      ctx.fillText("نوع تحویل: " + state.deliveryType.trim(), width - 44, yMeta);
+      yMeta += 24;
+    }
+    if (state.grindType && state.grindType.trim()) {
+      ctx.fillText("نوع آسیاب: " + state.grindType.trim(), width - 44, yMeta);
+      yMeta += 24;
+    }
+    if (state.note && state.note.trim()) {
+      ctx.fillText("توضیحات: " + state.note.trim(), width - 44, yMeta);
+    }
+
+    var xLeft = 28;
+    var tableW = width - 56;
+    ctx.fillStyle = "#2b1409";
+    ctx.fillRect(xLeft, tableTop, tableW, 40);
+
+    ctx.fillStyle = "#ffedd5";
+    ctx.font = "bold 13.5px Tahoma, sans-serif";
+    ctx.fillText("ردیف", width - 44, tableTop + 25);
+    ctx.fillText("نام کالا / خدمات", width - 125, tableTop + 25);
+    ctx.textAlign = "center";
+    ctx.fillText("تعداد", xLeft + 75, tableTop + 25);
+
+    for (var i = 0; i < rows.length; i++) {
+      var ry = tableTop + 40 + i * rowH;
+      ctx.fillStyle = i % 2 === 0 ? "#ffffff" : "#fcf7ef";
+      ctx.fillRect(xLeft, ry, tableW, rowH);
+      ctx.strokeStyle = "#ead9c1";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(xLeft, ry, tableW, rowH);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#26130a";
+      ctx.font = "13.5px Tahoma, sans-serif";
+      ctx.fillText(String(i + 1), width - 58, ry + 27);
+      ctx.fillText(rows[i].name, width - 125, ry + 27);
+
+      ctx.textAlign = "center";
+      ctx.font = "bold 13.5px Tahoma, sans-serif";
+      ctx.fillText(String(rows[i].qty), xLeft + 75, ry + 27);
+    }
+
+    var footY = tableTop + tableH + 26;
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#26130a";
+    ctx.font = "bold 14px Tahoma, sans-serif";
+    ctx.fillText("جمع کل تعداد اقلام: " + getTotalCount(), width - 44, footY);
+
+    ctx.fillStyle = "#6f5640";
+    ctx.font = "12px Tahoma, sans-serif";
+    ctx.fillText("ثبت سفارش و هماهنگی در پیام‌رسان بله: @" + BALE_HANDLE, width - 44, footY + 32);
+
+    return canvas.toDataURL("image/png");
+  }
+
+  function openInvoiceImagePreview() {
+    injectStyles();
+    var previewModal = ensurePreviewModal();
+    var imgEl = document.getElementById("scPreviewImg");
+    var dlEl = document.getElementById("scDownloadImgBtn");
+
+    function finishRender(imgObj) {
+      var dataUrl = drawInvoiceCanvas(imgObj);
+      if (dataUrl && imgEl) {
+        imgEl.src = dataUrl;
+      }
+      if (dataUrl && dlEl) {
+        dlEl.href = dataUrl;
+      }
+      previewModal.classList.add("open");
+    }
+
+    var tempImg = new Image();
+    tempImg.onload = function () { finishRender(tempImg); };
+    tempImg.onerror = function () { finishRender(null); };
+    tempImg.src = LOGO_SRC;
+  }
+
   function ensureModal() {
     var existing = document.getElementById("simorghUnifiedModal");
     if (existing) return existing;
@@ -178,6 +434,7 @@
       '  </div>',
       '  <div id="scItemsContainer"></div>',
       '  <input type="text" id="scCustomerName" class="sc-field" placeholder="نام و نام خانوادگی (اختیاری)" />',
+      '  <input type="text" id="scCustomerContact" class="sc-field" placeholder="شماره تماس / آدرس (اختیاری)" />',
       '  <div class="sc-grid-2">',
       '    <select id="scDeliveryType" class="sc-field" aria-label="نوع تحویل">',
       '      <option value="">نوع تحویل</option>',
@@ -199,6 +456,9 @@
       '    <button type="button" id="scCopyBtn" class="sc-btn-sec">کپی متن</button>',
       '    <button type="button" id="scClearBtn" class="sc-btn-sec">پاک کردن</button>',
       '  </div>',
+      '  <div class="sc-img-row">',
+      '    <button type="button" id="scMakeImgBtn" class="sc-img-btn">ساخت عکس فاکتور</button>',
+      '  </div>',
       '</div>'
     ].join("\n");
 
@@ -216,6 +476,7 @@
     }
 
     var nameEl = document.getElementById("scCustomerName");
+    var contactEl = document.getElementById("scCustomerContact");
     var delEl = document.getElementById("scDeliveryType");
     var grindEl = document.getElementById("scGrindType");
     var noteEl = document.getElementById("scNote");
@@ -224,6 +485,13 @@
       nameEl.value = state.customerName;
       nameEl.addEventListener("input", function () {
         state.customerName = nameEl.value;
+        updateBaleLink();
+      });
+    }
+    if (contactEl) {
+      contactEl.value = state.customerContact;
+      contactEl.addEventListener("input", function () {
+        state.customerContact = contactEl.value;
         updateBaleLink();
       });
     }
@@ -268,6 +536,13 @@
         saveState();
         syncAllUI();
         showToast("فاکتور پاک شد");
+      });
+    }
+
+    var makeImgBtn = document.getElementById("scMakeImgBtn");
+    if (makeImgBtn) {
+      makeImgBtn.addEventListener("click", function () {
+        openInvoiceImagePreview();
       });
     }
 
@@ -397,6 +672,10 @@
   }
 
   function closeInvoice() {
+    var previewModal = document.getElementById("simorghInvoicePreviewModal");
+    if (previewModal) {
+      previewModal.classList.remove("open");
+    }
     var modal = document.getElementById("simorghUnifiedModal");
     if (modal) {
       modal.classList.remove("open");
