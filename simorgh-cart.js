@@ -7,14 +7,14 @@
   var LOGO_SRC = "./1760785858698.jpg";
 
   var WEIGHT_OPTIONS = [
-    "0.5 کیلو (نیم کیلو)",
-    "1 کیلو",
-    "1.5 کیلو",
-    "2 کیلو",
-    "2.5 کیلو",
-    "3 کیلو",
-    "4 کیلو",
-    "5 کیلو"
+    { value: "0.5 کیلو (نیم کیلو)", label: "0.5 کیلو (نیم کیلو)", kg: 0.5 },
+    { value: "1 کیلو", label: "1 کیلو", kg: 1 },
+    { value: "1.5 کیلو", label: "1.5 کیلو", kg: 1.5 },
+    { value: "2 کیلو", label: "2 کیلو", kg: 2 },
+    { value: "2.5 کیلو", label: "2.5 کیلو", kg: 2.5 },
+    { value: "3 کیلو", label: "3 کیلو", kg: 3 },
+    { value: "4 کیلو", label: "4 کیلو", kg: 4 },
+    { value: "5 کیلو", label: "5 کیلو", kg: 5 }
   ];
 
   var GRIND_OPTIONS = [
@@ -53,6 +53,60 @@
       hay.indexOf("لیوان") !== -1 ||
       hay.indexOf("تک") !== -1
     );
+  }
+
+  function getWeightKg(weightStr) {
+    if (!weightStr) return 0;
+    for (var i = 0; i < WEIGHT_OPTIONS.length; i++) {
+      if (WEIGHT_OPTIONS[i].value === weightStr) return WEIGHT_OPTIONS[i].kg;
+    }
+    var m = String(weightStr).match(/(\d+(?:\.\d+)?)/);
+    return m ? parseFloat(m[1]) : 0;
+  }
+
+  function formatKg(num) {
+    if (!num) return "0";
+    var rounded = Math.round(num * 100) / 100;
+    return String(rounded).replace(".", "/");
+  }
+
+  function getSummaryStats() {
+    var totalWeightKg = 0;
+    var unitQtyTotal = 0;
+    var bulkCount = 0;
+    var unitCount = 0;
+
+    for (var i = 0; i < state.items.length; i++) {
+      var it = state.items[i];
+      if (it.unitOnly) {
+        unitCount += 1;
+        unitQtyTotal += (parseInt(it.qty, 10) || 1);
+      } else {
+        bulkCount += 1;
+        totalWeightKg += getWeightKg(it.weight);
+      }
+    }
+
+    return {
+      totalRows: state.items.length,
+      bulkCount: bulkCount,
+      unitCount: unitCount,
+      totalWeightKg: totalWeightKg,
+      unitQtyTotal: unitQtyTotal
+    };
+  }
+
+  function buildSummaryLabel() {
+    var st = getSummaryStats();
+    if (!st.totalRows) return "هنوز موردی انتخاب نشده است";
+    var parts = [st.totalRows + " قلم"];
+    if (st.totalWeightKg > 0) {
+      parts.push("وزن فله: " + formatKg(st.totalWeightKg) + " کیلو");
+    }
+    if (st.unitQtyTotal > 0) {
+      parts.push("عددی/مشاوره: " + st.unitQtyTotal + " عدد");
+    }
+    return parts.join(" • ");
   }
 
   function normalizeItems(list) {
@@ -144,8 +198,8 @@
 
   function formatItemLine(item, index) {
     var line = (index + 1) + ". " + item.name + " [" + getItemAmountLabel(item) + "]";
-    if (item.grind) {
-      line += " — آسیاب: " + item.grind;
+    if (!item.unitOnly) {
+      line += " — آسیاب: " + (item.grind || "مشخص نشده");
     }
     return line;
   }
@@ -174,7 +228,7 @@
     }
 
     lines.push(sep);
-    lines.push("اقلام سفارش (وزن / مقدار و نوع آسیاب هر قلم):");
+    lines.push("اقلام سفارش:");
     lines.push(sep);
 
     if (!state.items.length) {
@@ -186,7 +240,7 @@
     }
 
     lines.push(sep);
-    lines.push("تعداد ردیف اقلام: " + state.items.length);
+    lines.push("📊 خلاصه: " + buildSummaryLabel());
 
     if (state.note && state.note.trim()) {
       lines.push("📝 توضیحات: " + state.note.trim());
@@ -204,32 +258,38 @@
     var style = document.createElement("style");
     style.id = "simorghUnifiedCartStyles";
     style.textContent = [
-      ".sc-backdrop{position:fixed;inset:0;background:rgba(38,17,8,0.58);backdrop-filter:blur(3px);z-index:99999;display:none;align-items:center;justify-content:center;padding:14px;direction:rtl;}",
+      ".sc-backdrop{position:fixed;inset:0;background:rgba(32,14,6,0.62);backdrop-filter:blur(4px);z-index:99999;display:none;align-items:center;justify-content:center;padding:12px;direction:rtl;}",
       ".sc-backdrop.open{display:flex;}",
-      ".sc-card{width:100%;max-width:440px;max-height:86vh;overflow-y:auto;background:linear-gradient(180deg,#fffefb 0%,#fcf5ea 100%);color:#26130a;border:1px solid #e5cfa9;border-radius:22px;padding:15px;box-shadow:0 18px 40px rgba(38,17,8,0.24);font-family:Tahoma,'IranSans',sans-serif;font-size:12.5px;line-height:1.6;}",
-      ".sc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(135deg,#261108 0%,#431f0e 100%);color:#fff;margin:-15px -15px 12px;padding:12px 15px;border-radius:22px 22px 0 0;}",
-      ".sc-title{font-weight:bold;font-size:13.5px;color:#ffedd5;}",
-      ".sc-close{border:0;background:#fee2e2;color:#991b1b;border-radius:10px;padding:5px 11px;font-weight:bold;font-size:11px;cursor:pointer;font-family:Tahoma,sans-serif;}",
-      ".sc-empty{text-align:center;color:#6f5640;background:#faf3e8;border:1px dashed #dfc299;border-radius:14px;padding:16px 12px;margin-bottom:11px;font-size:12px;}",
-      ".sc-item{background:#faf3e8;border:1px solid #e7d2b2;border-radius:14px;padding:9px 11px;margin-bottom:8px;box-shadow:0 2px 7px rgba(43,20,9,0.03);}",
+      ".sc-card{width:100%;max-width:440px;max-height:88vh;overflow-y:auto;background:linear-gradient(180deg,#fffefb 0%,#fbf4e8 100%);color:#26130a;border:1px solid #e3c89e;border-radius:24px;padding:15px;box-shadow:0 22px 48px rgba(32,14,6,0.28);font-family:Tahoma,'IranSans',sans-serif;font-size:12.5px;line-height:1.6;}",
+      ".sc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(135deg,#241007 0%,#49210e 100%);color:#fff;margin:-15px -15px 12px;padding:13px 15px;border-radius:24px 24px 0 0;}",
+      ".sc-title{font-weight:bold;font-size:13.5px;color:#ffedd5;letter-spacing:-0.2px;}",
+      ".sc-close{border:0;background:#fde4e4;color:#991b1b;border-radius:10px;padding:5px 11px;font-weight:bold;font-size:11px;cursor:pointer;font-family:Tahoma,sans-serif;}",
+      ".sc-summary-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(90deg,#f7ead6 0%,#fff8ec 100%);border:1px solid #e2c498;border-radius:13px;padding:8px 11px;margin-bottom:10px;font-size:11px;font-weight:bold;color:#4a2612;}",
+      ".sc-empty{text-align:center;color:#6f5640;background:#faf3e8;border:1px dashed #dfc299;border-radius:16px;padding:18px 12px;margin-bottom:11px;font-size:12px;}",
+      ".sc-item{background:#ffffff;border:1px solid #e7d2b2;border-radius:16px;padding:10px 11px;margin-bottom:9px;box-shadow:0 4px 12px rgba(43,20,9,0.04);}",
       ".sc-item-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}",
       ".sc-item-name{font-weight:bold;font-size:12px;color:#26130a;flex:1;min-width:0;text-align:right;}",
-      ".sc-remove-btn{border:1px solid #f2c4c4;background:#fff5f5;color:#991b1b;border-radius:8px;padding:3px 8px;font-size:10.5px;font-weight:bold;cursor:pointer;font-family:Tahoma,sans-serif;flex-shrink:0;}",
-      ".sc-item-controls{display:grid;grid-template-columns:1fr;gap:6px;margin-top:7px;}",
+      ".sc-remove-btn{border:1px solid #ebd5c5;background:#fcf6f0;color:#7c2d12;border-radius:9px;padding:3px 9px;font-size:10.5px;font-weight:bold;cursor:pointer;font-family:Tahoma,sans-serif;flex-shrink:0;transition:background 0.15s ease;}",
+      ".sc-remove-btn:hover{background:#fee2e2;color:#991b1b;border-color:#f5c2c2;}",
+      ".sc-item-controls{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px;padding-top:8px;border-top:1px dashed #efe0c8;}",
       ".sc-item-controls.has-grind{grid-template-columns:1fr 1fr;}",
-      ".sc-select{width:100%;box-sizing:border-box;border:1px solid #dfc39c;background:#fffdf9;color:#4a3728;border-radius:9px;padding:6px 8px;font-size:11px;font-family:Tahoma,sans-serif;}",
-      ".sc-select:focus{outline:none;border-color:#c9731b;}",
+      ".sc-ctrl-group{display:flex;flex-direction:column;gap:3px;}",
+      ".sc-ctrl-label{font-size:10px;color:#7a5c43;font-weight:bold;}",
+      ".sc-select{width:100%;box-sizing:border-box;border:1px solid #dec095;background:#fdf8f0;color:#2b1409;border-radius:10px;padding:6px 8px;font-size:11px;font-family:Tahoma,sans-serif;}",
+      ".sc-select:focus{outline:none;border-color:#c9731b;background:#fff;}",
       ".sc-qty-box{display:flex;align-items:center;gap:6px;flex-shrink:0;}",
-      ".sc-qty-btn{width:26px;height:26px;border:1px solid #d5b282;background:#fffdf9;color:#2b1409;border-radius:8px;font-weight:bold;font-size:13px;cursor:pointer;font-family:Tahoma,sans-serif;line-height:1;}",
+      ".sc-qty-btn{width:27px;height:27px;border:1px solid #d5b282;background:#fffdf9;color:#2b1409;border-radius:9px;font-weight:bold;font-size:13px;cursor:pointer;font-family:Tahoma,sans-serif;line-height:1;}",
       ".sc-qty-btn:active{background:#f5e6cf;}",
-      ".sc-qty-val{min-width:22px;text-align:center;font-weight:bold;font-size:11.5px;color:#2b1409;}",
-      ".sc-field{width:100%;box-sizing:border-box;border:1px solid #dfc39c;background:#fffdf9;color:#26130a;border-radius:11px;padding:8px 10px;margin-bottom:8px;font-size:11.5px;font-family:Tahoma,sans-serif;}",
+      ".sc-qty-val{min-width:22px;text-align:center;font-weight:bold;font-size:12px;color:#2b1409;}",
+      ".sc-meta-box{background:#faf3e8;border:1px solid #e7d2b2;border-radius:16px;padding:10px;margin-top:4px;}",
+      ".sc-field{width:100%;box-sizing:border-box;border:1px solid #dfc39c;background:#fff;color:#26130a;border-radius:11px;padding:8px 10px;margin-bottom:8px;font-size:11.5px;font-family:Tahoma,sans-serif;}",
+      ".sc-meta-box .sc-field:last-child{margin-bottom:0;}",
       ".sc-field:focus{outline:none;border-color:#c9731b;box-shadow:0 0 0 3px rgba(201,115,27,0.12);}",
-      ".sc-actions{display:grid;grid-template-columns:1.25fr 1fr auto;gap:7px;margin-top:8px;}",
+      ".sc-actions{display:grid;grid-template-columns:1.35fr 1fr auto;gap:7px;margin-top:10px;}",
       ".sc-img-row{margin-top:7px;}",
       ".sc-img-btn{width:100%;border:1px solid #d49b4b;background:linear-gradient(180deg,#fffaf0 0%,#f7ead6 100%);color:#431f0e;border-radius:12px;padding:8px 10px;font-weight:bold;font-size:11.5px;cursor:pointer;font-family:Tahoma,sans-serif;}",
       ".sc-img-btn:active{background:#f3e1c3;}",
-      ".sc-send-bale{display:flex;align-items:center;justify-content:center;text-decoration:none;background:linear-gradient(180deg,#0ea5e9 0%,#0284c7 100%);color:#fff;border-radius:12px;padding:9px 10px;font-weight:bold;font-size:11.5px;box-shadow:0 4px 10px rgba(2,132,199,0.22);}",
+      ".sc-send-bale{display:flex;align-items:center;justify-content:center;text-decoration:none;background:linear-gradient(180deg,#0ea5e9 0%,#0284c7 100%);color:#fff;border-radius:12px;padding:9px 10px;font-weight:bold;font-size:11.5px;box-shadow:0 5px 12px rgba(2,132,199,0.25);}",
       ".sc-btn-sec{border:1px solid #d8bc94;background:#fffdf9;color:#2b1409;border-radius:12px;padding:9px 10px;font-weight:bold;font-size:11.5px;cursor:pointer;font-family:Tahoma,sans-serif;}",
       ".sc-btn-sec:active{background:#f5e6cf;}",
       ".sc-preview-backdrop{position:fixed;inset:0;background:rgba(24,10,4,0.72);backdrop-filter:blur(3px);z-index:100001;display:none;align-items:center;justify-content:center;padding:14px;direction:rtl;}",
@@ -425,7 +485,10 @@
 
       ctx.fillStyle = "#6f5640";
       ctx.font = "11.5px Tahoma, sans-serif";
-      ctx.fillText(rows[i].grind ? ("آسیاب: " + rows[i].grind) : "آسیاب: مشخص نشده", width - 125, ry + 42);
+      var subText = rows[i].unitOnly
+        ? "سفارش عددی / خدماتی"
+        : (rows[i].grind ? ("آسیاب: " + rows[i].grind) : "آسیاب: مشخص نشده");
+      ctx.fillText(subText, width - 125, ry + 42);
 
       ctx.textAlign = "center";
       ctx.fillStyle = "#26130a";
@@ -437,7 +500,7 @@
     ctx.textAlign = "right";
     ctx.fillStyle = "#26130a";
     ctx.font = "bold 14px Tahoma, sans-serif";
-    ctx.fillText("تعداد ردیف اقلام: " + state.items.length, width - 44, footY);
+    ctx.fillText("خلاصه: " + buildSummaryLabel(), width - 44, footY);
 
     ctx.fillStyle = "#6f5640";
     ctx.font = "12px Tahoma, sans-serif";
@@ -473,8 +536,8 @@
     var html = "";
     for (var i = 0; i < WEIGHT_OPTIONS.length; i++) {
       var w = WEIGHT_OPTIONS[i];
-      var sel = w === selectedVal ? ' selected="selected"' : "";
-      html += '<option value="' + escapeHtml(w) + '"' + sel + '>' + escapeHtml("وزن: " + w) + '</option>';
+      var sel = w.value === selectedVal ? ' selected="selected"' : "";
+      html += '<option value="' + escapeHtml(w.value) + '"' + sel + '>' + escapeHtml(w.label) + '</option>';
     }
     return html;
   }
@@ -484,7 +547,7 @@
     for (var i = 0; i < GRIND_OPTIONS.length; i++) {
       var opt = GRIND_OPTIONS[i];
       var sel = opt === selectedVal ? ' selected="selected"' : "";
-      var label = opt ? ("آسیاب: " + opt) : "نوع آسیاب (اختیاری)";
+      var label = opt || "انتخاب نشده";
       html += '<option value="' + escapeHtml(opt) + '"' + sel + '>' + escapeHtml(label) + '</option>';
     }
     return html;
@@ -507,15 +570,18 @@
       '    <span class="sc-title">فاکتور سفارش کلبه چای و قهوه سیمرغ</span>',
       '    <button type="button" class="sc-close" id="scCloseBtn">بستن</button>',
       '  </div>',
+      '  <div class="sc-summary-bar" id="scSummaryBar"></div>',
       '  <div id="scItemsContainer"></div>',
-      '  <input type="text" id="scCustomerName" class="sc-field" placeholder="نام و نام خانوادگی (اختیاری)" />',
-      '  <input type="text" id="scCustomerContact" class="sc-field" placeholder="شماره تماس / آدرس (اختیاری)" />',
-      '  <select id="scDeliveryType" class="sc-field" aria-label="نوع تحویل">',
-      '    <option value="">نوع تحویل (اختیاری)</option>',
-      '    <option value="پیک">پیک</option>',
-      '    <option value="حضوری">حضوری</option>',
-      '  </select>',
-      '  <input type="text" id="scNote" class="sc-field" placeholder="توضیحات تکمیلی (اختیاری)" />',
+      '  <div class="sc-meta-box">',
+      '    <input type="text" id="scCustomerName" class="sc-field" placeholder="نام و نام خانوادگی (اختیاری)" />',
+      '    <input type="text" id="scCustomerContact" class="sc-field" placeholder="شماره تماس / آدرس (اختیاری)" />',
+      '    <select id="scDeliveryType" class="sc-field" aria-label="نوع تحویل">',
+      '      <option value="">نوع تحویل (اختیاری)</option>',
+      '      <option value="پیک">پیک</option>',
+      '      <option value="حضوری">حضوری</option>',
+      '    </select>',
+      '    <input type="text" id="scNote" class="sc-field" placeholder="توضیحات تکمیلی (اختیاری)" />',
+      '  </div>',
       '  <div class="sc-actions">',
       '    <a id="scSendBaleBtn" class="sc-send-bale" href="https://ble.ir/simorgh_coffee" target="_blank" rel="noopener noreferrer">ارسال به بله</a>',
       '    <button type="button" id="scCopyBtn" class="sc-btn-sec">کپی متن</button>',
@@ -629,6 +695,15 @@
     }
   }
 
+  function updateSummaryBar() {
+    var bar = document.getElementById("scSummaryBar");
+    if (!bar) return;
+    bar.innerHTML = [
+      '<span>خلاصه سفارش</span>',
+      '<span>' + escapeHtml(buildSummaryLabel()) + '</span>'
+    ].join("");
+  }
+
   function updateBadges() {
     var total = getTotalCount();
     var countSpans = document.querySelectorAll("#simorghCartCount, [data-cart-count]");
@@ -638,6 +713,7 @@
   }
 
   function renderModalItems() {
+    updateSummaryBar();
     var container = document.getElementById("scItemsContainer");
     if (!container) return;
 
@@ -655,17 +731,23 @@
       var amountHtml = "";
       if (it.unitOnly) {
         amountHtml = [
-          '<div class="sc-qty-box">',
-          '  <button type="button" class="sc-qty-btn" data-sc-idx="' + i + '" data-sc-delta="-1" aria-label="کم کردن">-</button>',
-          '  <span class="sc-qty-val">' + it.qty + '</span>',
-          '  <button type="button" class="sc-qty-btn" data-sc-idx="' + i + '" data-sc-delta="1" aria-label="زیاد کردن">+</button>',
+          '<div class="sc-ctrl-group">',
+          '  <span class="sc-ctrl-label">تعداد</span>',
+          '  <div class="sc-qty-box">',
+          '    <button type="button" class="sc-qty-btn" data-sc-idx="' + i + '" data-sc-delta="-1" aria-label="کم کردن">-</button>',
+          '    <span class="sc-qty-val">' + it.qty + '</span>',
+          '    <button type="button" class="sc-qty-btn" data-sc-idx="' + i + '" data-sc-delta="1" aria-label="زیاد کردن">+</button>',
+          '  </div>',
           '</div>'
         ].join("");
       } else {
         amountHtml = [
-          '<select class="sc-select" data-sc-weight-idx="' + i + '" aria-label="وزن ' + escapeHtml(it.name) + '">',
+          '<div class="sc-ctrl-group">',
+          '  <label class="sc-ctrl-label" for="scWeight_' + i + '">وزن</label>',
+          '  <select id="scWeight_' + i + '" class="sc-select" data-sc-weight-idx="' + i + '" aria-label="وزن ' + escapeHtml(it.name) + '">',
           buildWeightOptionsHtml(it.weight),
-          '</select>'
+          '  </select>',
+          '</div>'
         ].join("");
       }
 
@@ -673,9 +755,12 @@
       var controlsInner = amountHtml;
       if (showGrind) {
         controlsInner += [
-          '<select class="sc-select" data-sc-grind-idx="' + i + '" aria-label="نوع آسیاب ' + escapeHtml(it.name) + '">',
+          '<div class="sc-ctrl-group">',
+          '  <label class="sc-ctrl-label" for="scGrind_' + i + '">آسیاب</label>',
+          '  <select id="scGrind_' + i + '" class="sc-select" data-sc-grind-idx="' + i + '" aria-label="نوع آسیاب ' + escapeHtml(it.name) + '">',
           buildGrindOptionsHtml(it.grind),
-          '</select>'
+          '  </select>',
+          '</div>'
         ].join("");
       }
 
@@ -720,6 +805,7 @@
         if (!state.items[idx]) return;
         state.items[idx].weight = String(this.value || "0.5 کیلو (نیم کیلو)").trim();
         saveState();
+        updateSummaryBar();
         updateBaleLink();
       });
     }
@@ -762,9 +848,15 @@
       if (found.unitOnly) {
         found.qty = (parseInt(found.qty, 10) || 0) + 1;
       } else {
-        var curIdx = WEIGHT_OPTIONS.indexOf(found.weight);
+        var curIdx = -1;
+        for (var w = 0; w < WEIGHT_OPTIONS.length; w++) {
+          if (WEIGHT_OPTIONS[w].value === found.weight) {
+            curIdx = w;
+            break;
+          }
+        }
         if (curIdx !== -1 && curIdx < WEIGHT_OPTIONS.length - 1) {
-          found.weight = WEIGHT_OPTIONS[curIdx + 1];
+          found.weight = WEIGHT_OPTIONS[curIdx + 1].value;
         }
       }
     } else {
