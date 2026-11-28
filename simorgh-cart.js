@@ -6,12 +6,22 @@
   var STORE_PHONES = "021-77341312 | 09125183142";
   var LOGO_SRC = "./1760785858698.jpg";
 
+  var GRIND_OPTIONS = [
+    "",
+    "دانه کامل",
+    "اسپرسو خانگی",
+    "اسپرسو صنعتی",
+    "موکاپات",
+    "فرانسه / دمی",
+    "ترک",
+    "بدون آسیاب"
+  ];
+
   var state = {
     items: [],
     customerName: "",
     customerContact: "",
     deliveryType: "",
-    grindType: "",
     note: ""
   };
 
@@ -31,10 +41,12 @@
       if (!row || !row.name) continue;
       var qty = parseInt(row.qty, 10);
       if (!qty || qty <= 0) continue;
+      var grind = row.grind ? String(row.grind).trim() : "";
       out.push({
         id: String(row.id || ("item-" + i + "-" + row.name)),
         name: String(row.name).trim(),
-        qty: qty
+        qty: qty,
+        grind: grind
       });
     }
     return out;
@@ -55,7 +67,6 @@
         state.customerName = String(parsed.customerName || "");
         state.customerContact = String(parsed.customerContact || "");
         state.deliveryType = String(parsed.deliveryType || "");
-        state.grindType = String(parsed.grindType || "");
         state.note = String(parsed.note || "");
       } else {
         state.items = [];
@@ -96,6 +107,14 @@
       .replace(/"/g, "&quot;");
   }
 
+  function formatItemLine(item, index) {
+    var base = (index + 1) + ". " + item.name + " (تعداد: " + item.qty + ")";
+    if (item.grind) {
+      base += " — آسیاب: " + item.grind;
+    }
+    return base;
+  }
+
   function buildOrderText() {
     var sep = "────────────────────";
     var lines = [
@@ -115,28 +134,25 @@
     if (state.customerContact && state.customerContact.trim()) {
       lines.push("📱 تماس / آدرس: " + state.customerContact.trim());
     }
+    if (state.deliveryType && state.deliveryType.trim()) {
+      lines.push("🚚 نوع تحویل: " + state.deliveryType.trim());
+    }
 
     lines.push(sep);
-    lines.push("ردیف | نام کالا / خدمات | تعداد");
+    lines.push("اقلام سفارش (همراه با نوع آسیاب هر قلم):");
     lines.push(sep);
 
     if (!state.items.length) {
       lines.push("• هنوز موردی به فاکتور اضافه نشده است.");
     } else {
       for (var i = 0; i < state.items.length; i++) {
-        lines.push((i + 1) + ". " + state.items[i].name + "  —  تعداد: " + state.items[i].qty);
+        lines.push(formatItemLine(state.items[i], i));
       }
     }
 
     lines.push(sep);
-    lines.push("جمع تعداد اقلام: " + getTotalCount());
+    lines.push("جمع کل تعداد اقلام: " + getTotalCount());
 
-    if (state.deliveryType && state.deliveryType.trim()) {
-      lines.push("🚚 نوع تحویل: " + state.deliveryType.trim());
-    }
-    if (state.grindType && state.grindType.trim()) {
-      lines.push("⚙️ نوع آسیاب: " + state.grindType.trim());
-    }
     if (state.note && state.note.trim()) {
       lines.push("📝 توضیحات: " + state.note.trim());
     }
@@ -160,16 +176,18 @@
       ".sc-title{font-weight:bold;font-size:13.5px;color:#ffedd5;}",
       ".sc-close{border:0;background:#fee2e2;color:#991b1b;border-radius:10px;padding:5px 11px;font-weight:bold;font-size:11px;cursor:pointer;font-family:Tahoma,sans-serif;}",
       ".sc-empty{text-align:center;color:#6f5640;background:#faf3e8;border:1px dashed #dfc299;border-radius:14px;padding:16px 12px;margin-bottom:11px;font-size:12px;}",
-      ".sc-item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#faf3e8;border:1px solid #e7d2b2;border-radius:14px;padding:9px 11px;margin-bottom:8px;box-shadow:0 2px 7px rgba(43,20,9,0.03);}",
+      ".sc-item{background:#faf3e8;border:1px solid #e7d2b2;border-radius:14px;padding:9px 11px;margin-bottom:8px;box-shadow:0 2px 7px rgba(43,20,9,0.03);}",
+      ".sc-item-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}",
       ".sc-item-name{font-weight:bold;font-size:12px;color:#26130a;flex:1;min-width:0;text-align:right;}",
+      ".sc-item-grind-row{margin-top:7px;}",
+      ".sc-grind-select{width:100%;box-sizing:border-box;border:1px solid #dfc39c;background:#fffdf9;color:#4a3728;border-radius:9px;padding:5px 8px;font-size:11px;font-family:Tahoma,sans-serif;}",
+      ".sc-grind-select:focus{outline:none;border-color:#c9731b;}",
       ".sc-qty-box{display:flex;align-items:center;gap:6px;flex-shrink:0;}",
       ".sc-qty-btn{width:26px;height:26px;border:1px solid #d5b282;background:#fffdf9;color:#2b1409;border-radius:8px;font-weight:bold;font-size:13px;cursor:pointer;font-family:Tahoma,sans-serif;line-height:1;}",
       ".sc-qty-btn:active{background:#f5e6cf;}",
       ".sc-qty-val{min-width:18px;text-align:center;font-weight:bold;font-size:12px;color:#2b1409;}",
       ".sc-field{width:100%;box-sizing:border-box;border:1px solid #dfc39c;background:#fffdf9;color:#26130a;border-radius:11px;padding:8px 10px;margin-bottom:8px;font-size:11.5px;font-family:Tahoma,sans-serif;}",
       ".sc-field:focus{outline:none;border-color:#c9731b;box-shadow:0 0 0 3px rgba(201,115,27,0.12);}",
-      ".sc-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:8px;}",
-      ".sc-grid-2 .sc-field{margin-bottom:0;}",
       ".sc-actions{display:grid;grid-template-columns:1.25fr 1fr auto;gap:7px;margin-top:8px;}",
       ".sc-img-row{margin-top:7px;}",
       ".sc-img-btn{width:100%;border:1px solid #d49b4b;background:linear-gradient(180deg,#fffaf0 0%,#f7ead6 100%);color:#431f0e;border-radius:12px;padding:8px 10px;font-weight:bold;font-size:11.5px;cursor:pointer;font-family:Tahoma,sans-serif;}",
@@ -246,17 +264,15 @@
   }
 
   function drawInvoiceCanvas(logoImg) {
-    var rows = state.items.length ? state.items : [{ name: "موردی ثبت نشده است", qty: 0 }];
-    var rowH = 44;
-    var baseTop = 275;
+    var rows = state.items.length ? state.items : [{ name: "موردی ثبت نشده است", qty: 0, grind: "" }];
+    var rowH = 52;
     var extraMeta = 0;
     if (state.customerName && state.customerName.trim()) extraMeta += 24;
     if (state.customerContact && state.customerContact.trim()) extraMeta += 24;
     if (state.deliveryType && state.deliveryType.trim()) extraMeta += 24;
-    if (state.grindType && state.grindType.trim()) extraMeta += 24;
     if (state.note && state.note.trim()) extraMeta += 24;
 
-    var tableTop = baseTop + extraMeta;
+    var tableTop = 250 + extraMeta;
     var tableH = 42 + rows.length * rowH;
     var height = tableTop + tableH + 115;
     var width = 760;
@@ -316,10 +332,10 @@
     ctx.textAlign = "right";
     var yMeta = 166;
     ctx.fillStyle = "#faf3e8";
-    ctx.fillRect(28, 144, width - 56, extraMeta + 62);
+    ctx.fillRect(28, 144, width - 56, extraMeta + 38);
     ctx.strokeStyle = "#e5cfa9";
     ctx.lineWidth = 1.5;
-    ctx.strokeRect(28, 144, width - 56, extraMeta + 62);
+    ctx.strokeRect(28, 144, width - 56, extraMeta + 38);
 
     ctx.fillStyle = "#26130a";
     ctx.font = "bold 14px Tahoma, sans-serif";
@@ -340,10 +356,6 @@
       ctx.fillText("نوع تحویل: " + state.deliveryType.trim(), width - 44, yMeta);
       yMeta += 24;
     }
-    if (state.grindType && state.grindType.trim()) {
-      ctx.fillText("نوع آسیاب: " + state.grindType.trim(), width - 44, yMeta);
-      yMeta += 24;
-    }
     if (state.note && state.note.trim()) {
       ctx.fillText("توضیحات: " + state.note.trim(), width - 44, yMeta);
     }
@@ -356,7 +368,7 @@
     ctx.fillStyle = "#ffedd5";
     ctx.font = "bold 13.5px Tahoma, sans-serif";
     ctx.fillText("ردیف", width - 44, tableTop + 25);
-    ctx.fillText("نام کالا / خدمات", width - 125, tableTop + 25);
+    ctx.fillText("نام کالا / نوع آسیاب", width - 125, tableTop + 25);
     ctx.textAlign = "center";
     ctx.fillText("تعداد", xLeft + 75, tableTop + 25);
 
@@ -370,13 +382,18 @@
 
       ctx.textAlign = "right";
       ctx.fillStyle = "#26130a";
-      ctx.font = "13.5px Tahoma, sans-serif";
-      ctx.fillText(String(i + 1), width - 58, ry + 27);
-      ctx.fillText(rows[i].name, width - 125, ry + 27);
+      ctx.font = "bold 13.5px Tahoma, sans-serif";
+      ctx.fillText(String(i + 1), width - 58, ry + 22);
+      ctx.fillText(rows[i].name, width - 125, ry + 21);
+
+      ctx.fillStyle = "#6f5640";
+      ctx.font = "11.5px Tahoma, sans-serif";
+      ctx.fillText(rows[i].grind ? ("آسیاب: " + rows[i].grind) : "آسیاب: مشخص نشده", width - 125, ry + 41);
 
       ctx.textAlign = "center";
+      ctx.fillStyle = "#26130a";
       ctx.font = "bold 13.5px Tahoma, sans-serif";
-      ctx.fillText(String(rows[i].qty), xLeft + 75, ry + 27);
+      ctx.fillText(String(rows[i].qty), xLeft + 75, ry + 31);
     }
 
     var footY = tableTop + tableH + 26;
@@ -415,6 +432,17 @@
     tempImg.src = LOGO_SRC;
   }
 
+  function buildGrindOptionsHtml(selectedVal) {
+    var html = "";
+    for (var i = 0; i < GRIND_OPTIONS.length; i++) {
+      var opt = GRIND_OPTIONS[i];
+      var sel = opt === selectedVal ? ' selected="selected"' : "";
+      var label = opt ? ("نوع آسیاب این قلم: " + opt) : "نوع آسیاب این قلم (اختیاری)";
+      html += '<option value="' + escapeHtml(opt) + '"' + sel + '>' + escapeHtml(label) + '</option>';
+    }
+    return html;
+  }
+
   function ensureModal() {
     var existing = document.getElementById("simorghUnifiedModal");
     if (existing) return existing;
@@ -435,21 +463,11 @@
       '  <div id="scItemsContainer"></div>',
       '  <input type="text" id="scCustomerName" class="sc-field" placeholder="نام و نام خانوادگی (اختیاری)" />',
       '  <input type="text" id="scCustomerContact" class="sc-field" placeholder="شماره تماس / آدرس (اختیاری)" />',
-      '  <div class="sc-grid-2">',
-      '    <select id="scDeliveryType" class="sc-field" aria-label="نوع تحویل">',
-      '      <option value="">نوع تحویل</option>',
-      '      <option value="پیک">پیک</option>',
-      '      <option value="حضوری">حضوری</option>',
-      '    </select>',
-      '    <select id="scGrindType" class="sc-field" aria-label="نوع آسیاب">',
-      '      <option value="">نوع آسیاب</option>',
-      '      <option value="دانه کامل">دانه کامل</option>',
-      '      <option value="اسپرسو">اسپرسو</option>',
-      '      <option value="موکاپات">موکاپات</option>',
-      '      <option value="فرانسه / دمی">فرانسه / دمی</option>',
-      '      <option value="ترک">ترک</option>',
-      '    </select>',
-      '  </div>',
+      '  <select id="scDeliveryType" class="sc-field" aria-label="نوع تحویل">',
+      '    <option value="">نوع تحویل (اختیاری)</option>',
+      '    <option value="پیک">پیک</option>',
+      '    <option value="حضوری">حضوری</option>',
+      '  </select>',
       '  <input type="text" id="scNote" class="sc-field" placeholder="توضیحات تکمیلی (اختیاری)" />',
       '  <div class="sc-actions">',
       '    <a id="scSendBaleBtn" class="sc-send-bale" href="https://ble.ir/simorgh_coffee" target="_blank" rel="noopener noreferrer">ارسال به بله</a>',
@@ -478,7 +496,6 @@
     var nameEl = document.getElementById("scCustomerName");
     var contactEl = document.getElementById("scCustomerContact");
     var delEl = document.getElementById("scDeliveryType");
-    var grindEl = document.getElementById("scGrindType");
     var noteEl = document.getElementById("scNote");
 
     if (nameEl) {
@@ -499,13 +516,6 @@
       delEl.value = state.deliveryType;
       delEl.addEventListener("change", function () {
         state.deliveryType = delEl.value;
-        updateBaleLink();
-      });
-    }
-    if (grindEl) {
-      grindEl.value = state.grindType;
-      grindEl.addEventListener("change", function () {
-        state.grindType = grindEl.value;
         updateBaleLink();
       });
     }
@@ -595,11 +605,18 @@
       var it = state.items[i];
       html += [
         '<div class="sc-item">',
-        '  <span class="sc-item-name">' + escapeHtml(it.name) + '</span>',
-        '  <div class="sc-qty-box">',
-        '    <button type="button" class="sc-qty-btn" data-sc-idx="' + i + '" data-sc-delta="-1" aria-label="کم کردن">-</button>',
-        '    <span class="sc-qty-val">' + it.qty + '</span>',
-        '    <button type="button" class="sc-qty-btn" data-sc-idx="' + i + '" data-sc-delta="1" aria-label="زیاد کردن">+</button>',
+        '  <div class="sc-item-top">',
+        '    <span class="sc-item-name">' + escapeHtml(it.name) + '</span>',
+        '    <div class="sc-qty-box">',
+        '      <button type="button" class="sc-qty-btn" data-sc-idx="' + i + '" data-sc-delta="-1" aria-label="کم کردن">-</button>',
+        '      <span class="sc-qty-val">' + it.qty + '</span>',
+        '      <button type="button" class="sc-qty-btn" data-sc-idx="' + i + '" data-sc-delta="1" aria-label="زیاد کردن">+</button>',
+        '    </div>',
+        '  </div>',
+        '  <div class="sc-item-grind-row">',
+        '    <select class="sc-grind-select" data-sc-grind-idx="' + i + '" aria-label="نوع آسیاب ' + escapeHtml(it.name) + '">',
+        buildGrindOptionsHtml(it.grind),
+        '    </select>',
         '  </div>',
         '</div>'
       ].join("");
@@ -612,6 +629,17 @@
         var idx = parseInt(this.getAttribute("data-sc-idx"), 10);
         var delta = parseInt(this.getAttribute("data-sc-delta"), 10);
         changeQty(idx, delta);
+      });
+    }
+
+    var grindSelects = container.querySelectorAll(".sc-grind-select");
+    for (var g = 0; g < grindSelects.length; g++) {
+      grindSelects[g].addEventListener("change", function () {
+        var idx = parseInt(this.getAttribute("data-sc-grind-idx"), 10);
+        if (!state.items[idx]) return;
+        state.items[idx].grind = String(this.value || "").trim();
+        saveState();
+        updateBaleLink();
       });
     }
 
@@ -643,7 +671,8 @@
       state.items.push({
         id: cleanId || ("item-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6)),
         name: cleanName,
-        qty: 1
+        qty: 1,
+        grind: ""
       });
     }
 
