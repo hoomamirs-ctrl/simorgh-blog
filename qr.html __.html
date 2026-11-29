@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR کد کلبه چای و قهوه سیمرغ</title>
+  <style>
+    :root {
+      --bg-top: #fbf4e8;
+      --bg-bottom: #f3e4cc;
+      --card-bg: #fffefb;
+      --espresso-dark: #241007;
+      --espresso-mid: #49210e;
+      --caramel: #c9731b;
+      --gold: #d49b4b;
+      --text-main: #26130a;
+      --text-muted: #6f5640;
+      --border-soft: #e3c89e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 20px 14px;
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text-main);
+      font-family: Tahoma, "IranSans", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-wrap {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(36, 16, 7, 0.14);
+    }
+
+    .qr-header {
+      background: linear-gradient(135deg, var(--espresso-dark) 0%, var(--espresso-mid) 100%);
+      color: #ffedd5;
+      padding: 18px 18px 16px;
+      border-bottom: 4px solid var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qr-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #e8bd78;
+      background: #2b1409;
+      flex-shrink: 0;
+    }
+
+    .qr-brand h1 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #ffedd5;
+    }
+
+    .qr-brand p {
+      margin: 0;
+      font-size: 11.5px;
+      color: #f4e2ca;
+      line-height: 1.5;
+    }
+
+    .qr-body {
+      padding: 18px;
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .preset-btn {
+      border: 1px solid #d9bc92;
+      background: #faf3e8;
+      color: var(--espresso-mid);
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 11.5px;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: Tahoma, sans-serif;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn.active {
+      background: linear-gradient(135deg, var(--espresso-dark) 0%, var(--espresso-mid) 100%);
+      color: #ffedd5;
+      border-color: var(--espresso-dark);
+    }
+
+    .input-group {
+      margin-bottom: 14px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: bold;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .url-input {
+      width: 100%;
+      border: 1px solid #d8ba8f;
+      background: #fffdf9;
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      direction: ltr;
+      text-align: left;
+      font-family: Tahoma, sans-serif;
+    }
+
+    .url-input:focus {
+      outline: none;
+      border-color: var(--caramel);
+      box-shadow: 0 0 0 3px rgba(201, 115, 27, 0.14);
+    }
+
+    .canvas-box {
+      background: #faf3e8;
+      border: 1px solid #e6d0ae;
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    #qrCanvas {
+      width: 248px;
+      height: 248px;
+      max-width: 100%;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 8px 20px rgba(38, 17, 8, 0.08);
+    }
+
+    .caption-text {
+      margin-top: 10px;
+      font-size: 11.5px;
+      font-weight: bold;
+      color: var(--espresso-mid);
+      text-align: center;
+      word-break: break-all;
+    }
+
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      border: 0;
+      border-radius: 13px;
+      padding: 11px 12px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: Tahoma, sans-serif;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #d98224 0%, #b55e0d 100%);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(181, 94, 13, 0.24);
+    }
+
+    .btn-secondary {
+      background: #fffdf9;
+      color: var(--text-main);
+      border: 1px solid #d5b68b;
+    }
+
+    .qr-footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 0 18px 16px;
+      line-height: 1.6;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .qr-wrap {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        max-width: 400px;
+      }
+      .preset-row,
+      .input-group,
+      .actions-row {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="qr-wrap">
+    <div class="qr-header">
+      <img src="./1760785858698.jpg" alt="لوگوی کلبه چای و قهوه سیمرغ" class="qr-logo" onerror="this.style.display='none'" />
+      <div class="qr-brand">
+        <h1>کلبه چای و قهوه سیمرغ</h1>
+        <p>تهرانپارس، خ جشنواره، روبروی بهزیستی، پلاک ۴۸<br />تلفن: ۰۲۱-۷۷۳۴۱۳۱۲ | ۰۹۱۲۵۱۸۳۱۴۲</p>
+      </div>
+    </div>
+
+    <div class="qr-body">
+      <div class="preset-row">
+        <button type="button" class="preset-btn active" data-url="https://hoomamirs-ctrl.github.io/simorgh-blog/">منو و سایت سیمرغ</button>
+        <button type="button" class="preset-btn" data-url="https://ble.ir/simorgh_coffee">سفارش در بله (@simorgh_coffee)</button>
+      </div>
+
+      <div class="input-group">
+        <label for="qrInput">آدرس یا متن مقصد QR کد:</label>
+        <input id="qrInput" type="text" class="url-input" value="https://hoomamirs-ctrl.github.io/simorgh-blog/" />
+      </div>
+
+      <div class="canvas-box">
+        <canvas id="qrCanvas" width="440" height="440"></canvas>
+        <div id="qrCaption" class="caption-text">https://hoomamirs-ctrl.github.io/simorgh-blog/</div>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" id="downloadBtn" class="btn-primary">دانلود عکس PNG</button>
+        <button type="button" id="printBtn" class="btn-secondary">چاپ برگه QR</button>
+      </div>
+    </div>
+
+    <div class="qr-footer">
+      اسکن کنید تا مستقیم وارد منوی دان قهوه، چای و ثبت سفارش شوید.
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Minimal, self-contained QR Code generator (Byte mode, ECC level L, versions 1..6)
+     * Works 100% offline without external libraries or network calls.
+     */
+    (function (global) {
+      var EXP = new Array(256);
+      var LOG = new Array(256);
+      (function initGF() {
+        var x = 1;
+        for (var i = 0; i < 255; i++) {
+          EXP[i] = x;
+          LOG[x] = i;
+          x <<= 1;
+          if (x & 0x100) x ^= 0x11d;
+        }
+        for (var j = 255; j < 512; j++) {
+          EXP[j] = EXP[j - 255];
+        }
+      })();
+
+      function gfMul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return EXP[LOG[a] + LOG[b]];
+      }
+
+      function rsGeneratorPoly(ecLen) {
+        var poly = [1];
+        for (var i = 0; i < ecLen; i++) {
+          var next = new Array(poly.length + 1).fill(0);
+          for (var j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], EXP[i]);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+
+      function rsEncode(data, ecLen) {
+        var gen = rsGeneratorPoly(ecLen);
+        var buf = data.slice();
+        for (var z = 0; z < ecLen; z++) buf.push(0);
+        for (var i = 0; i < data.length; i++) {
+          var factor = buf[i];
+          if (factor !== 0) {
+            for (var j = 0; j < gen.length; j++) {
+              buf[i + j] ^= gfMul(gen[j], factor);
+            }
+          }
+        }
+        return buf.slice(data.length);
+      }
+
+      // [version, totalCodewords, ecCodewords] for ECC Level L (versions 1..6)
+      var SPECS = [
+        null,
+        [1, 26, 7],
+        [2, 44, 10],
+        [3, 70, 15],
+        [4, 100, 20],
+        [5, 134, 26],
+        [6, 172, 36]
+      ];
+
+      var ALIGN_CENTERS = {
+        2: [6, 18],
+        3: [6, 22],
+        4: [6, 26],
+        5: [6, 30],
+        6: [6, 34]
+      };
+
+      function toUtf8Bytes(str) {
+        if (typeof TextEncoder !== "undefined") {
+          return Array.from(new TextEncoder().encode(str));
+        }
+        var utf8 = unescape(encodeURIComponent(str));
+        var arr = [];
+        for (var i = 0; i < utf8.length; i++) arr.push(utf8.charCodeAt(i));
+        return arr;
+      }
+
+      function chooseVersion(byteLen) {
+        for (var v = 1; v <= 6; v++) {
+          var spec = SPECS[v];
+          var dataCap = spec[1] - spec[2];
+          // mode (4 bits) + count (8 bits for v1..9) + data (8*byteLen)
+          var maxBytes = Math.floor((dataCap * 8 - 12) / 8);
+          if (byteLen <= maxBytes) return v;
+        }
+        return null;
+      }
+
+      function buildCodewords(bytes, version) {
+        var spec = SPECS[version];
+        var totalCw = spec[1];
+        var ecCw = spec[2];
+        var dataCap = totalCw - ecCw;
+
+        var bits = [];
+        function pushBits(val, len) {
+          for (var i = len - 1; i >= 0; i--) {
+            bits.push((val >> i) & 1);
+          }
+        }
+
+        // Byte mode = 0100
+        pushBits(4, 4);
+        pushBits(bytes.length, 8);
+        for (var b = 0; b < bytes.length; b++) {
+          pushBits(bytes[b], 8);
+        }
+
+        var maxBits = dataCap * 8;
+        var terminator = Math.min(4, maxBits - bits.length);
+        if (terminator > 0) pushBits(0, terminator);
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        var dataCw = [];
+        for (var i = 0; i < bits.length; i += 8) {
+          var byteVal = 0;
+          for (var k = 0; k < 8; k++) byteVal = (byteVal << 1) | bits[i + k];
+          dataCw.push(byteVal);
+        }
+
+        var padToggle = 0;
+        while (dataCw.length < dataCap) {
+          dataCw.push(padToggle === 0 ? 0xec : 0x11);
+          padToggle ^= 1;
+        }
+
+        var ecc = rsEncode(dataCw, ecCw);
+        return dataCw.concat(ecc);
+      }
+
+      function createMatrix(version) {
+        var size = version * 4 + 17;
+        var grid = Array.from({ length: size }, function () {
+          return new Array(size).fill(null);
+        });
+        var reserved = Array.from({ length: size }, function () {
+          return new Array(size).fill(false);
+        });
+
+        function putModule(r, c, val, isReserved) {
+          if (r < 0 || c < 0 || r >= size || c >= size) return;
+          grid[r][c] = val ? 1 : 0;
+          if (isReserved) reserved[r][c] = true;
+        }
+
+        function drawFinder(topR, leftC) {
+          for (var r = -1; r <= 7; r++) {
+            for (var c = -1; c <= 7; c++) {
+              var rr = topR + r;
+              var cc = leftC + c;
+              if (rr < 0 || cc < 0 || rr >= size || cc >= size) continue;
+              var inBorder = r === 0 || r === 6 || c === 0 || c === 6;
+              var inCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              var isDark = inBorder || inCenter;
+              putModule(rr, cc, isDark, true);
+            }
+          }
+        }
+
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        if (ALIGN_CENTERS[version]) {
+          var centers = ALIGN_CENTERS[version];
+          for (var i = 0; i < centers.length; i++) {
+            for (var j = 0; j < centers.length; j++) {
+              var cr = centers[i];
+              var cc = centers[j];
+              if (reserved[cr][cc]) continue;
+              for (var dr = -2; dr <= 2; dr++) {
+                for (var dc = -2; dc <= 2; dc++) {
+                  var dark = Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0);
+                  putModule(cr + dr, cc + dc, dark, true);
+                }
+              }
+            }
+          }
+        }
+
+        // Timing patterns
+        for (var t = 8; t < size - 8; t++) {
+          var bit = t % 2 === 0;
+          if (!reserved[6][t]) putModule(6, t, bit, true);
+          if (!reserved[t][6]) putModule(t, 6, bit, true);
+        }
+
+        // Dark module
+        putModule(size - 8, 8, true, true);
+
+        // Reserve format info areas
+        for (var k = 0; k < 9; k++) {
+          reserved[8][k] = true;
+          reserved[k][8] = true;
+        }
+        for (var m = 0; m < 8; m++) {
+          reserved[8][size - 1 - m] = true;
+          reserved[size - 1 - m][8] = true;
+        }
+
+        return { grid: grid, reserved: reserved, size: size };
+      }
+
+      function placeData(mat, codewords) {
+        var size = mat.size;
+        var bitStream = [];
+        for (var i = 0; i < codewords.length; i++) {
+          for (var b = 7; b >= 0; b--) {
+            bitStream.push((codewords[i] >> b) & 1);
+          }
+        }
+
+        var idx = 0;
+        var upward = true;
+        for (var col = size - 1; col >= 1; col -= 2) {
+          if (col === 6) col = 5;
+          for (var step = 0; step < size; step++) {
+            var row = upward ? size - 1 - step : step;
+            for (var offset = 0; offset <= 1; offset++) {
+              var c = col - offset;
+              if (!mat.reserved[row][c]) {
+                mat.grid[row][c] = idx < bitStream.length ? bitStream[idx] : 0;
+                idx++;
+              }
+            }
+          }
+          upward = !upward;
+        }
+      }
+
+      // Format info bits for ECC Level L (01) and mask 0 (000) -> 0x77c4 (15 bits)
+      var FORMAT_MASK_0_L = [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0];
+
+      function applyMask0AndFormat(mat) {
+        var size = mat.size;
+        for (var r = 0; r < size; r++) {
+          for (var c = 0; c < size; c++) {
+            if (!mat.reserved[r][c] && ((r + c) % 2 === 0)) {
+              mat.grid[r][c] ^= 1;
+            }
+          }
+        }
+
+        var coords1 = [
+          [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
+          [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]
+        ];
+        for (var i = 0; i < 15; i++) {
+          var p1 = coords1[i];
+          mat.grid[p1[0]][p1[1]] = FORMAT_MASK_0_L[i];
+        }
+
+        var coords2 = [
+          [size - 1, 8], [size - 2, 8], [size - 3, 8], [size - 4, 8],
+          [size - 5, 8], [size - 6, 8], [size - 7, 8],
+          [8, size - 8], [8, size - 7], [8, size - 6], [8, size - 5],
+          [8, size - 4], [8, size - 3], [8, size - 2], [8, size - 1]
+        ];
+        for (var j = 0; j < 15; j++) {
+          var p2 = coords2[j];
+          mat.grid[p2[0]][p2[1]] = FORMAT_MASK_0_L[j];
+        }
+      }
+
+      global.generateSimorghQR = function (text) {
+        var bytes = toUtf8Bytes(String(text || "https://hoomamirs-ctrl.github.io/simorgh-blog/"));
+        var version = chooseVersion(bytes.length);
+        if (!version) return null;
+        var cw = buildCodewords(bytes, version);
+        var mat = createMatrix(version);
+        placeData(mat, cw);
+        applyMask0AndFormat(mat);
+        return mat;
+      };
+    })(window);
+
+    (function () {
+      var inputEl = document.getElementById("qrInput");
+      var canvasEl = document.getElementById("qrCanvas");
+      var captionEl = document.getElementById("qrCaption");
+      var downloadBtn = document.getElementById("downloadBtn");
+      var printBtn = document.getElementById("printBtn");
+      var presetBtns = document.querySelectorAll(".preset-btn");
+
+      function renderQR() {
+        var val = (inputEl.value || "").trim() || "https://hoomamirs-ctrl.github.io/simorgh-blog/";
+        captionEl.textContent = val;
+
+        var ctx = canvasEl.getContext("2d");
+        var W = canvasEl.width;
+        var H = canvasEl.height;
+
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, W, H);
+
+        var mat = window.generateSimorghQR(val);
+        if (!mat) {
+          ctx.fillStyle = "#991b1b";
+          ctx.font = "bold 16px Tahoma, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("متن طولانی است؛ لینک کوتاه‌تری وارد کنید", W / 2, H / 2);
+          return;
+        }
+
+        var pad = 28;
+        var innerSize = W - pad * 2;
+        var cellSize = innerSize / mat.size;
+
+        ctx.fillStyle = "#241007";
+        for (var r = 0; r < mat.size; r++) {
+          for (var c = 0; c < mat.size; c++) {
+            if (mat.grid[r][c] === 1) {
+              var x = Math.floor(pad + c * cellSize);
+              var y = Math.floor(pad + r * cellSize);
+              var w = Math.ceil(cellSize);
+              var h = Math.ceil(cellSize);
+              ctx.fillRect(x, y, w, h);
+            }
+          }
+        }
+      }
+
+      inputEl.addEventListener("input", function () {
+        for (var i = 0; i < presetBtns.length; i++) {
+          presetBtns[i].classList.toggle("active", presetBtns[i].getAttribute("data-url") === inputEl.value.trim());
+        }
+        renderQR();
+      });
+
+      for (var i = 0; i < presetBtns.length; i++) {
+        presetBtns[i].addEventListener("click", function () {
+          var targetUrl = this.getAttribute("data-url");
+          inputEl.value = targetUrl;
+          for (var j = 0; j < presetBtns.length; j++) {
+            presetBtns[j].classList.remove("active");
+          }
+          this.classList.add("active");
+          renderQR();
+        });
+      }
+
+      downloadBtn.addEventListener("click", function () {
+        var link = document.createElement("a");
+        link.download = "simorgh-qr.png";
+        link.href = canvasEl.toDataURL("image/png");
+        link.click();
+      });
+
+      printBtn.addEventListener("click", function () {
+        window.print();
+      });
+
+      renderQR();
+    })();
+  </script>
+</body>
+</html>
