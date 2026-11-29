@@ -451,6 +451,73 @@
       text-align: right;
     }
 
+    .home-qr-box {
+      background: #fffdf9;
+      border: 1px solid #e7d4b8;
+      border-radius: 18px;
+      padding: 13px 12px;
+      margin-bottom: 12px;
+      text-align: center;
+      box-shadow: 0 5px 14px rgba(43, 20, 9, 0.04);
+    }
+    .home-qr-title {
+      font-weight: bold;
+      font-size: 12.5px;
+      color: #26130a;
+      margin-bottom: 4px;
+    }
+    .home-qr-sub {
+      font-size: 11px;
+      color: #6f5640;
+      margin-bottom: 10px;
+    }
+    .home-qr-canvas {
+      width: 176px;
+      height: 176px;
+      background: #ffffff;
+      border: 1px solid #ead9c1;
+      border-radius: 14px;
+      display: block;
+      margin: 0 auto;
+    }
+    .home-qr-link-txt {
+      margin-top: 8px;
+      font-size: 10.5px;
+      color: #6f5640;
+      direction: ltr;
+      word-break: break-all;
+    }
+    .home-qr-actions {
+      margin-top: 10px;
+      display: flex;
+      gap: 7px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .home-qr-dl-btn {
+      border: 0;
+      border-radius: 11px;
+      padding: 8px 13px;
+      background: linear-gradient(180deg, #e08216 0%, #c86908 100%);
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 11px;
+      cursor: pointer;
+      font-family: Tahoma, sans-serif;
+    }
+    .home-qr-page-btn {
+      border-radius: 11px;
+      padding: 8px 13px;
+      background: #2b1409;
+      color: #ffedd5;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      font-family: Tahoma, sans-serif;
+    }
+
     .footer-addr {
       background: linear-gradient(180deg, #fffdf9 0%, #fcf5ea 100%);
       border: 1px solid #e7d4b8;
@@ -632,6 +699,17 @@
       </div>
     </div>
 
+    <section class="home-qr-box" id="simorghHomeQrBox" aria-label="QR کد ورود به صفحه اول">
+      <div class="home-qr-title">QR کد ورود به صفحه اول</div>
+      <div class="home-qr-sub">با اسکن این کد مستقیم وارد صفحه اول شوید</div>
+      <canvas id="simorghHomeQrCanvas" class="home-qr-canvas" width="320" height="320"></canvas>
+      <div class="home-qr-link-txt">https://hoomamirs-ctrl.github.io/simorgh-blog/index.html</div>
+      <div class="home-qr-actions">
+        <button type="button" id="simorghHomeQrDownload" class="home-qr-dl-btn">دانلود عکس QR</button>
+        <a href="./qr.html" class="home-qr-page-btn">صفحه کامل QR</a>
+      </div>
+    </section>
+
     <footer class="footer-addr">
       <strong>تهران، تهرانپارس، خیابان جشنواره، روبروی بهزیستی، پلاک ۴۸</strong>
       <div class="footer-sub">امکان خرید حضوری و ارسال پیک در تهرانپارس و اطراف</div>
@@ -739,6 +817,209 @@
         } catch (e) {}
       }
 
+      function initHomeQr() {
+        try {
+          var TARGET_URL = "https://hoomamirs-ctrl.github.io/simorgh-blog/index.html";
+          var EXP = new Array(256);
+          var LOG = new Array(256);
+          var x = 1;
+          for (var i = 0; i < 255; i++) {
+            EXP[i] = x;
+            LOG[x] = i;
+            x <<= 1;
+            if (x & 0x100) x ^= 0x11d;
+          }
+          for (var j = 255; j < 512; j++) EXP[j] = EXP[j - 255];
+
+          function gfMul(a, b) {
+            return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+          }
+
+          function rsEncode(data, ecLen) {
+            var poly = [1];
+            for (var i = 0; i < ecLen; i++) {
+              var next = new Array(poly.length + 1).fill(0);
+              for (var j = 0; j < poly.length; j++) {
+                next[j] ^= poly[j];
+                next[j + 1] ^= gfMul(poly[j], EXP[i]);
+              }
+              poly = next;
+            }
+            var buf = data.slice();
+            for (var z = 0; z < ecLen; z++) buf.push(0);
+            for (var r = 0; r < data.length; r++) {
+              var factor = buf[r];
+              if (factor !== 0) {
+                for (var k = 0; k < poly.length; k++) buf[r + k] ^= gfMul(poly[k], factor);
+              }
+            }
+            return buf.slice(data.length);
+          }
+
+          var SPECS = [null, [1, 26, 7], [2, 44, 10], [3, 70, 15], [4, 100, 20], [5, 134, 26], [6, 172, 36]];
+          var ALIGN = { 2: [6, 18], 3: [6, 22], 4: [6, 26], 5: [6, 30], 6: [6, 34] };
+          var FORMAT_MASK_0_L = [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0];
+
+          function toUtf8Bytes(str) {
+            if (typeof TextEncoder !== "undefined") return Array.from(new TextEncoder().encode(str));
+            var utf8 = unescape(encodeURIComponent(str));
+            var out = [];
+            for (var i = 0; i < utf8.length; i++) out.push(utf8.charCodeAt(i));
+            return out;
+          }
+
+          var bytes = toUtf8Bytes(TARGET_URL);
+          var version = null;
+          for (var v = 1; v <= 6; v++) {
+            var sp = SPECS[v];
+            var maxB = Math.floor(((sp[1] - sp[2]) * 8 - 12) / 8);
+            if (bytes.length <= maxB) { version = v; break; }
+          }
+          if (!version) return;
+
+          var spec = SPECS[version];
+          var dataCap = spec[1] - spec[2];
+          var bits = [];
+          function pushBits(val, len) {
+            for (var b = len - 1; b >= 0; b--) bits.push((val >> b) & 1);
+          }
+          pushBits(4, 4);
+          pushBits(bytes.length, 8);
+          for (var d = 0; d < bytes.length; d++) pushBits(bytes[d], 8);
+          var term = Math.min(4, dataCap * 8 - bits.length);
+          if (term > 0) pushBits(0, term);
+          while (bits.length % 8 !== 0) bits.push(0);
+
+          var dataCw = [];
+          for (var idx = 0; idx < bits.length; idx += 8) {
+            var val = 0;
+            for (var n = 0; n < 8; n++) val = (val << 1) | bits[idx + n];
+            dataCw.push(val);
+          }
+          var toggle = 0;
+          while (dataCw.length < dataCap) {
+            dataCw.push(toggle === 0 ? 0xec : 0x11);
+            toggle ^= 1;
+          }
+          var cw = dataCw.concat(rsEncode(dataCw, spec[2]));
+
+          var size = version * 4 + 17;
+          var grid = Array.from({ length: size }, function () { return new Array(size).fill(null); });
+          var reserved = Array.from({ length: size }, function () { return new Array(size).fill(false); });
+
+          function put(row, col, isDark, res) {
+            if (row < 0 || col < 0 || row >= size || col >= size) return;
+            grid[row][col] = isDark ? 1 : 0;
+            if (res) reserved[row][col] = true;
+          }
+
+          function drawFinder(tr, lc) {
+            for (var r = -1; r <= 7; r++) {
+              for (var c = -1; c <= 7; c++) {
+                var dark = (r === 0 || r === 6 || c === 0 || c === 6) || (r >= 2 && r <= 4 && c >= 2 && c <= 4);
+                put(tr + r, lc + c, dark, true);
+              }
+            }
+          }
+
+          drawFinder(0, 0);
+          drawFinder(0, size - 7);
+          drawFinder(size - 7, 0);
+
+          if (ALIGN[version]) {
+            var centers = ALIGN[version];
+            for (var ci = 0; ci < centers.length; ci++) {
+              for (var cj = 0; cj < centers.length; cj++) {
+                var cr = centers[ci], cc = centers[cj];
+                if (reserved[cr][cc]) continue;
+                for (var dr = -2; dr <= 2; dr++) {
+                  for (var dc = -2; dc <= 2; dc++) {
+                    put(cr + dr, cc + dc, Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0), true);
+                  }
+                }
+              }
+            }
+          }
+
+          for (var t = 8; t < size - 8; t++) {
+            put(6, t, t % 2 === 0, true);
+            put(t, 6, t % 2 === 0, true);
+          }
+          put(size - 8, 8, true, true);
+
+          for (var rk = 0; rk < 9; rk++) {
+            reserved[8][rk] = true;
+            reserved[rk][8] = true;
+          }
+          for (var rm = 0; rm < 8; rm++) {
+            reserved[8][size - 1 - rm] = true;
+            reserved[size - 1 - rm][8] = true;
+          }
+
+          var stream = [];
+          for (var cwi = 0; cwi < cw.length; cwi++) {
+            for (var bit = 7; bit >= 0; bit--) stream.push((cw[cwi] >> bit) & 1);
+          }
+
+          var sIdx = 0;
+          var upward = true;
+          for (var col = size - 1; col >= 1; col -= 2) {
+            if (col === 6) col = 5;
+            for (var step = 0; step < size; step++) {
+              var row = upward ? size - 1 - step : step;
+              for (var off = 0; off <= 1; off++) {
+                var c = col - off;
+                if (!reserved[row][c]) {
+                  grid[row][c] = sIdx < stream.length ? stream[sIdx] : 0;
+                  sIdx++;
+                }
+              }
+            }
+            upward = !upward;
+          }
+
+          for (var mr = 0; mr < size; mr++) {
+            for (var mc = 0; mc < size; mc++) {
+              if (!reserved[mr][mc] && ((mr + mc) % 2 === 0)) grid[mr][mc] ^= 1;
+            }
+          }
+
+          var f1 = [[8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8], [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]];
+          var f2 = [[size - 1, 8], [size - 2, 8], [size - 3, 8], [size - 4, 8], [size - 5, 8], [size - 6, 8], [size - 7, 8], [8, size - 8], [8, size - 7], [8, size - 6], [8, size - 5], [8, size - 4], [8, size - 3], [8, size - 2], [8, size - 1]];
+          for (var fi = 0; fi < 15; fi++) {
+            grid[f1[fi][0]][f1[fi][1]] = FORMAT_MASK_0_L[fi];
+            grid[f2[fi][0]][f2[fi][1]] = FORMAT_MASK_0_L[fi];
+          }
+
+          var canvas = document.getElementById("simorghHomeQrCanvas");
+          if (!canvas) return;
+          var ctx = canvas.getContext("2d");
+          var pad = 22;
+          var cell = (canvas.width - pad * 2) / size;
+
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = "#241007";
+          for (var gr = 0; gr < size; gr++) {
+            for (var gc = 0; gc < size; gc++) {
+              if (grid[gr][gc] === 1) {
+                ctx.fillRect(Math.floor(pad + gc * cell), Math.floor(pad + gr * cell), Math.ceil(cell), Math.ceil(cell));
+              }
+            }
+          }
+
+          var dlBtn = document.getElementById("simorghHomeQrDownload");
+          if (dlBtn) {
+            dlBtn.addEventListener("click", function () {
+              var link = document.createElement("a");
+              link.download = "simorgh-first-page-qr.png";
+              link.href = canvas.toDataURL("image/png");
+              link.click();
+            });
+          }
+        } catch (e) {}
+      }
+
       function initPageExtras() {
         try {
           var quickBaleLink = document.getElementById("quickConsultBaleLink");
@@ -789,6 +1070,7 @@
       function startPageUi() {
         initAccordions();
         initCopyAddress();
+        initHomeQr();
         initPageExtras();
         renderStoreStatus();
         setInterval(renderStoreStatus, 1000);
