@@ -1,5 +1,6 @@
 (function () {
   var STORAGE_KEY = "simorgh_user_invoice_items_v2";
+  var META_KEY = "simorgh_user_invoice_meta_v1";
   var BALE_HANDLE = "simorgh_coffee";
 
   function loadItems() {
@@ -7,6 +8,17 @@
       var raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
       return Array.isArray(raw) ? raw : [];
     } catch (e) { return []; }
+  }
+
+  function loadMeta() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(META_KEY) || "{}");
+      return raw && typeof raw === "object" ? raw : {};
+    } catch (e) { return {}; }
+  }
+
+  function saveMeta(meta) {
+    try { localStorage.setItem(META_KEY, JSON.stringify(meta || {})); } catch (e) {}
   }
 
   function emitCartChange(items) {
@@ -81,12 +93,30 @@
     saveItems(items);
   }
 
-  function buildInvoiceText(items, customerName, deliveryType) {
+  function readFormMeta() {
+    var meta = {
+      name: (document.getElementById("invCustomerName") && document.getElementById("invCustomerName").value || "").trim(),
+      phone: (document.getElementById("invCustomerPhone") && document.getElementById("invCustomerPhone").value || "").trim(),
+      delivery: (document.getElementById("invDeliveryType") && document.getElementById("invDeliveryType").value) || "حضوری",
+      address: (document.getElementById("invCustomerAddress") && document.getElementById("invCustomerAddress").value || "").trim(),
+      note: (document.getElementById("invOrderNote") && document.getElementById("invOrderNote").value || "").trim()
+    };
+    saveMeta(meta);
+    return meta;
+  }
+
+  function buildInvoiceText(items, meta) {
+    var m = meta || {};
     var totalKg = 0;
     var totalUnits = 0;
-    var lines = ["فاکتور سفارش — کلبه چای و قهوه سیمرغ", "تهرانپارس، خ جشنواره، پلاک ۴۸"];
-    if (customerName) lines.push("مشتری: " + customerName);
-    lines.push("تحویل: " + (deliveryType || "حضوری"));
+    var lines = [
+      "فاکتور سفارش — کلبه چای و قهوه سیمرغ",
+      "مبدأ: تهرانپارس، خ جشنواره، پلاک ۴۸",
+      "تحویل: " + (m.delivery || "حضوری")
+    ];
+    if (m.name) lines.push("نام مشتری: " + m.name);
+    if (m.phone) lines.push("شماره تماس: " + m.phone);
+    if (m.address) lines.push("آدرس تحویل: " + m.address);
     lines.push("-------------------");
     items.forEach(function (it, i) {
       if (it.weightKg) {
@@ -99,6 +129,10 @@
         lines.push((i + 1) + ". " + it.name + " | " + q + " عدد");
       }
     });
+    if (m.note) {
+      lines.push("-------------------");
+      lines.push("توضیحات: " + m.note);
+    }
     lines.push("-------------------");
     var summary = ["تعداد ردیف: " + items.length];
     if (totalKg > 0) summary.push("مجموع وزن: " + formatKg(totalKg) + " کیلو");
@@ -107,23 +141,40 @@
     return lines.join("\n");
   }
 
+  function validateDeliveryMeta(meta) {
+    var warnEl = document.getElementById("invWarnLine");
+    if (!warnEl) return true;
+    if (meta.delivery === "پیک تهرانپارس" && (!meta.address || !meta.phone)) {
+      warnEl.textContent = "برای ارسال با پیک، وارد کردن شماره تماس و آدرس تحویل را تکمیل کنید.";
+      warnEl.style.display = "block";
+      return false;
+    }
+    warnEl.textContent = "";
+    warnEl.style.display = "none";
+    return true;
+  }
+
   function ensureModal() {
     if (document.getElementById("simorghInvoiceBackdrop")) return;
     var style = document.createElement("style");
     style.textContent =
       "#simorghInvoiceBackdrop{position:fixed;inset:0;background:rgba(24,11,5,.62);display:none;align-items:flex-end;justify-content:center;z-index:5500;padding:10px}" +
       "#simorghInvoiceBackdrop.open{display:flex}" +
-      "#simorghInvoiceCard{width:100%;max-width:540px;max-height:86vh;overflow:auto;background:#fffdf9;border:1px solid #e3c89e;border-radius:22px;padding:15px;direction:rtl;font-family:Tahoma,sans-serif;color:#26130a}" +
+      "#simorghInvoiceCard{width:100%;max-width:540px;max-height:88vh;overflow:auto;background:#fffdf9;border:1px solid #e3c89e;border-radius:22px;padding:15px;direction:rtl;font-family:Tahoma,sans-serif;color:#26130a}" +
       ".inv-row{border:1px solid #ead9c1;background:#fffefb;border-radius:14px;padding:10px;margin-bottom:8px;display:flex;flex-direction:column;gap:6px}" +
       ".inv-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:bold;font-size:12px}" +
       ".inv-controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center}" +
-      ".inv-controls select,.inv-controls button,.inv-input{border:1px solid #dfc6a2;border-radius:9px;padding:6px 8px;font-size:11px;font-family:Tahoma,sans-serif;background:#fff}" +
-      ".inv-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}" +
+      ".inv-controls select,.inv-controls button,.inv-input,.inv-textarea{border:1px solid #dfc6a2;border-radius:9px;padding:7px 9px;font-size:11.5px;font-family:Tahoma,sans-serif;background:#fff;color:#26130a}" +
+      ".inv-meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 6px}" +
+      ".inv-full{width:100%;margin-bottom:6px}" +
+      ".inv-textarea{width:100%;min-height:54px;resize:vertical;margin-bottom:6px}" +
+      ".inv-warn{display:none;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:7px 9px;font-size:11px;margin-bottom:6px}" +
       ".inv-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}" +
       ".inv-btn{border:0;border-radius:11px;padding:10px;font-weight:bold;font-size:11.5px;cursor:pointer;font-family:Tahoma,sans-serif;color:#fff;text-decoration:none;text-align:center}" +
       ".inv-bale{background:#0284c7}.inv-copy{background:#15803d}.inv-png{background:#d97706}.inv-clear{background:#7f1d1d}";
     document.head.appendChild(style);
 
+    var savedMeta = loadMeta();
     var wrap = document.createElement("div");
     wrap.id = "simorghInvoiceBackdrop";
     wrap.innerHTML =
@@ -133,10 +184,17 @@
           '<button type="button" id="invCloseBtn" style="border:0;background:#2b1409;color:#fff;border-radius:9px;padding:5px 10px;cursor:pointer">بستن</button>' +
         '</div>' +
         '<div id="invItemsList"></div>' +
-        '<div class="inv-meta">' +
-          '<input type="text" id="invCustomerName" class="inv-input" placeholder="نام مشتری (اختیاری)" />' +
-          '<select id="invDeliveryType" class="inv-input"><option value="حضوری">تحویل حضوری</option><option value="پیک تهرانپارس">پیک تهرانپارس</option></select>' +
+        '<div class="inv-meta-grid">' +
+          '<input type="text" id="invCustomerName" class="inv-input" placeholder="نام و نام خانوادگی" value="' + (savedMeta.name || "").replace(/"/g, "&quot;") + '" />' +
+          '<input type="tel" id="invCustomerPhone" class="inv-input" placeholder="شماره تماس (مثال: 0912...)" value="' + (savedMeta.phone || "").replace(/"/g, "&quot;") + '" />' +
         '</div>' +
+        '<select id="invDeliveryType" class="inv-input inv-full">' +
+          '<option value="حضوری"' + (savedMeta.delivery === "حضوری" ? " selected" : "") + '>تحویل حضوری (تهرانپارس، خ جشنواره، پلاک ۴۸)</option>' +
+          '<option value="پیک تهرانپارس"' + (savedMeta.delivery === "پیک تهرانپارس" ? " selected" : "") + '>ارسال با پیک تهرانپارس</option>' +
+        '</select>' +
+        '<input type="text" id="invCustomerAddress" class="inv-input inv-full" placeholder="آدرس تحویل (کوچه، پلاک، طبقه، واحد)" value="' + (savedMeta.address || "").replace(/"/g, "&quot;") + '" />' +
+        '<textarea id="invOrderNote" class="inv-textarea" placeholder="توضیحات تکمیلی (مثلاً زمان تحویل یا آسیاب سفارشی)">' + (savedMeta.note || "") + '</textarea>' +
+        '<div id="invWarnLine" class="inv-warn"></div>' +
         '<div id="invSummaryLine" style="font-size:11.5px;font-weight:bold;color:#6b421d;margin-bottom:6px"></div>' +
         '<div class="inv-actions">' +
           '<a id="invSendBaleBtn" class="inv-btn inv-bale" target="_blank" rel="noopener noreferrer">ارسال در بله</a>' +
@@ -148,6 +206,7 @@
     document.body.appendChild(wrap);
 
     function closeModal() {
+      readFormMeta();
       wrap.classList.remove("open");
       emitCartChange(loadItems());
     }
@@ -156,10 +215,19 @@
     document.getElementById("invCloseBtn").addEventListener("click", closeModal);
     document.getElementById("invClearBtn").addEventListener("click", function () { saveItems([]); renderModal(); });
 
+    document.getElementById("invSendBaleBtn").addEventListener("click", function (e) {
+      var items = loadItems();
+      var meta = readFormMeta();
+      if (!items.length) { e.preventDefault(); return alert("فاکتور خالی است."); }
+      validateDeliveryMeta(meta);
+    });
+
     document.getElementById("invCopyBtn").addEventListener("click", function () {
       var items = loadItems();
       if (!items.length) return alert("فاکتور خالی است.");
-      var txt = buildInvoiceText(items, document.getElementById("invCustomerName").value.trim(), document.getElementById("invDeliveryType").value);
+      var meta = readFormMeta();
+      validateDeliveryMeta(meta);
+      var txt = buildInvoiceText(items, meta);
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(function () {});
       var btn = this;
       btn.textContent = "کپی شد ✓";
@@ -169,10 +237,12 @@
     document.getElementById("invPngBtn").addEventListener("click", function () {
       var items = loadItems();
       if (!items.length) return alert("فاکتور خالی است.");
-      var lines = buildInvoiceText(items, document.getElementById("invCustomerName").value.trim(), document.getElementById("invDeliveryType").value).split("\n");
+      var meta = readFormMeta();
+      validateDeliveryMeta(meta);
+      var lines = buildInvoiceText(items, meta).split("\n");
       var canvas = document.createElement("canvas");
-      canvas.width = 720;
-      canvas.height = Math.max(360, 110 + lines.length * 36);
+      canvas.width = 760;
+      canvas.height = Math.max(400, 120 + lines.length * 36);
       var ctx = canvas.getContext("2d");
       ctx.fillStyle = "#fffdf9";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -180,9 +250,9 @@
       ctx.lineWidth = 4;
       ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
       ctx.fillStyle = "#26130a";
-      ctx.font = "bold 22px Tahoma, sans-serif";
+      ctx.font = "bold 21px Tahoma, sans-serif";
       ctx.textAlign = "right";
-      lines.forEach(function (ln, idx) { ctx.fillText(ln, canvas.width - 44, 68 + idx * 34); });
+      lines.forEach(function (ln, idx) { ctx.fillText(ln, canvas.width - 42, 66 + idx * 34); });
       var a = document.createElement("a");
       a.download = "simorgh-invoice.png";
       a.href = canvas.toDataURL("image/png");
@@ -196,6 +266,7 @@
     var listEl = document.getElementById("invItemsList");
     var sumEl = document.getElementById("invSummaryLine");
     var baleBtn = document.getElementById("invSendBaleBtn");
+    var addrInput = document.getElementById("invCustomerAddress");
     var totalKg = 0;
 
     if (!items.length) {
@@ -245,13 +316,23 @@
       });
     });
 
-    function refreshBaleLink() {
-      var txt = buildInvoiceText(items, document.getElementById("invCustomerName").value.trim(), document.getElementById("invDeliveryType").value);
+    function refreshMetaAndLink() {
+      var meta = readFormMeta();
+      if (addrInput) {
+        addrInput.style.borderColor = meta.delivery === "پیک تهرانپارس" ? "#d97706" : "#dfc6a2";
+      }
+      validateDeliveryMeta(meta);
+      var txt = buildInvoiceText(items, meta);
       baleBtn.href = "https://ble.ir/" + BALE_HANDLE + "?text=" + encodeURIComponent(txt);
     }
-    refreshBaleLink();
-    document.getElementById("invCustomerName").oninput = refreshBaleLink;
-    document.getElementById("invDeliveryType").onchange = refreshBaleLink;
+
+    refreshMetaAndLink();
+    ["invCustomerName", "invCustomerPhone", "invCustomerAddress", "invOrderNote"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.oninput = refreshMetaAndLink;
+    });
+    var delEl = document.getElementById("invDeliveryType");
+    if (delEl) delEl.onchange = refreshMetaAndLink;
   }
 
   document.addEventListener("click", function (e) {
