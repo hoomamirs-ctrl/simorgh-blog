@@ -43,16 +43,24 @@
       background: linear-gradient(180deg, #fffefb 0%, #fff8ee 100%);
       border: 1px solid #e7d1b0;
       border-radius: 24px;
-      padding: 20px 16px 18px;
+      padding: 18px 16px 16px;
       text-align: center;
       box-shadow: 0 10px 26px rgba(43, 20, 9, 0.07);
       margin-bottom: 12px;
       position: relative;
     }
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 12px;
+      flex-wrap: nowrap;
+    }
     .logo-circle {
       width: 82px;
       height: 82px;
-      margin: 0 auto 10px;
+      margin: 0;
       border-radius: 50%;
       border: 2.5px solid #d49b4b;
       box-shadow: 0 0 0 4px rgba(212, 155, 75, 0.16), 0 6px 14px rgba(43, 20, 9, 0.12);
@@ -64,8 +72,59 @@
       font-size: 10.5px;
       font-weight: bold;
       color: #7c3e08;
+      flex-shrink: 0;
     }
     .logo-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .hero-qr-mini {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      background: #fffdf9;
+      border: 1px solid #e7d4b8;
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 4px 12px rgba(43, 20, 9, 0.06);
+      flex-shrink: 0;
+    }
+    .hero-qr-canvas {
+      width: 72px;
+      height: 72px;
+      background: #ffffff;
+      border-radius: 8px;
+      border: 1px solid #ead9c1;
+      display: block;
+    }
+    .hero-qr-btns {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .hero-qr-dl-btn {
+      border: 0;
+      border-radius: 7px;
+      padding: 3px 7px;
+      background: linear-gradient(180deg, #e08216 0%, #c86908 100%);
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 9.5px;
+      cursor: pointer;
+      font-family: Tahoma, sans-serif;
+      white-space: nowrap;
+    }
+    .hero-qr-link-btn {
+      border-radius: 7px;
+      padding: 3px 7px;
+      background: #2b1409;
+      color: #ffedd5;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 9.5px;
+      font-family: Tahoma, sans-serif;
+      white-space: nowrap;
+    }
+
     .brand-title {
       margin: 0 0 5px;
       font-size: 19.5px;
@@ -451,73 +510,6 @@
       text-align: right;
     }
 
-    .home-qr-box {
-      background: #fffdf9;
-      border: 1px solid #e7d4b8;
-      border-radius: 18px;
-      padding: 13px 12px;
-      margin-bottom: 12px;
-      text-align: center;
-      box-shadow: 0 5px 14px rgba(43, 20, 9, 0.04);
-    }
-    .home-qr-title {
-      font-weight: bold;
-      font-size: 12.5px;
-      color: #26130a;
-      margin-bottom: 4px;
-    }
-    .home-qr-sub {
-      font-size: 11px;
-      color: #6f5640;
-      margin-bottom: 10px;
-    }
-    .home-qr-canvas {
-      width: 176px;
-      height: 176px;
-      background: #ffffff;
-      border: 1px solid #ead9c1;
-      border-radius: 14px;
-      display: block;
-      margin: 0 auto;
-    }
-    .home-qr-link-txt {
-      margin-top: 8px;
-      font-size: 10.5px;
-      color: #6f5640;
-      direction: ltr;
-      word-break: break-all;
-    }
-    .home-qr-actions {
-      margin-top: 10px;
-      display: flex;
-      gap: 7px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .home-qr-dl-btn {
-      border: 0;
-      border-radius: 11px;
-      padding: 8px 13px;
-      background: linear-gradient(180deg, #e08216 0%, #c86908 100%);
-      color: #ffffff;
-      font-weight: bold;
-      font-size: 11px;
-      cursor: pointer;
-      font-family: Tahoma, sans-serif;
-    }
-    .home-qr-page-btn {
-      border-radius: 11px;
-      padding: 8px 13px;
-      background: #2b1409;
-      color: #ffedd5;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 11px;
-      display: inline-flex;
-      align-items: center;
-      font-family: Tahoma, sans-serif;
-    }
-
     .footer-addr {
       background: linear-gradient(180deg, #fffdf9 0%, #fcf5ea 100%);
       border: 1px solid #e7d4b8;
@@ -598,15 +590,26 @@
     <div class="addr-pill">تهرانپارس • خیابان جشنواره • پلاک ۴۸</div>
 
     <header class="hero-card">
-      <div class="logo-circle">
-        <img
-          src="./1760785858698.jpg"
-          alt="لوگوی کلبه چای و قهوه سیمرغ"
-          onload="var fb=document.getElementById('idxLogoFb');if(fb)fb.style.display='none';"
-          onerror="this.style.display='none';var fb=document.getElementById('idxLogoFb');if(fb)fb.style.display='block';"
-        />
-        <span id="idxLogoFb">SIMORGH</span>
+      <div class="hero-top-row">
+        <div class="logo-circle">
+          <img
+            src="./1760785858698.jpg"
+            alt="لوگوی کلبه چای و قهوه سیمرغ"
+            onload="var fb=document.getElementById('idxLogoFb');if(fb)fb.style.display='none';"
+            onerror="this.style.display='none';var fb=document.getElementById('idxLogoFb');if(fb)fb.style.display='block';"
+          />
+          <span id="idxLogoFb">SIMORGH</span>
+        </div>
+
+        <div class="hero-qr-mini" id="simorghHomeQrBox" aria-label="QR کد ورود به صفحه اول">
+          <canvas id="simorghHomeQrCanvas" class="hero-qr-canvas" width="320" height="320"></canvas>
+          <div class="hero-qr-btns">
+            <button type="button" id="simorghHomeQrDownload" class="hero-qr-dl-btn">دانلود QR</button>
+            <a href="./qr.html" class="hero-qr-link-btn">بزرگ</a>
+          </div>
+        </div>
       </div>
+
       <h1 class="brand-title">کلبه چای و قهوه سیمرغ</h1>
       <p class="brand-sub">عطر اصیل قهوه تازه رست و چای منتخب در تهرانپارس</p>
     </header>
@@ -698,17 +701,6 @@
         </div>
       </div>
     </div>
-
-    <section class="home-qr-box" id="simorghHomeQrBox" aria-label="QR کد ورود به صفحه اول">
-      <div class="home-qr-title">QR کد ورود به صفحه اول</div>
-      <div class="home-qr-sub">با اسکن این کد مستقیم وارد صفحه اول شوید</div>
-      <canvas id="simorghHomeQrCanvas" class="home-qr-canvas" width="320" height="320"></canvas>
-      <div class="home-qr-link-txt">https://hoomamirs-ctrl.github.io/simorgh-blog/index.html</div>
-      <div class="home-qr-actions">
-        <button type="button" id="simorghHomeQrDownload" class="home-qr-dl-btn">دانلود عکس QR</button>
-        <a href="./qr.html" class="home-qr-page-btn">صفحه کامل QR</a>
-      </div>
-    </section>
 
     <footer class="footer-addr">
       <strong>تهران، تهرانپارس، خیابان جشنواره، روبروی بهزیستی، پلاک ۴۸</strong>
