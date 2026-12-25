@@ -1,4 +1,4 @@
-const CACHE_NAME = "simorgh-cache-v20261225";
+const CACHE_NAME = "simorgh-cache-v20261225-2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -37,7 +37,6 @@ self.addEventListener("fetch", (event) => {
   const reqUrl = new URL(event.request.url);
   if (reqUrl.origin !== self.location.origin) return;
 
-  // برای صفحات HTML: تلاش از شبکه و در صورت آفلاین بودن بازگشت به کش
   if (event.request.mode === "navigate" || reqUrl.pathname.endsWith(".html")) {
     event.respondWith(
       fetch(event.request)
@@ -51,7 +50,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // برای دارایی‌های ثابت: Cache-First با به‌روزرسانی پس‌زمینه
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const netFetch = fetch(event.request)
