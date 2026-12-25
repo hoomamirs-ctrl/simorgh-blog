@@ -4,249 +4,50 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#2b1409" />
-  <link rel="manifest" href="./manifest.json?v=20261128" />
+  <link rel="manifest" href="./manifest.json?v=20261225" />
   <title>سوغاتی و شیرین‌کام | کلبه چای و قهوه سیمرغ</title>
-  <meta name="description" content="سوغاتی و شیرین‌کام‌های کلبه چای و قهوه سیمرغ در تهرانپارس — انواع نبات و قند یزد، حلوا ارده، ارده و شیره نبات." />
   <style>
-    * { box-sizing: border-box !important; }
-    html, body {
-      margin: 0 !important;
-      padding: 0 !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      overflow-x: hidden !important;
-      background: #f5efe6 !important;
-      color: #26130a !important;
-      font-family: Tahoma, "IranSans", sans-serif !important;
-      font-size: 13px !important;
-      line-height: 1.65 !important;
-    }
-    body { padding-bottom: 96px !important; }
-    .ltr-pin { direction: ltr !important; unicode-bidi: isolate !important; display: inline-block !important; }
-    .page-wrap {
-      width: 100% !important;
-      max-width: 560px !important;
-      margin: 0 auto !important;
-      padding: 12px !important;
-      display: block !important;
-    }
-    .top-bar {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      gap: 8px !important;
-      margin-bottom: 10px !important;
-      width: 100% !important;
-    }
-    .back-home-btn {
-      text-decoration: none !important;
-      background: #fffdf9 !important;
-      border: 1px solid #e2ceb3 !important;
-      color: #26130a !important;
-      padding: 6px 12px !important;
-      border-radius: 999px !important;
-      font-size: 11px !important;
-      font-weight: bold !important;
-      white-space: nowrap !important;
-    }
-    .top-pill {
-      background: #fffaf2 !important;
-      border: 1px solid #e6d5bc !important;
-      color: #6b4c35 !important;
-      padding: 5px 12px !important;
-      border-radius: 999px !important;
-      font-size: 11px !important;
-      font-weight: bold !important;
-      white-space: nowrap !important;
-    }
-    .head-card {
-      width: 100% !important;
-      background: #fffdf9 !important;
-      border: 1px solid #ead9c1 !important;
-      border-radius: 20px !important;
-      padding: 15px 14px !important;
-      text-align: center !important;
-      box-shadow: 0 6px 18px rgba(38, 19, 10, 0.05) !important;
-      margin-bottom: 10px !important;
-      display: block !important;
-    }
-    .logo-mini {
-      width: 64px !important;
-      height: 64px !important;
-      margin: 0 auto 8px !important;
-      border-radius: 50% !important;
-      border: 2px solid #d7b285 !important;
-      background: #fff !important;
-      overflow: hidden !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      font-size: 10px !important;
-      font-weight: bold !important;
-      color: #7c3e08 !important;
-    }
-    .logo-mini img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; }
-    .head-title { margin: 0 0 4px !important; font-size: 18px !important; font-weight: bold !important; color: #26130a !important; }
-    .head-sub { margin: 0 !important; font-size: 11.5px !important; color: #6b5848 !important; }
-    .nav-pills {
-      width: 100% !important;
-      display: grid !important;
-      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-      gap: 6px !important;
-      margin-bottom: 10px !important;
-    }
-    .nav-pill {
-      display: block !important;
-      width: 100% !important;
-      text-align: center !important;
-      text-decoration: none !important;
-      background: #fffdf9 !important;
-      border: 1px solid #ead9c1 !important;
-      border-radius: 12px !important;
-      padding: 8px 6px !important;
-      font-size: 11px !important;
-      font-weight: bold !important;
-      color: #26130a !important;
-    }
-    .nav-pill.active {
-      background: #2b1409 !important;
-      border-color: #2b1409 !important;
-      color: #ffffff !important;
-    }
-    .section-label {
-      width: 100% !important;
-      display: block !important;
-      font-size: 12px !important;
-      font-weight: bold !important;
-      color: #6b4c35 !important;
-      margin: 12px 2px 6px !important;
-      text-align: right !important;
-    }
-    .items-list {
-      width: 100% !important;
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 8px !important;
-      margin-bottom: 12px !important;
-    }
-    .product-card {
-      width: 100% !important;
-      background: #fffdf9 !important;
-      border: 1px solid #ead9c1 !important;
-      border-radius: 16px !important;
-      padding: 12px !important;
-      display: flex !important;
-      flex-direction: row !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      gap: 10px !important;
-    }
-    .product-info {
-      flex: 1 1 auto !important;
-      min-width: 0 !important;
-      text-align: right !important;
-    }
-    .product-info strong {
-      display: block !important;
-      font-size: 12.5px !important;
-      color: #26130a !important;
-      margin-bottom: 3px !important;
-      line-height: 1.5 !important;
-    }
-    .product-info p {
-      margin: 0 0 5px !important;
-      font-size: 11px !important;
-      color: #6b5848 !important;
-      line-height: 1.55 !important;
-    }
-    .product-tag {
-      display: inline-block !important;
-      background: #faf4eb !important;
-      border: 1px solid #ead9c1 !important;
-      color: #7c3e08 !important;
-      border-radius: 999px !important;
-      padding: 2px 8px !important;
-      font-size: 10px !important;
-      font-weight: bold !important;
-      white-space: nowrap !important;
-    }
-    .add-btn {
-      border: 0 !important;
-      background: #d97706 !important;
-      color: #ffffff !important;
-      padding: 8px 11px !important;
-      border-radius: 10px !important;
-      font-weight: bold !important;
-      font-size: 11px !important;
-      cursor: pointer !important;
-      font-family: Tahoma, sans-serif !important;
-      flex: 0 0 auto !important;
-      white-space: nowrap !important;
-      transition: background 0.18s ease, transform 0.12s ease !important;
-    }
-    .add-btn:active { transform: scale(0.97) !important; }
-    .add-btn.added { background: #15803d !important; }
-    .link-btn {
-      text-decoration: none !important;
-      background: #2b1409 !important;
-      color: #ffffff !important;
-      padding: 8px 11px !important;
-      border-radius: 10px !important;
-      font-weight: bold !important;
-      font-size: 11px !important;
-      flex: 0 0 auto !important;
-      white-space: nowrap !important;
-    }
-    .note-box {
-      width: 100% !important;
-      display: block !important;
-      background: #fffdf9 !important;
-      border: 1px dashed #d7b285 !important;
-      border-radius: 16px !important;
-      padding: 12px !important;
-      text-align: center !important;
-      font-size: 11px !important;
-      color: #5c4636 !important;
-      margin-bottom: 12px !important;
-    }
-    .bottom-bar {
-      position: fixed !important;
-      bottom: 0 !important;
-      left: 0 !important;
-      right: 0 !important;
-      background: #fffdf9 !important;
-      border-top: 1px solid #e5d4bc !important;
-      padding: 8px !important;
-      z-index: 4000 !important;
-      direction: rtl !important;
-    }
-    .bottom-bar-inner {
-      max-width: 560px !important;
-      margin: 0 auto !important;
-      display: grid !important;
-      grid-template-columns: 1fr 1fr 1.35fr !important;
-      gap: 6px !important;
-    }
-    .bar-call, .bar-bale, .bar-invoice {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      width: 100% !important;
-      min-height: 38px !important;
-      border-radius: 11px !important;
-      padding: 8px 6px !important;
-      font-weight: bold !important;
-      font-size: 11.5px !important;
-      text-decoration: none !important;
-      border: 0 !important;
-      color: #ffffff !important;
-      font-family: Tahoma, sans-serif !important;
-      cursor: pointer !important;
-      white-space: nowrap !important;
-    }
-    .bar-call { background: #15803d !important; }
-    .bar-bale { background: #0284c7 !important; }
-    .bar-invoice { background: #b45d0b !important; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; width: 100%; overflow-x: hidden; background: #f5efe6; color: #26130a; font-family: Tahoma, "IranSans", sans-serif; font-size: 13px; line-height: 1.65; }
+    body { padding-bottom: 96px; }
+    .ltr-pin { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .page-wrap { width: 100%; max-width: 560px; margin: 0 auto; padding: 12px; }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .back-home-btn, .top-pill { text-decoration: none; background: #fffdf9; border: 1px solid #e2ceb3; color: #26130a; padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: bold; }
+    .head-card { background: #fffdf9; border: 1px solid #ead9c1; border-radius: 20px; padding: 15px 14px; text-align: center; margin-bottom: 10px; }
+    .logo-mini { width: 64px; height: 64px; margin: 0 auto 8px; border-radius: 50%; border: 2px solid #d7b285; overflow: hidden; }
+    .logo-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .head-title { margin: 0 0 4px; font-size: 18px; font-weight: bold; }
+    .head-sub { margin: 0; font-size: 11.5px; color: #6b5848; }
+    .nav-pills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+    .nav-pill { display: block; text-align: center; text-decoration: none; background: #fffdf9; border: 1px solid #ead9c1; border-radius: 12px; padding: 8px 6px; font-size: 11px; font-weight: bold; color: #26130a; }
+    .nav-pill.active { background: #2b1409; border-color: #2b1409; color: #fff; }
+
+    .filter-toolbar { background: #fffdf9; border: 1px solid #ead9c1; border-radius: 16px; padding: 10px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .search-input { width: 100%; border: 1px solid #dfc6a2; border-radius: 11px; padding: 8px 11px; font-size: 12px; font-family: Tahoma, sans-serif; background: #fffefb; color: #26130a; }
+    .filter-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip-btn { border: 1px solid #e2ceb3; background: #faf4eb; color: #26130a; border-radius: 999px; padding: 5px 11px; font-size: 11px; font-weight: bold; cursor: pointer; font-family: Tahoma, sans-serif; }
+    .chip-btn.active { background: #2b1409; color: #fff; border-color: #2b1409; }
+
+    .section-label { font-size: 12px; font-weight: bold; color: #6b4c35; margin: 14px 2px 6px; }
+    .items-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .product-card { background: #fffdf9; border: 1px solid #ead9c1; border-radius: 16px; padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .product-info { flex: 1; min-width: 0; }
+    .product-info strong { display: block; font-size: 12.5px; margin-bottom: 3px; }
+    .product-info p { margin: 0 0 5px; font-size: 11px; color: #6b5848; }
+    .product-tag { display: inline-block; background: #faf4eb; border: 1px solid #ead9c1; color: #7c3e08; border-radius: 999px; padding: 2px 8px; font-size: 10px; font-weight: bold; }
+    .in-cart-badge { display: none; margin-right: 6px; background: #eaf8ee; border: 1px solid #a7e3b9; color: #166534; border-radius: 999px; padding: 2px 8px; font-size: 10px; font-weight: bold; }
+    .product-card.in-cart .in-cart-badge { display: inline-block; }
+    .add-btn { border: 0; background: #d97706; color: #fff; padding: 8px 11px; border-radius: 10px; font-weight: bold; font-size: 11px; cursor: pointer; font-family: Tahoma, sans-serif; white-space: nowrap; }
+    .add-btn.added { background: #15803d; }
+    .note-box { background: #fffdf9; border: 1px dashed #d7b285; border-radius: 16px; padding: 12px; text-align: center; font-size: 11px; color: #5c4636; margin-bottom: 12px; }
+
+    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fffdf9; border-top: 1px solid #e5d4bc; padding: 8px; z-index: 4000; }
+    .bottom-bar-inner { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1.35fr; gap: 6px; }
+    .bar-call, .bar-bale, .bar-invoice { display: flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 11px; padding: 8px 6px; font-weight: bold; font-size: 11.5px; text-decoration: none; border: 0; color: #fff; cursor: pointer; }
+    .bar-call { background: #15803d; }
+    .bar-bale { background: #0284c7; }
+    .bar-invoice { background: #b45d0b; }
   </style>
 </head>
 <body>
@@ -257,137 +58,57 @@
     </div>
 
     <header class="head-card">
-      <div class="logo-mini">
-        <img
-          src="./1760785858698.jpg"
-          alt="لوگوی کلبه چای و قهوه سیمرغ"
-          onload="var f=document.getElementById('sLogoFb');if(f)f.style.display='none';"
-          onerror="this.style.display='none';var f=document.getElementById('sLogoFb');if(f)f.style.display='block';"
-        />
-        <span id="sLogoFb">SIMORGH</span>
-      </div>
+      <div class="logo-mini"><img src="./1760785858698.jpg" alt="لوگوی کلبه چای و قهوه سیمرغ" /></div>
       <h1 class="head-title">سوغاتی و شیرین‌کام سیمرغ</h1>
-      <p class="head-sub">همراهان اصیل و خوش‌طعم چای، دمنوش و قهوه در تهرانپارس</p>
+      <p class="head-sub">همراهان اصیل چای و قهوه؛ نبات، قند یزد، حلوا ارده و ارده سنتی</p>
     </header>
 
-    <nav class="nav-pills" aria-label="بخش‌های منو">
+    <nav class="nav-pills">
       <a class="nav-pill" href="./coffee.html">بار قهوه و دان</a>
       <a class="nav-pill" href="./tea.html">چای و دمنوش</a>
       <a class="nav-pill active" href="./souvenirs.html">سوغاتی و شیرین‌کام</a>
     </nav>
 
-    <div class="section-label">انواع نبات یزد</div>
-    <section class="items-list">
-      <article class="product-card">
-        <div class="product-info">
-          <strong>نبات ساده یزد</strong>
-          <p>مناسب سرو کنار چای، دمنوش و قهوه‌های سنتی و یزدی.</p>
-          <span class="product-tag">سوغاتی یزد • ساده</span>
-        </div>
-        <button type="button" class="add-btn" data-add-invoice data-item-id="souv-nabat-sadeh" data-item-name="نبات ساده یزد">+ به فاکتور</button>
-      </article>
+    <div class="filter-toolbar">
+      <input type="search" id="souvSearchInput" class="search-input" placeholder="جست‌وجو در نبات، قند، حلوا ارده یا ارده..." />
+      <div class="filter-chips" id="souvFilterChips">
+        <button type="button" class="chip-btn active" data-cat="all">همه</button>
+        <button type="button" class="chip-btn" data-cat="nabat-qand">نبات و قند</button>
+        <button type="button" class="chip-btn" data-cat="halva-ardeh">حلوا ارده و ارده</button>
+      </div>
+    </div>
 
-      <article class="product-card">
-        <div class="product-info">
-          <strong>نبات زعفرانی یزد</strong>
-          <p>تهیه شده با زعفران خوش‌عطر و خوش‌رنگ، مناسب پذیرایی و دمنوش.</p>
-          <span class="product-tag">سوغاتی یزد • زعفرانی</span>
-        </div>
-        <button type="button" class="add-btn" data-add-invoice data-item-id="souv-nabat-zaferani" data-item-name="نبات زعفرانی یزد">+ به فاکتور</button>
+    <div class="section-label" data-sec="nabat-qand">نبات و قند سنتی</div>
+    <section class="items-list" data-sec="nabat-qand">
+      <article class="product-card" data-cat="nabat-qand" data-item-id="souv-nabat-zaferani">
+        <div class="product-info"><strong>نبات شاخه و زعفرانی</strong><p>مناسب چای، دمنوش و قهوه یزدی.</p><span class="product-tag">سنتی</span><span class="in-cart-badge"></span></div>
+        <button type="button" class="add-btn" data-add-invoice data-item-id="souv-nabat-zaferani" data-item-name="نبات شاخه و زعفرانی">+ به فاکتور</button>
       </article>
-    </section>
-
-    <div class="section-label">انواع قند یزد</div>
-    <section class="items-list">
-      <article class="product-card">
-        <div class="product-info">
-          <strong>قند ساده یزد</strong>
-          <p>ترد و باکیفیت، مناسب مصرف روزانه کنار چای اصیل.</p>
-          <span class="product-tag">شیرین‌کام • ساده</span>
-        </div>
-        <button type="button" class="add-btn" data-add-invoice data-item-id="souv-ghand-sadeh" data-item-name="قند ساده یزد">+ به فاکتور</button>
-      </article>
-
-      <article class="product-card">
-        <div class="product-info">
-          <strong>قند هلی یزد</strong>
-          <p>معطر با هل خوشبو، مناسب پذیرایی و سرو کنار چای اصیل.</p>
-          <span class="product-tag">شیرین‌کام • هل</span>
-        </div>
-        <button type="button" class="add-btn" data-add-invoice data-item-id="souv-ghand-heli" data-item-name="قند هلی یزد">+ به فاکتور</button>
+      <article class="product-card" data-cat="nabat-qand" data-item-id="souv-qand-yazd">
+        <div class="product-info"><strong>قند یزد و طعم‌دار</strong><p>بافت ترد و خوش‌عطر برای سرو کنار چای ایرانی.</p><span class="product-tag">سوغات یزد</span><span class="in-cart-badge"></span></div>
+        <button type="button" class="add-btn" data-add-invoice data-item-id="souv-qand-yazd" data-item-name="قند یزد و طعم‌دار">+ به فاکتور</button>
       </article>
     </section>
 
-    <div class="section-label">انواع حلوا ارده</div>
-    <section class="items-list">
-      <article class="product-card">
-        <div class="product-info">
-          <strong>حلوا ارده ۵۰۰ گرمی</strong>
-          <p>مقوی و خوش‌طعم در بسته‌بندی ۵۰۰ گرمی، مناسب صبحانه و عصرانه کنار چای.</p>
-          <span class="product-tag">حلوا ارده • ۵۰۰ گرم</span>
-        </div>
-        <button type="button" class="add-btn" data-add-invoice data-item-id="souv-halva-500g" data-item-name="حلوا ارده ۵۰۰ گرمی">+ به فاکتور</button>
+    <div class="section-label" data-sec="halva-ardeh">حلوا ارده و ارده کنجد</div>
+    <section class="items-list" data-sec="halva-ardeh">
+      <article class="product-card" data-cat="halva-ardeh" data-item-id="souv-halva-ardeh">
+        <div class="product-info"><strong>حلوا ارده ممتاز</strong><p>مقوی و خوش‌طعم برای صبحانه و عصرانه.</p><span class="product-tag">کنجدی</span><span class="in-cart-badge"></span></div>
+        <button type="button" class="add-btn" data-add-invoice data-item-id="souv-halva-ardeh" data-item-name="حلوا ارده ممتاز">+ به فاکتور</button>
       </article>
-
-      <article class="product-card">
-        <div class="product-info">
-          <strong>حلوا ارده ۷۰۰ گرمی</strong>
-          <p>مقوی و خوش‌طعم در بسته‌بندی ۷۰۰ گرمی، مناسب مصرف خانواده و پذیرایی.</p>
-          <span class="product-tag">حلوا ارده • ۷۰۰ گرم</span>
-        </div>
-        <button type="button" class="add-btn" data-add-invoice data-item-id="souv-halva-700g" data-item-name="حلوا ارده ۷۰۰ گرمی">+ به فاکتور</button>
-      </article>
-    </section>
-
-    <div class="section-label">انواع ارده</div>
-    <section class="items-list">
-      <article class="product-card">
-        <div class="product-info">
-          <strong>ارده ۵۰۰ گرمی</strong>
-          <p>ارده اصیل و خوش‌طعم در وزن ۵۰۰ گرم، مناسب صبحانه و مصارف روزانه.</p>
-          <span class="product-tag">ارده • ۵۰۰ گرم</span>
-        </div>
-        <button type="button" class="add-btn" data-add-invoice data-item-id="souv-ardeh-500g" data-item-name="ارده ۵۰۰ گرمی">+ به فاکتور</button>
-      </article>
-
-      <article class="product-card">
-        <div class="product-info">
-          <strong>ارده ۷۰۰ گرمی</strong>
-          <p>ارده اصیل و خوش‌طعم در وزن ۷۰۰ گرم، مناسب مصرف خانواده و عصرانه.</p>
-          <span class="product-tag">ارده • ۷۰۰ گرم</span>
-        </div>
-        <button type="button" class="add-btn" data-add-invoice data-item-id="souv-ardeh-700g" data-item-name="ارده ۷۰۰ گرمی">+ به فاکتور</button>
-      </article>
-    </section>
-
-    <div class="section-label">سایر سوغاتی‌ها و چاشنی‌ها</div>
-    <section class="items-list">
-      <article class="product-card">
-        <div class="product-info">
-          <strong>شیره نبات زعفرانی ۵۰۰ گرمی</strong>
-          <p>خوش‌عطر و کاربردی برای شیرین کردن چای، دمنوش و نوشیدنی‌های گرم.</p>
-          <span class="product-tag">شیره نبات • ۵۰۰ گرم</span>
-        </div>
-        <button type="button" class="add-btn" data-add-invoice data-item-id="souv-shireh-nabat-zaferani-500g" data-item-name="شیره نبات زعفرانی ۵۰۰ گرمی">+ به فاکتور</button>
-      </article>
-
-      <article class="product-card">
-        <div class="product-info">
-          <strong>چاشنی و معطرکننده (هل سبز، ادویه قهوه و گل محمدی)</strong>
-          <p>مشاهده و افزودن اقلام معطرکننده در بخش اختصاصی چاشنی و معطرکننده.</p>
-          <span class="product-tag">بخش اختصاصی</span>
-        </div>
-        <a class="link-btn" href="./spices.html">مشاهده چاشنی‌ها</a>
+      <article class="product-card" data-cat="halva-ardeh" data-item-id="souv-ardeh-pure">
+        <div class="product-info"><strong>ارده کنجد خالص</strong><p>تهیه‌شده از کنجد تازه با بافت یکدست.</p><span class="product-tag">خالص</span><span class="in-cart-badge"></span></div>
+        <button type="button" class="add-btn" data-add-invoice data-item-id="souv-ardeh-pure" data-item-name="ارده کنجد خالص">+ به فاکتور</button>
       </article>
     </section>
 
     <section class="note-box">
       <strong>تهران، تهرانپارس، خیابان جشنواره، روبروی بهزیستی، پلاک ۴۸</strong>
-      <div>سفارش و هماهنگی سریع در پیام‌رسان بله: <span class="ltr-pin">@simorgh_coffee</span></div>
+      <div>سفارش و هماهنگی سریع در بله: <span class="ltr-pin">@simorgh_coffee</span></div>
     </section>
   </div>
 
-  <nav class="bottom-bar" aria-label="دسترسی سریع">
+  <nav class="bottom-bar">
     <div class="bottom-bar-inner">
       <a class="bar-call" href="tel:02177341312">تماس</a>
       <a class="bar-bale" href="https://ble.ir/simorgh_coffee" target="_blank" rel="noopener noreferrer">بله</a>
@@ -395,6 +116,54 @@
     </div>
   </nav>
 
-  <script src="./simorgh-cart.js?v=20261128"></script>
+  <script src="./simorgh-cart.js?v=20261225"></script>
+  <script>
+    (function () {
+      var STORAGE_KEY = "simorgh_user_invoice_items_v2";
+      var activeCat = "all", query = "";
+      function applyFilter() {
+        var visibleBySec = {};
+        document.querySelectorAll(".product-card").forEach(function (card) {
+          var cat = card.getAttribute("data-cat") || "";
+          var text = (card.textContent || "").toLowerCase();
+          var show = (activeCat === "all" || cat === activeCat) && (!query || text.indexOf(query) !== -1);
+          card.style.display = show ? "flex" : "none";
+          if (show) visibleBySec[cat] = (visibleBySec[cat] || 0) + 1;
+        });
+        document.querySelectorAll("[data-sec]").forEach(function (el) {
+          var sec = el.getAttribute("data-sec");
+          el.style.display = (activeCat === "all" ? visibleBySec[sec] > 0 : sec === activeCat && visibleBySec[sec] > 0) ? "" : "none";
+        });
+      }
+      function syncCartBadges() {
+        var items = [];
+        try { items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (e) {}
+        var map = {};
+        if (Array.isArray(items)) items.forEach(function (it) { if (it && it.id) map[it.id] = it; });
+        document.querySelectorAll(".product-card").forEach(function (card) {
+          var id = card.getAttribute("data-item-id");
+          var badge = card.querySelector(".in-cart-badge");
+          if (id && map[id]) {
+            card.classList.add("in-cart");
+            var info = map[id].weightKg ? (map[id].weightKg + "kg") : ((map[id].qty || 1) + " عدد");
+            if (badge) badge.textContent = "در فاکتور (" + info + ")";
+          } else { card.classList.remove("in-cart"); }
+        });
+      }
+      document.querySelectorAll("#souvFilterChips .chip-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("#souvFilterChips .chip-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          activeCat = btn.getAttribute("data-cat") || "all";
+          applyFilter();
+        });
+      });
+      var searchEl = document.getElementById("souvSearchInput");
+      if (searchEl) searchEl.addEventListener("input", function () { query = (searchEl.value || "").trim().toLowerCase(); applyFilter(); });
+      window.addEventListener("storage", syncCartBadges);
+      document.addEventListener("click", function (e) { if (e.target.closest("[data-add-invoice]")) setTimeout(syncCartBadges, 60); });
+      syncCartBadges();
+    })();
+  </script>
 </body>
 </html>
