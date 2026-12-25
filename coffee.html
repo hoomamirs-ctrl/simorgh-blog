@@ -4,197 +4,47 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#2b1409" />
-  <link rel="manifest" href="./manifest.json?v=20261128" />
+  <link rel="manifest" href="./manifest.json?v=20261225" />
   <title>بار قهوه و دان تخصصی | کلبه چای و قهوه سیمرغ</title>
   <style>
     * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      overflow-x: hidden;
-      background: #f5efe6;
-      color: #26130a;
-      font-family: Tahoma, "IranSans", sans-serif;
-      font-size: 13px;
-      line-height: 1.65;
-    }
+    html, body { margin: 0; padding: 0; width: 100%; overflow-x: hidden; background: #f5efe6; color: #26130a; font-family: Tahoma, "IranSans", sans-serif; font-size: 13px; line-height: 1.65; }
     body { padding-bottom: 96px; }
     .ltr-pin { direction: ltr; unicode-bidi: isolate; display: inline-block; }
     .page-wrap { width: 100%; max-width: 560px; margin: 0 auto; padding: 12px; }
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .back-home-btn {
-      text-decoration: none;
-      background: #fffdf9;
-      border: 1px solid #e2ceb3;
-      color: #26130a;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: bold;
-    }
-    .top-pill {
-      background: #fffaf2;
-      border: 1px solid #e6d5bc;
-      color: #6b4c35;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: bold;
-    }
-    .head-card {
-      background: #fffdf9;
-      border: 1px solid #ead9c1;
-      border-radius: 20px;
-      padding: 15px 14px;
-      text-align: center;
-      box-shadow: 0 6px 18px rgba(38, 19, 10, 0.05);
-      margin-bottom: 10px;
-    }
-    .logo-mini {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 8px;
-      border-radius: 50%;
-      border: 2px solid #d7b285;
-      background: #fff;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 10px;
-      font-weight: bold;
-      color: #7c3e08;
-    }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .back-home-btn, .top-pill { text-decoration: none; background: #fffdf9; border: 1px solid #e2ceb3; color: #26130a; padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: bold; }
+    .head-card { background: #fffdf9; border: 1px solid #ead9c1; border-radius: 20px; padding: 15px 14px; text-align: center; margin-bottom: 10px; }
+    .logo-mini { width: 64px; height: 64px; margin: 0 auto 8px; border-radius: 50%; border: 2px solid #d7b285; overflow: hidden; }
     .logo-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .head-title { margin: 0 0 4px; font-size: 18px; font-weight: bold; color: #26130a; }
+    .head-title { margin: 0 0 4px; font-size: 18px; font-weight: bold; }
     .head-sub { margin: 0; font-size: 11.5px; color: #6b5848; }
-    .nav-pills {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-    .nav-pill {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      background: #fffdf9;
-      border: 1px solid #ead9c1;
-      border-radius: 12px;
-      padding: 8px 6px;
-      font-size: 11px;
-      font-weight: bold;
-      color: #26130a;
-    }
-    .nav-pill.active {
-      background: #2b1409;
-      border-color: #2b1409;
-      color: #ffffff;
-    }
-    .section-label {
-      font-size: 12px;
-      font-weight: bold;
-      color: #6b4c35;
-      margin: 14px 2px 6px;
-      text-align: right;
-    }
-    .items-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .product-card {
-      background: #fffdf9;
-      border: 1px solid #ead9c1;
-      border-radius: 16px;
-      padding: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .product-info { flex: 1; min-width: 0; text-align: right; }
-    .product-info strong { display: block; font-size: 12.5px; color: #26130a; margin-bottom: 3px; }
+    .nav-pills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+    .nav-pill { display: block; text-align: center; text-decoration: none; background: #fffdf9; border: 1px solid #ead9c1; border-radius: 12px; padding: 8px 6px; font-size: 11px; font-weight: bold; color: #26130a; }
+    .nav-pill.active { background: #2b1409; border-color: #2b1409; color: #fff; }
+
+    .filter-toolbar { background: #fffdf9; border: 1px solid #ead9c1; border-radius: 16px; padding: 10px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .search-input { width: 100%; border: 1px solid #dfc6a2; border-radius: 11px; padding: 8px 11px; font-size: 12px; font-family: Tahoma, sans-serif; background: #fffefb; color: #26130a; }
+    .filter-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip-btn { border: 1px solid #e2ceb3; background: #faf4eb; color: #26130a; border-radius: 999px; padding: 5px 11px; font-size: 11px; font-weight: bold; cursor: pointer; font-family: Tahoma, sans-serif; }
+    .chip-btn.active { background: #2b1409; color: #fff; border-color: #2b1409; }
+
+    .section-label { font-size: 12px; font-weight: bold; color: #6b4c35; margin: 14px 2px 6px; }
+    .items-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .product-card { background: #fffdf9; border: 1px solid #ead9c1; border-radius: 16px; padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .product-info { flex: 1; min-width: 0; }
+    .product-info strong { display: block; font-size: 12.5px; margin-bottom: 3px; }
     .product-info p { margin: 0 0 5px; font-size: 11px; color: #6b5848; }
-    .product-tag {
-      display: inline-block;
-      background: #faf4eb;
-      border: 1px solid #ead9c1;
-      color: #7c3e08;
-      border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 10px;
-      font-weight: bold;
-    }
-    .add-btn {
-      border: 0;
-      background: #d97706;
-      color: #ffffff;
-      padding: 8px 11px;
-      border-radius: 10px;
-      font-weight: bold;
-      font-size: 11px;
-      cursor: pointer;
-      font-family: Tahoma, sans-serif;
-      flex-shrink: 0;
-      white-space: nowrap;
-      transition: background 0.18s ease, transform 0.12s ease;
-    }
-    .add-btn:active { transform: scale(0.97); }
+    .product-tag { display: inline-block; background: #faf4eb; border: 1px solid #ead9c1; color: #7c3e08; border-radius: 999px; padding: 2px 8px; font-size: 10px; font-weight: bold; }
+    .in-cart-badge { display: none; margin-right: 6px; background: #eaf8ee; border: 1px solid #a7e3b9; color: #166534; border-radius: 999px; padding: 2px 8px; font-size: 10px; font-weight: bold; }
+    .product-card.in-cart .in-cart-badge { display: inline-block; }
+    .add-btn { border: 0; background: #d97706; color: #fff; padding: 8px 11px; border-radius: 10px; font-weight: bold; font-size: 11px; cursor: pointer; font-family: Tahoma, sans-serif; white-space: nowrap; }
     .add-btn.added { background: #15803d; }
-    .note-box {
-      background: #fffdf9;
-      border: 1px dashed #d7b285;
-      border-radius: 16px;
-      padding: 12px;
-      text-align: center;
-      font-size: 11px;
-      color: #5c4636;
-      margin-bottom: 12px;
-    }
-    .bottom-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #fffdf9;
-      border-top: 1px solid #e5d4bc;
-      padding: 8px;
-      z-index: 4000;
-      direction: rtl;
-    }
-    .bottom-bar-inner {
-      max-width: 560px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr 1.35fr;
-      gap: 6px;
-    }
-    .bar-call, .bar-bale, .bar-invoice {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      min-height: 38px;
-      border-radius: 11px;
-      padding: 8px 6px;
-      font-weight: bold;
-      font-size: 11.5px;
-      text-decoration: none;
-      border: 0;
-      color: #ffffff;
-      font-family: Tahoma, sans-serif;
-      cursor: pointer;
-      white-space: nowrap;
-    }
+    .note-box { background: #fffdf9; border: 1px dashed #d7b285; border-radius: 16px; padding: 12px; text-align: center; font-size: 11px; color: #5c4636; margin-bottom: 12px; }
+
+    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fffdf9; border-top: 1px solid #e5d4bc; padding: 8px; z-index: 4000; }
+    .bottom-bar-inner { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1.35fr; gap: 6px; }
+    .bar-call, .bar-bale, .bar-invoice { display: flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 11px; padding: 8px 6px; font-weight: bold; font-size: 11.5px; text-decoration: none; border: 0; color: #fff; cursor: pointer; }
     .bar-call { background: #15803d; }
     .bar-bale { background: #0284c7; }
     .bar-invoice { background: #b45d0b; }
@@ -208,209 +58,135 @@
     </div>
 
     <header class="head-card">
-      <div class="logo-mini">
-        <img src="./1760785858698.jpg" alt="لوگوی کلبه چای و قهوه سیمرغ" />
-      </div>
+      <div class="logo-mini"><img src="./1760785858698.jpg" alt="لوگوی کلبه چای و قهوه سیمرغ" /></div>
       <h1 class="head-title">بار قهوه و دان تخصصی سیمرغ</h1>
-      <p class="head-sub">دان تازه رست، میکس‌های تخصصی و سرو نوشیدنی در تهرانپارس</p>
+      <p class="head-sub">دان تازه رست، میکس‌های تخصصی و اقلام فله کافه‌ای در تهرانپارس</p>
     </header>
 
-    <nav class="nav-pills" aria-label="بخش‌های منو">
+    <nav class="nav-pills">
       <a class="nav-pill active" href="./coffee.html">بار قهوه و دان</a>
       <a class="nav-pill" href="./tea.html">چای و دمنوش</a>
       <a class="nav-pill" href="./souvenirs.html">سوغاتی و شیرین‌کام</a>
     </nav>
 
-    <div class="section-label">دان‌های تک‌خاستگاه عربیکا (رست شکلاتی)</div>
-    <section class="items-list">
-      <article class="product-card">
+    <div class="filter-toolbar">
+      <input type="search" id="coffeeSearchInput" class="search-input" placeholder="جست‌وجو در دان‌ها، میکس‌ها یا نسکافه..." />
+      <div class="filter-chips" id="coffeeFilterChips">
+        <button type="button" class="chip-btn active" data-cat="all">همه</button>
+        <button type="button" class="chip-btn" data-cat="arabica">عربیکا</button>
+        <button type="button" class="chip-btn" data-cat="robusta">روبوستا</button>
+        <button type="button" class="chip-btn" data-cat="blend">میکس</button>
+        <button type="button" class="chip-btn" data-cat="bulk">فله</button>
+      </div>
+    </div>
+
+    <div class="section-label" data-sec="arabica">دان‌های تک‌خاستگاه عربیکا (رست شکلاتی)</div>
+    <section class="items-list" data-sec="arabica">
+      <article class="product-card" data-cat="arabica" data-item-id="cof-arabica-colombia">
         <div class="product-info">
           <strong>عربیکا کلمبیا (Colombia)</strong>
           <p>اسیدیته ملایم، عطر کاراملی و میوه‌ای، رست تازه مدیوم-دارک شکلاتی.</p>
-          <span class="product-tag">۱۰۰٪ عربیکا • تک‌خاستگاه</span>
+          <span class="product-tag">۱۰۰٪ عربیکا</span><span class="in-cart-badge"></span>
         </div>
         <button type="button" class="add-btn" data-add-invoice data-item-id="cof-arabica-colombia" data-item-name="دان عربیکا کلمبیا">+ به فاکتور</button>
       </article>
-
-      <article class="product-card">
+      <article class="product-card" data-cat="arabica" data-item-id="cof-arabica-brazil">
         <div class="product-info">
           <strong>عربیکا برزیل (Brazil)</strong>
           <p>طعم‌یاد آجیلی و شکلاتی، بادی متعادل و کم‌اسید، مناسب اسپرسو و موکاپات.</p>
-          <span class="product-tag">۱۰۰٪ عربیکا • تک‌خاستگاه</span>
+          <span class="product-tag">۱۰۰٪ عربیکا</span><span class="in-cart-badge"></span>
         </div>
         <button type="button" class="add-btn" data-add-invoice data-item-id="cof-arabica-brazil" data-item-name="دان عربیکا برزیل">+ به فاکتور</button>
       </article>
     </section>
 
-    <div class="section-label">دان‌های تک‌خاستگاه روبوستا (پرکافئین و کرمای غلیظ)</div>
-    <section class="items-list">
-      <article class="product-card">
-        <div class="product-info">
-          <strong>روبوستا ویتنام (Vietnam)</strong>
-          <p>کافئین بالا، طعم خالص و تلخ مطبوع با کرمای یکدست.</p>
-          <span class="product-tag">روبوستا • کافئین بالا</span>
-        </div>
+    <div class="section-label" data-sec="robusta">دان‌های تک‌خاستگاه روبوستا (پرکافئین و کرمای غلیظ)</div>
+    <section class="items-list" data-sec="robusta">
+      <article class="product-card" data-cat="robusta" data-item-id="cof-robusta-vietnam">
+        <div class="product-info"><strong>روبوستا ویتنام (Vietnam)</strong><p>کافئین بالا، طعم خالص و تلخ مطبوع با کرمای یکدست.</p><span class="product-tag">روبوستا</span><span class="in-cart-badge"></span></div>
         <button type="button" class="add-btn" data-add-invoice data-item-id="cof-robusta-vietnam" data-item-name="دان روبوستا ویتنام">+ به فاکتور</button>
       </article>
-
-      <article class="product-card">
-        <div class="product-info">
-          <strong>روبوستا هند (India)</strong>
-          <p>بادی سنگین، طعم ادویه‌ای و شکلات تلخ، عالی برای اسپرسوی پرقدرت.</p>
-          <span class="product-tag">روبوستا • بادی سنگین</span>
-        </div>
+      <article class="product-card" data-cat="robusta" data-item-id="cof-robusta-india">
+        <div class="product-info"><strong>روبوستا هند (India)</strong><p>بادی سنگین، طعم ادویه‌ای و شکلات تلخ، عالی برای اسپرسوی پرقدرت.</p><span class="product-tag">روبوستا</span><span class="in-cart-badge"></span></div>
         <button type="button" class="add-btn" data-add-invoice data-item-id="cof-robusta-india" data-item-name="دان روبوستا هند">+ به فاکتور</button>
       </article>
-
-      <article class="product-card">
-        <div class="product-info">
-          <strong>روبوستا اندونزی (Indonesia)</strong>
-          <p>طعم خاکی و شکلاتی عمیق با ماندگاری بالا روی کام.</p>
-          <span class="product-tag">روبوستا • تک‌خاستگاه</span>
-        </div>
+      <article class="product-card" data-cat="robusta" data-item-id="cof-robusta-indonesia">
+        <div class="product-info"><strong>روبوستا اندونزی (Indonesia)</strong><p>طعم خاکی و شکلاتی عمیق با ماندگاری بالا روی کام.</p><span class="product-tag">روبوستا</span><span class="in-cart-badge"></span></div>
         <button type="button" class="add-btn" data-add-invoice data-item-id="cof-robusta-indonesia" data-item-name="دان روبوستا اندونزی">+ به فاکتور</button>
       </article>
-
-      <article class="product-card">
-        <div class="product-info">
-          <strong>روبوستا اوگاندا (Uganda)</strong>
-          <p>کافئین بسیار بالا، کرمای ضخیم و نت‌های کاکائویی قوی.</p>
-          <span class="product-tag">روبوستا • پرکافئین</span>
-        </div>
+      <article class="product-card" data-cat="robusta" data-item-id="cof-robusta-uganda">
+        <div class="product-info"><strong>روبوستا اوگاندا (Uganda)</strong><p>کافئین بسیار بالا، کرمای ضخیم و نت‌های کاکائویی قوی.</p><span class="product-tag">روبوستا</span><span class="in-cart-badge"></span></div>
         <button type="button" class="add-btn" data-add-invoice data-item-id="cof-robusta-uganda" data-item-name="دان روبوستا اوگاندا">+ به فاکتور</button>
       </article>
-
-      <article class="product-card">
-        <div class="product-info">
-          <strong>روبوستا ساحل عاج (Ivory Coast)</strong>
-          <p>دان روبوستای آفریقایی با تلخی کلاسیک، کرما و کافئین مناسب ترکیب.</p>
-          <span class="product-tag">روبوستا • ساحل عاج</span>
-        </div>
+      <article class="product-card" data-cat="robusta" data-item-id="cof-robusta-ivory-coast">
+        <div class="product-info"><strong>روبوستا ساحل عاج (Ivory Coast)</strong><p>دان روبوستای آفریقایی با تلخی کلاسیک، کرما و کافئین مناسب ترکیب.</p><span class="product-tag">ساحل عاج</span><span class="in-cart-badge"></span></div>
         <button type="button" class="add-btn" data-add-invoice data-item-id="cof-robusta-ivory-coast" data-item-name="دان روبوستا ساحل عاج">+ به فاکتور</button>
       </article>
-
-      <article class="product-card">
-        <div class="product-info">
-          <strong>روبوستا غنا (Ghana)</strong>
-          <p>دان روبوستای آفریقایی با طعم‌یاد قوی و بادی مناسب میکس‌های تخصصی.</p>
-          <span class="product-tag">روبوستا • غنا</span>
-        </div>
+      <article class="product-card" data-cat="robusta" data-item-id="cof-robusta-ghana">
+        <div class="product-info"><strong>روبوستا غنا (Ghana)</strong><p>دان روبوستای آفریقایی با طعم‌یاد قوی و بادی مناسب میکس‌های تخصصی.</p><span class="product-tag">غنا</span><span class="in-cart-badge"></span></div>
         <button type="button" class="add-btn" data-add-invoice data-item-id="cof-robusta-ghana" data-item-name="دان روبوستا غنا">+ به فاکتور</button>
       </article>
     </section>
 
-    <div class="section-label">میکس‌ها و ترکیبات تخصصی سیمرغ</div>
-    <section class="items-list">
-      <article class="product-card">
-        <div class="product-info">
-          <strong>میکس اختصاصی بلک بمب (Black Bomb)</strong>
-          <p>ترکیب ویژه پرکافئین سیمرغ با کرمای غلیظ و گیرایی فوق‌العاده.</p>
-          <span class="product-tag">امضای سیمرغ • فوق پرکافئین</span>
-        </div>
+    <div class="section-label" data-sec="blend">میکس‌ها و ترکیبات تخصصی سیمرغ</div>
+    <section class="items-list" data-sec="blend">
+      <article class="product-card" data-cat="blend" data-item-id="cof-blend-blackbomb">
+        <div class="product-info"><strong>میکس اختصاصی بلک بمب (Black Bomb)</strong><p>ترکیب ویژه پرکافئین سیمرغ با کرمای غلیظ.</p><span class="product-tag">امضای سیمرغ</span><span class="in-cart-badge"></span></div>
         <button type="button" class="add-btn" data-add-invoice data-item-id="cof-blend-blackbomb" data-item-name="میکس اختصاصی بلک بمب (Black Bomb)">+ به فاکتور</button>
       </article>
-
-      <article class="product-card">
-        <div class="product-info">
-          <strong>میکس اختصاصی زوبین (Zubin)</strong>
-          <p>ترکیب متعادل و پرانرژی با عطر شکلاتی و طعم ماندگار.</p>
-          <span class="product-tag">امضای سیمرغ • تخصصی</span>
-        </div>
+      <article class="product-card" data-cat="blend" data-item-id="cof-blend-zubin">
+        <div class="product-info"><strong>میکس اختصاصی زوبین (Zubin)</strong><p>ترکیب متعادل و پرانرژی با عطر شکلاتی.</p><span class="product-tag">امضای سیمرغ</span><span class="in-cart-badge"></span></div>
         <button type="button" class="add-btn" data-add-invoice data-item-id="cof-blend-zubin" data-item-name="میکس اختصاصی زوبین">+ به فاکتور</button>
       </article>
-
-      <article class="product-card">
-        <div class="product-info">
-          <strong>میکس ۸۰/۲۰ (۸۰٪ عربیکا • ۲۰٪ روبوستا)</strong>
-          <p>عطر و طعم غالب عربیکا همراه با کرما و کافئین ملایم روبوستا.</p>
-          <span class="product-tag">ترکیبی • خوش‌عطر</span>
-        </div>
+      <article class="product-card" data-cat="blend" data-item-id="cof-blend-80-20">
+        <div class="product-info"><strong>میکس ۸۰/۲۰ (۸۰٪ عربیکا • ۲۰٪ روبوستا)</strong><p>عطر و طعم غالب عربیکا همراه با کرمای ملایم.</p><span class="product-tag">ترکیبی</span><span class="in-cart-badge"></span></div>
         <button type="button" class="add-btn" data-add-invoice data-item-id="cof-blend-80-20" data-item-name="میکس ۸۰/۲۰ عربیکا-روبوستا">+ به فاکتور</button>
       </article>
-
-      <article class="product-card">
-        <div class="product-info">
-          <strong>میکس ۷۰/۳۰ (۷۰٪ عربیکا • ۳۰٪ روبوستا)</strong>
-          <p>تعادل ایده‌آل بین رایحه دلپذیر، تلخی متعادل و کرمای عالی اسپرسو.</p>
-          <span class="product-tag">ترکیبی • متعادل</span>
-        </div>
+      <article class="product-card" data-cat="blend" data-item-id="cof-blend-70-30">
+        <div class="product-info"><strong>میکس ۷۰/۳۰ (۷۰٪ عربیکا • ۳۰٪ روبوستا)</strong><p>تعادل ایده‌آل بین رایحه و کرمای اسپرسو.</p><span class="product-tag">ترکیبی</span><span class="in-cart-badge"></span></div>
         <button type="button" class="add-btn" data-add-invoice data-item-id="cof-blend-70-30" data-item-name="میکس ۷۰/۳۰ عربیکا-روبوستا">+ به فاکتور</button>
       </article>
-
-      <article class="product-card">
-        <div class="product-info">
-          <strong>میکس ۶۰/۴۰ (۶۰٪ عربیکا • ۴۰٪ روبوستا)</strong>
-          <p>بادی سنگین‌تر و کافئین بیشتر، مناسب شروع پرانرژی روز.</p>
-          <span class="product-tag">ترکیبی • پرکافئین</span>
-        </div>
+      <article class="product-card" data-cat="blend" data-item-id="cof-blend-60-40">
+        <div class="product-info"><strong>میکس ۶۰/۴۰ (۶۰٪ عربیکا • ۴۰٪ روبوستا)</strong><p>بادی سنگین‌تر و کافئین بیشتر برای شروع روز.</p><span class="product-tag">ترکیبی</span><span class="in-cart-badge"></span></div>
         <button type="button" class="add-btn" data-add-invoice data-item-id="cof-blend-60-40" data-item-name="میکس ۶۰/۴۰ عربیکا-روبوستا">+ به فاکتور</button>
       </article>
     </section>
 
-    <div class="section-label">پودرهای فله بار قهوه</div>
-    <section class="items-list">
-      <article class="product-card">
-        <div class="product-info">
-          <strong>پودر کاکائو فله</strong>
-          <p>عرضه فله و تازه برای تهیه نوشیدنی‌های شکلاتی و ترکیبی کافه‌ای.</p>
-          <span class="product-tag">فله و تازه • پودر کاکائو</span>
-        </div>
+    <div class="section-label" data-sec="bulk">پودرهای فله بار قهوه</div>
+    <section class="items-list" data-sec="bulk">
+      <article class="product-card" data-cat="bulk" data-item-id="cof-cocoa-bulk">
+        <div class="product-info"><strong>پودر کاکائو فله</strong><p>عرضه فله و تازه برای نوشیدنی‌های شکلاتی.</p><span class="product-tag">فله</span><span class="in-cart-badge"></span></div>
         <button type="button" class="add-btn" data-add-invoice data-item-id="cof-cocoa-bulk" data-item-name="پودر کاکائو فله">+ به فاکتور</button>
       </article>
-
-      <article class="product-card">
-        <div class="product-info">
-          <strong>نسکافه گلد برزیل</strong>
-          <p>قهوه فوری گلد برزیل عرضه فله با عطر و طعم متعادل و خوش‌عطر.</p>
-          <span class="product-tag">فله و تازه • گلد برزیل</span>
-        </div>
+      <article class="product-card" data-cat="bulk" data-item-id="cof-nescafe-gold-brazil">
+        <div class="product-info"><strong>نسکافه گلد برزیل</strong><p>قهوه فوری گلد برزیل عرضه فله با عطر متعادل.</p><span class="product-tag">گلد برزیل</span><span class="in-cart-badge"></span></div>
         <button type="button" class="add-btn" data-add-invoice data-item-id="cof-nescafe-gold-brazil" data-item-name="نسکافه گلد برزیل">+ به فاکتور</button>
       </article>
-
-      <article class="product-card">
-        <div class="product-info">
-          <strong>نسکافه گلد هندوستان</strong>
-          <p>قهوه فوری گلد هندوستان عرضه فله با بادی و طعم‌یاد دلپذیر.</p>
-          <span class="product-tag">فله و تازه • گلد هندوستان</span>
-        </div>
+      <article class="product-card" data-cat="bulk" data-item-id="cof-nescafe-gold-india">
+        <div class="product-info"><strong>نسکافه گلد هندوستان</strong><p>قهوه فوری گلد هندوستان عرضه فله با بادی قوی.</p><span class="product-tag">گلد هندوستان</span><span class="in-cart-badge"></span></div>
         <button type="button" class="add-btn" data-add-invoice data-item-id="cof-nescafe-gold-india" data-item-name="نسکافه گلد هندوستان">+ به فاکتور</button>
       </article>
-
-      <article class="product-card">
-        <div class="product-info">
-          <strong>نسکافه گلد اکوادور</strong>
-          <p>قهوه فوری گلد اکوادور عرضه فله با عطر ملایم و طعم‌یاد خاص.</p>
-          <span class="product-tag">فله و تازه • گلد اکوادور</span>
-        </div>
+      <article class="product-card" data-cat="bulk" data-item-id="cof-nescafe-gold-ecuador">
+        <div class="product-info"><strong>نسکافه گلد اکوادور</strong><p>قهوه فوری گلد اکوادور عرضه فله با عطر ملایم.</p><span class="product-tag">گلد اکوادور</span><span class="in-cart-badge"></span></div>
         <button type="button" class="add-btn" data-add-invoice data-item-id="cof-nescafe-gold-ecuador" data-item-name="نسکافه گلد اکوادور">+ به فاکتور</button>
       </article>
-
-      <article class="product-card">
-        <div class="product-info">
-          <strong>نسکافه کلاسیک</strong>
-          <p>قهوه فوری کلاسیک عرضه فله با طعم آشنا و مناسب مصرف روزانه.</p>
-          <span class="product-tag">فله و تازه • کلاسیک</span>
-        </div>
+      <article class="product-card" data-cat="bulk" data-item-id="cof-nescafe-classic">
+        <div class="product-info"><strong>نسکافه کلاسیک</strong><p>قهوه فوری کلاسیک عرضه فله برای مصرف روزانه.</p><span class="product-tag">کلاسیک</span><span class="in-cart-badge"></span></div>
         <button type="button" class="add-btn" data-add-invoice data-item-id="cof-nescafe-classic" data-item-name="نسکافه کلاسیک">+ به فاکتور</button>
       </article>
-
-      <article class="product-card">
-        <div class="product-info">
-          <strong>کافی‌میت فله</strong>
-          <p>عرضه فله و تازه برای ایجاد بافت نرم و خامه‌ای در نوشیدنی‌های گرم.</p>
-          <span class="product-tag">فله و تازه • کافی‌میت</span>
-        </div>
+      <article class="product-card" data-cat="bulk" data-item-id="cof-coffeemate-bulk">
+        <div class="product-info"><strong>کافی‌میت فله</strong><p>عرضه فله و تازه برای بافت نرم و خامه‌ای.</p><span class="product-tag">فله</span><span class="in-cart-badge"></span></div>
         <button type="button" class="add-btn" data-add-invoice data-item-id="cof-coffeemate-bulk" data-item-name="کافی‌میت فله">+ به فاکتور</button>
       </article>
     </section>
 
     <section class="note-box">
       <strong>تهران، تهرانپارس، خیابان جشنواره، روبروی بهزیستی، پلاک ۴۸</strong>
-      <div>سفارش و هماهنگی سریع در پیام‌رسان بله: <span class="ltr-pin">@simorgh_coffee</span></div>
+      <div>سفارش و هماهنگی سریع در بله: <span class="ltr-pin">@simorgh_coffee</span></div>
     </section>
   </div>
 
-  <nav class="bottom-bar" aria-label="دسترسی سریع">
+  <nav class="bottom-bar">
     <div class="bottom-bar-inner">
       <a class="bar-call" href="tel:02177341312">تماس</a>
       <a class="bar-bale" href="https://ble.ir/simorgh_coffee" target="_blank" rel="noopener noreferrer">بله</a>
@@ -418,6 +194,62 @@
     </div>
   </nav>
 
-  <script src="./simorgh-cart.js?v=20261128"></script>
+  <script src="./simorgh-cart.js?v=20261225"></script>
+  <script>
+    (function () {
+      var STORAGE_KEY = "simorgh_user_invoice_items_v2";
+      var activeCat = "all", query = "";
+
+      function applyFilter() {
+        var cards = document.querySelectorAll(".product-card");
+        var visibleBySec = {};
+        cards.forEach(function (card) {
+          var cat = card.getAttribute("data-cat") || "";
+          var text = (card.textContent || "").toLowerCase();
+          var show = (activeCat === "all" || cat === activeCat) && (!query || text.indexOf(query) !== -1);
+          card.style.display = show ? "flex" : "none";
+          if (show) visibleBySec[cat] = (visibleBySec[cat] || 0) + 1;
+        });
+        document.querySelectorAll("[data-sec]").forEach(function (el) {
+          var sec = el.getAttribute("data-sec");
+          el.style.display = (activeCat === "all" ? visibleBySec[sec] > 0 : sec === activeCat && visibleBySec[sec] > 0) ? "" : "none";
+        });
+      }
+
+      function syncCartBadges() {
+        var items = [];
+        try { items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (e) {}
+        var map = {};
+        if (Array.isArray(items)) items.forEach(function (it) { if (it && it.id) map[it.id] = it; });
+        document.querySelectorAll(".product-card").forEach(function (card) {
+          var id = card.getAttribute("data-item-id");
+          var badge = card.querySelector(".in-cart-badge");
+          if (id && map[id]) {
+            card.classList.add("in-cart");
+            var info = map[id].weightKg ? (map[id].weightKg + "kg") : ((map[id].qty || 1) + " عدد");
+            if (badge) badge.textContent = "در فاکتور (" + info + ")";
+          } else {
+            card.classList.remove("in-cart");
+          }
+        });
+      }
+
+      document.querySelectorAll("#coffeeFilterChips .chip-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("#coffeeFilterChips .chip-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          activeCat = btn.getAttribute("data-cat") || "all";
+          applyFilter();
+        });
+      });
+
+      var searchEl = document.getElementById("coffeeSearchInput");
+      if (searchEl) searchEl.addEventListener("input", function () { query = (searchEl.value || "").trim().toLowerCase(); applyFilter(); });
+
+      window.addEventListener("storage", syncCartBadges);
+      document.addEventListener("click", function (e) { if (e.target.closest("[data-add-invoice]")) setTimeout(syncCartBadges, 60); });
+      syncCartBadges();
+    })();
+  </script>
 </body>
 </html>
