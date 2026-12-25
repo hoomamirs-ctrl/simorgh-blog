@@ -4,585 +4,235 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#2b1409" />
-  <link rel="manifest" href="./manifest.json?v=20261128" />
+  <meta name="description" content="کلبه چای و قهوه سیمرغ در تهرانپارس؛ دان تازه رست، میکس‌های تخصصی، چای منتخب و سفارش آنلاین." />
+  <meta property="og:title" content="کلبه چای و قهوه سیمرغ | تهرانپارس" />
+  <meta property="og:description" content="رست تازه و خالص، آسیاب دقیق دستگاه و تحویل حضوری و پیک در تهرانپارس." />
+  <meta property="og:image" content="./1760785858698.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="manifest" href="./manifest.json?v=20261225" />
   <title>کلبه چای و قهوه سیمرغ | تهرانپارس</title>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CafeOrCoffeeShop",
+      "name": "کلبه چای و قهوه سیمرغ",
+      "telephone": "+982177341312",
+      "sameAs": ["https://ble.ir/simorgh_coffee", "https://instagram.com/simorgh_coffee"],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "خیابان جشنواره، روبروی بهزیستی، پلاک ۴۸",
+        "addressLocality": "تهرانپارس",
+        "addressRegion": "تهران",
+        "addressCountry": "IR"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+          "opens": "08:00",
+          "closes": "22:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Friday",
+          "opens": "08:00",
+          "closes": "13:00"
+        }
+      ]
+    }
+  </script>
   <style>
     * { box-sizing: border-box; }
     html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      overflow-x: hidden;
+      margin: 0; padding: 0; width: 100%; overflow-x: hidden;
       background: linear-gradient(180deg, #f7f1e7 0%, #f2e8da 100%);
-      color: #26130a;
-      font-family: Tahoma, "IranSans", sans-serif;
-      font-size: 13px;
-      line-height: 1.65;
-      min-height: 100%;
+      color: #26130a; font-family: Tahoma, "IranSans", sans-serif;
+      font-size: 13px; line-height: 1.65; min-height: 100%;
     }
     body { padding-bottom: 98px; }
     .ltr-pin { direction: ltr; unicode-bidi: isolate; display: inline-block; }
     .page-wrap { width: 100%; max-width: 560px; margin: 0 auto; padding: 14px 12px; }
 
     .addr-pill {
-      display: block;
-      width: fit-content;
-      margin: 0 auto 12px;
+      display: block; width: fit-content; margin: 0 auto 12px;
       background: linear-gradient(135deg, #fffaf0, #f7ead6);
-      border: 1px solid #dfc59e;
-      color: #6b421d;
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: bold;
-      text-align: center;
-      box-shadow: 0 3px 10px rgba(74, 38, 10, 0.05);
+      border: 1px solid #dfc59e; color: #6b421d;
+      padding: 6px 16px; border-radius: 999px; font-size: 11px; font-weight: bold;
+      text-align: center; box-shadow: 0 3px 10px rgba(74, 38, 10, 0.05);
     }
 
     .hero-card {
       background: linear-gradient(180deg, #fffefb 0%, #fff8ee 100%);
-      border: 1px solid #e7d1b0;
-      border-radius: 24px;
-      padding: 18px 16px 16px;
-      text-align: center;
-      box-shadow: 0 10px 26px rgba(43, 20, 9, 0.07);
-      margin-bottom: 12px;
-      position: relative;
+      border: 1px solid #e7d1b0; border-radius: 24px;
+      padding: 18px 16px 16px; text-align: center;
+      box-shadow: 0 10px 26px rgba(43, 20, 9, 0.07); margin-bottom: 12px;
     }
     .hero-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      margin-bottom: 12px;
-      flex-wrap: nowrap;
+      display: flex; align-items: center; justify-content: center;
+      gap: 18px; margin-bottom: 12px;
     }
     .logo-circle {
-      width: 82px;
-      height: 82px;
-      margin: 0;
-      border-radius: 50%;
+      width: 82px; height: 82px; border-radius: 50%;
       border: 2.5px solid #d49b4b;
       box-shadow: 0 0 0 4px rgba(212, 155, 75, 0.16), 0 6px 14px rgba(43, 20, 9, 0.12);
-      background: #fff;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 10.5px;
-      font-weight: bold;
-      color: #7c3e08;
-      flex-shrink: 0;
+      background: #fff; overflow: hidden; display: flex;
+      align-items: center; justify-content: center;
+      font-size: 10.5px; font-weight: bold; color: #7c3e08; flex-shrink: 0;
     }
     .logo-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .hero-qr-mini {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      background: #fffdf9;
-      border: 1px solid #e7d4b8;
-      border-radius: 14px;
-      padding: 6px;
-      box-shadow: 0 4px 12px rgba(43, 20, 9, 0.06);
-      flex-shrink: 0;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      background: #fffdf9; border: 1px solid #e7d4b8; border-radius: 14px;
+      padding: 6px; box-shadow: 0 4px 12px rgba(43, 20, 9, 0.06); flex-shrink: 0;
     }
     .hero-qr-canvas {
-      width: 72px;
-      height: 72px;
-      background: #ffffff;
-      border-radius: 8px;
-      border: 1px solid #ead9c1;
-      display: block;
+      width: 68px; height: 68px; background: #fff; border-radius: 8px;
+      border: 1px solid #ead9c1; display: block; cursor: pointer;
     }
-    .hero-qr-btns {
-      display: flex;
-      align-items: center;
-      gap: 4px;
+    .hero-qr-btns { display: flex; gap: 4px; }
+    .hero-qr-zoom-btn, .hero-qr-link-btn {
+      border: 0; border-radius: 7px; padding: 3px 7px; font-weight: bold;
+      font-size: 9.5px; cursor: pointer; font-family: Tahoma, sans-serif;
+      text-decoration: none; white-space: nowrap;
     }
-    .hero-qr-dl-btn {
-      border: 0;
-      border-radius: 7px;
-      padding: 3px 7px;
-      background: linear-gradient(180deg, #e08216 0%, #c86908 100%);
-      color: #ffffff;
-      font-weight: bold;
-      font-size: 9.5px;
-      cursor: pointer;
-      font-family: Tahoma, sans-serif;
-      white-space: nowrap;
-    }
-    .hero-qr-link-btn {
-      border-radius: 7px;
-      padding: 3px 7px;
-      background: #2b1409;
-      color: #ffedd5;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 9.5px;
-      font-family: Tahoma, sans-serif;
-      white-space: nowrap;
-    }
+    .hero-qr-zoom-btn { background: #d97706; color: #fff; }
+    .hero-qr-link-btn { background: #2b1409; color: #ffedd5; }
 
-    .brand-title {
-      margin: 0 0 5px;
-      font-size: 19.5px;
-      font-weight: bold;
-      color: #26130a;
-      letter-spacing: -0.2px;
-    }
-    .brand-sub {
-      margin: 0;
-      font-size: 11.5px;
-      color: #6f5640;
-    }
+    .brand-title { margin: 0 0 5px; font-size: 19.5px; font-weight: bold; color: #26130a; }
+    .brand-sub { margin: 0; font-size: 11.5px; color: #6f5640; }
 
-    .badges-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 7px;
-      margin-bottom: 12px;
-    }
+    .badges-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-bottom: 12px; }
     .badge-box {
-      background: #fffdf9;
-      border: 1px solid #e7d4b8;
-      border-top: 3px solid #c9731b;
-      border-radius: 14px;
-      padding: 8px 6px;
-      text-align: center;
-      font-size: 10.8px;
-      font-weight: bold;
-      color: #2b1409;
-      box-shadow: 0 4px 12px rgba(43, 20, 9, 0.04);
+      background: #fffdf9; border: 1px solid #e7d4b8; border-top: 3px solid #c9731b;
+      border-radius: 14px; padding: 8px 6px; text-align: center;
+      font-size: 10.8px; font-weight: bold; color: #2b1409;
     }
     .badges-3 .badge-box:nth-child(2) { border-top-color: #2f6f4e; }
     .badges-3 .badge-box:nth-child(3) { border-top-color: #9a5216; }
 
-    .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 9px;
-      margin-bottom: 12px;
-    }
+    .cat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-bottom: 12px; }
     .cat-card {
-      display: block;
-      text-decoration: none;
-      background: #fffdf9;
-      border: 1px solid #e7d4b8;
-      border-radius: 18px;
-      padding: 13px 11px;
-      text-align: right;
-      color: #26130a;
-      box-shadow: 0 5px 14px rgba(43, 20, 9, 0.05);
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      display: block; text-decoration: none; background: #fffdf9;
+      border: 1px solid #e7d4b8; border-radius: 18px; padding: 13px 11px;
+      text-align: right; color: #26130a; box-shadow: 0 5px 14px rgba(43, 20, 9, 0.05);
     }
     .cat-card::before {
-      content: "";
-      display: block;
-      width: 28px;
-      height: 4px;
-      border-radius: 999px;
-      margin-bottom: 7px;
-      background: #c9731b;
+      content: ""; display: block; width: 28px; height: 4px; border-radius: 999px;
+      margin-bottom: 7px; background: #c9731b;
     }
     .cat-card:nth-child(2)::before { background: #2e7d54; }
     .cat-card:nth-child(3)::before { background: #d49b27; }
     .cat-card:nth-child(4)::before { background: #9b3b1e; }
-    .cat-card:active {
-      transform: translateY(1px) scale(0.99);
-      border-color: #c9731b;
-      box-shadow: 0 2px 8px rgba(43, 20, 9, 0.08);
-    }
-    .cat-card strong {
-      display: block;
-      font-size: 12.5px;
-      margin-bottom: 3px;
-      color: #26130a;
-    }
-    .cat-card span {
-      display: block;
-      font-size: 10.5px;
-      color: #6f5845;
-      line-height: 1.5;
-    }
+    .cat-card strong { display: block; font-size: 12.5px; margin-bottom: 3px; }
+    .cat-card span { display: block; font-size: 10.5px; color: #6f5845; }
 
     .quick-order-box {
-      background: linear-gradient(135deg, #261108 0%, #431f0e 100%);
-      color: #ffffff;
-      border: 1px solid #5c2e16;
-      border-radius: 20px;
-      padding: 15px 14px;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 8px 20px rgba(38, 17, 8, 0.16);
+      background: linear-gradient(135deg, #261108 0%, #431f0e 100%); color: #fff;
+      border: 1px solid #5c2e16; border-radius: 20px; padding: 15px 14px;
+      margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .quick-info { flex: 1 1 auto; min-width: 0; text-align: right; }
-    .quick-info strong {
-      display: block;
-      font-size: 12.8px;
-      margin-bottom: 4px;
-      color: #ffedd5;
+    .quick-info strong { display: block; font-size: 12.8px; margin-bottom: 4px; color: #ffedd5; }
+    .quick-info p { margin: 0; font-size: 11px; color: #f4e2ca; }
+    .quick-btns { display: flex; flex-direction: column; gap: 6px; min-width: 96px; }
+    .q-add-btn, .q-bale-btn {
+      border: 0; border-radius: 11px; padding: 8px 11px; font-weight: bold;
+      font-size: 11px; cursor: pointer; font-family: Tahoma, sans-serif;
+      text-decoration: none; text-align: center; color: #fff; white-space: nowrap;
     }
-    .quick-info p {
-      margin: 0;
-      font-size: 11px;
-      color: #f4e2ca;
-      line-height: 1.55;
-    }
-    .quick-btns {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 0 0 auto;
-      min-width: 96px;
-    }
-    .q-add-btn {
-      border: 0;
-      background: linear-gradient(180deg, #e08216 0%, #c86908 100%);
-      color: #fff;
-      border-radius: 11px;
-      padding: 8px 11px;
-      font-weight: bold;
-      font-size: 11px;
-      cursor: pointer;
-      font-family: Tahoma, sans-serif;
-      white-space: nowrap;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
-      transition: background 0.18s ease, transform 0.12s ease;
-    }
-    .q-add-btn:active { transform: scale(0.97); }
-    .q-add-btn.added { background: #15803d; }
-    .q-bale-btn {
-      text-decoration: none;
-      text-align: center;
-      background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
-      color: #fff;
-      border-radius: 11px;
-      padding: 8px 11px;
-      font-weight: bold;
-      font-size: 11px;
-      white-space: nowrap;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
-    }
+    .q-add-btn { background: linear-gradient(180deg, #e08216 0%, #c86908 100%); }
+    .q-bale-btn { background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%); }
 
-    .util-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .util-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
     .util-btn {
-      width: 100%;
-      background: #fffdf9;
-      border: 1px solid #e2c9a6;
-      border-radius: 15px;
-      padding: 10px 8px;
-      font-size: 11.5px;
-      font-weight: bold;
-      color: #2b1409;
-      cursor: pointer;
-      font-family: Tahoma, sans-serif;
-      box-shadow: 0 3px 10px rgba(43, 20, 9, 0.04);
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-    .util-btn:active {
-      background: #faf1e3;
-      border-color: #c9731b;
+      width: 100%; background: #fffdf9; border: 1px solid #e2c9a6; border-radius: 15px;
+      padding: 10px 8px; font-size: 11.5px; font-weight: bold; color: #2b1409;
+      cursor: pointer; font-family: Tahoma, sans-serif;
     }
 
-    .hours-box {
-      background: #fffdf9;
-      border: 1px solid #e7d4b8;
-      border-radius: 18px;
-      padding: 12px;
-      margin-bottom: 12px;
-      box-shadow: 0 5px 14px rgba(43, 20, 9, 0.04);
+    .hours-box, .acc-box, .footer-addr {
+      background: #fffdf9; border: 1px solid #e7d4b8; border-radius: 18px;
+      padding: 12px; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(43, 20, 9, 0.04);
     }
-    .hours-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 7px;
-      font-size: 12px;
-    }
+    .hours-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; font-size: 12px; }
     .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 11px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: bold;
-      background: #fef2f2;
-      color: #991b1b;
-      border: 1px solid #fecaca;
+      display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px;
+      border-radius: 999px; font-size: 10.5px; font-weight: bold;
+      background: #fef2f2; color: #991b1b; border: 1px solid #fecaca;
     }
-    .status-pill.open {
-      background: #eaf8ee;
-      color: #166534;
-      border-color: #a7e3b9;
-    }
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #dc2626;
-      flex-shrink: 0;
-      animation: pulseLampRed 1.1s ease-in-out infinite;
-    }
-    .status-pill.open .status-dot {
-      background: #16a34a;
-      animation: pulseLampGreen 1.1s ease-in-out infinite;
-    }
-    @keyframes pulseLampRed {
-      0%, 100% {
-        opacity: 1;
-        transform: scale(1);
-        box-shadow: 0 0 6px 1px rgba(220, 38, 38, 0.75);
-      }
-      50% {
-        opacity: 0.35;
-        transform: scale(0.82);
-        box-shadow: 0 0 2px 0 rgba(220, 38, 38, 0.2);
-      }
-    }
-    @keyframes pulseLampGreen {
-      0%, 100% {
-        opacity: 1;
-        transform: scale(1);
-        box-shadow: 0 0 7px 1px rgba(22, 163, 74, 0.85);
-      }
-      50% {
-        opacity: 0.35;
-        transform: scale(0.82);
-        box-shadow: 0 0 2px 0 rgba(22, 163, 74, 0.2);
-      }
-    }
-    .hours-lines {
-      font-size: 11px;
-      color: #4a3728;
-      text-align: center;
-      line-height: 1.55;
-    }
+    .status-pill.open { background: #eaf8ee; color: #166534; border-color: #a7e3b9; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #dc2626; }
+    .status-pill.open .status-dot { background: #16a34a; }
+    .hours-lines { font-size: 11px; color: #4a3728; text-align: center; }
     .hours-note {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 5px;
-      width: 100%;
-      background: #faf3e8;
-      border: 1px solid #e7d4b8;
-      border-radius: 12px;
-      padding: 7px 10px;
-      font-size: 11px;
-      text-align: center;
-      color: #5c422c;
-      margin-top: 8px;
-      font-weight: bold;
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      background: #faf3e8; border: 1px solid #e7d4b8; border-radius: 12px;
+      padding: 7px 10px; font-size: 11px; color: #5c422c; margin-top: 8px; font-weight: bold;
     }
-    .timer-digits {
-      direction: ltr;
-      unicode-bidi: isolate;
-      display: inline-block;
-      font-family: Tahoma, monospace;
-      font-size: 11.5px;
-      font-weight: bold;
-      color: #26130a;
-    }
+    .timer-digits { direction: ltr; unicode-bidi: isolate; font-family: Tahoma, monospace; }
 
-    .acc-box {
-      background: #fffdf9;
-      border: 1px solid #e7d4b8;
-      border-radius: 18px;
-      padding: 11px 13px;
-      margin-bottom: 10px;
-      box-shadow: 0 4px 12px rgba(43, 20, 9, 0.04);
-    }
     .acc-trigger {
-      display: block;
-      width: 100%;
-      background: transparent;
-      border: 0;
-      outline: none !important;
-      box-shadow: none !important;
-      padding: 2px 0;
-      cursor: pointer;
-      font-weight: bold;
-      font-size: 12px;
-      color: #26130a;
-      font-family: Tahoma, sans-serif;
-      text-align: right;
-      -webkit-tap-highlight-color: transparent;
+      width: 100%; background: transparent; border: 0; padding: 2px 0;
+      cursor: pointer; font-weight: bold; font-size: 12px; color: #26130a;
+      font-family: Tahoma, sans-serif; text-align: right;
     }
-    .acc-trigger:focus,
-    .acc-trigger:focus-visible,
-    .acc-trigger:active {
-      outline: none !important;
-      box-shadow: none !important;
-      background: transparent !important;
-    }
-    .acc-trigger-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      width: 100%;
-    }
-    .acc-title {
-      flex: 1;
-      min-width: 0;
-      text-align: right;
-      overflow-wrap: break-word;
-    }
-    .acc-arrow {
-      flex-shrink: 0;
-      font-size: 11px;
-      color: #8a643d;
-      line-height: 1;
-    }
-    .acc-panel {
-      display: none;
-      padding-top: 10px;
-      font-size: 11.5px;
-      color: #5c4636;
-    }
-    .acc-box.is-open .acc-panel {
-      display: block;
-    }
-    .acc-btn-row {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-    .acc-btn-row-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
-      margin-top: 8px;
-    }
+    .acc-trigger-inner { display: flex; align-items: center; justify-content: space-between; }
+    .acc-panel { display: none; padding-top: 10px; font-size: 11.5px; color: #5c4636; }
+    .acc-box.is-open .acc-panel { display: block; }
+    .acc-btn-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px; }
+    .acc-btn-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
     .acc-action-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      text-decoration: none;
-      background: #faf3e8;
-      border: 1px solid #dfc39c;
-      color: #26130a;
-      border-radius: 11px;
-      padding: 8px 6px;
-      font-size: 11px;
-      font-weight: bold;
-      cursor: pointer;
-      font-family: Tahoma, sans-serif;
+      display: flex; align-items: center; justify-content: center; text-decoration: none;
+      background: #faf3e8; border: 1px solid #dfc39c; color: #26130a;
+      border-radius: 11px; padding: 8px 6px; font-size: 11px; font-weight: bold;
     }
-    .acc-action-btn.primary {
-      background: #2b1409;
-      border-color: #2b1409;
-      color: #ffffff;
-    }
-    .acc-action-btn.bale {
-      background: #0284c7;
-      border-color: #0284c7;
-      color: #ffffff;
-    }
-    .acc-action-btn.call {
-      background: #15803d;
-      border-color: #15803d;
-      color: #ffffff;
-    }
-    .contact-info-line {
-      background: #faf3e8;
-      border: 1px solid #e7d4b8;
-      border-radius: 11px;
-      padding: 7px 10px;
-      margin-bottom: 6px;
-      font-size: 11px;
-      text-align: right;
-    }
+    .acc-action-btn.primary { background: #2b1409; border-color: #2b1409; color: #fff; }
+    .acc-action-btn.bale { background: #0284c7; border-color: #0284c7; color: #fff; }
+    .acc-action-btn.call { background: #15803d; border-color: #15803d; color: #fff; }
+    .contact-info-line { background: #faf3e8; border: 1px solid #e7d4b8; border-radius: 11px; padding: 7px 10px; font-size: 11px; }
 
-    .footer-addr {
-      background: linear-gradient(180deg, #fffdf9 0%, #fcf5ea 100%);
-      border: 1px solid #e7d4b8;
-      border-radius: 18px;
-      padding: 15px 12px;
-      text-align: center;
-      font-size: 11.5px;
-      color: #4a3728;
-      box-shadow: 0 5px 14px rgba(43, 20, 9, 0.04);
-    }
-    .footer-addr strong {
-      display: block;
-      color: #26130a;
-      margin-bottom: 4px;
-    }
-    .footer-sub {
-      font-size: 11px;
-      color: #6b5848;
-      margin-bottom: 10px;
-    }
+    .footer-addr { text-align: center; font-size: 11.5px; color: #4a3728; }
+    .footer-addr strong { display: block; color: #26130a; margin-bottom: 4px; }
+    .footer-sub { font-size: 11px; color: #6b5848; margin-bottom: 10px; }
     .copy-addr-btn {
-      display: inline-block;
-      background: #fffdf9;
-      border: 1px solid #d9bc92;
-      color: #2b1409;
-      border-radius: 11px;
-      padding: 7px 18px;
-      font-size: 11px;
-      font-weight: bold;
-      cursor: pointer;
-      font-family: Tahoma, sans-serif;
+      background: #fffdf9; border: 1px solid #d9bc92; color: #2b1409;
+      border-radius: 11px; padding: 7px 18px; font-size: 11px; font-weight: bold; cursor: pointer;
     }
 
     .bottom-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(255, 253, 249, 0.96);
-      backdrop-filter: blur(8px);
-      border-top: 1px solid #e2cbb0;
-      padding: 8px;
-      z-index: 4000;
-      direction: rtl;
-      box-shadow: 0 -6px 18px rgba(38, 19, 10, 0.07);
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(255, 253, 249, 0.96); backdrop-filter: blur(8px);
+      border-top: 1px solid #e2cbb0; padding: 8px; z-index: 4000;
     }
-    .bottom-bar-inner {
-      max-width: 560px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr 1.35fr;
-      gap: 6px;
-    }
+    .bottom-bar-inner { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1.35fr; gap: 6px; }
     .bar-call, .bar-bale, .bar-invoice {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      min-height: 38px;
-      border-radius: 12px;
-      padding: 8px 6px;
-      font-weight: bold;
-      font-size: 11.5px;
-      text-decoration: none;
-      border: 0;
-      color: #ffffff;
-      font-family: Tahoma, sans-serif;
-      cursor: pointer;
-      white-space: nowrap;
+      display: flex; align-items: center; justify-content: center; min-height: 38px;
+      border-radius: 12px; padding: 8px 6px; font-weight: bold; font-size: 11.5px;
+      text-decoration: none; border: 0; color: #fff; cursor: pointer;
     }
     .bar-call { background: linear-gradient(180deg, #16a34a 0%, #15803d 100%); }
     .bar-bale { background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%); }
     .bar-invoice { background: linear-gradient(180deg, #d97706 0%, #b45309 100%); }
+
+    /* مودال بزرگ‌نمایی QR */
+    .qr-modal-backdrop {
+      position: fixed; inset: 0; background: rgba(24, 11, 5, 0.65);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 6000;
+    }
+    .qr-modal-backdrop.open { display: flex; }
+    .qr-modal-card {
+      width: 100%; max-width: 340px; background: #fffdf9; border: 1px solid #e3c89e;
+      border-radius: 22px; padding: 18px; text-align: center; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+    }
+    .qr-modal-canvas { width: 220px; height: 220px; margin: 10px auto; display: block; border-radius: 14px; border: 1px solid #ead9c1; background: #fff; }
+    .qr-modal-url { font-size: 10.5px; color: #6f5640; direction: ltr; word-break: break-all; margin-bottom: 12px; }
+    .qr-modal-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .qr-modal-btn {
+      border: 0; border-radius: 11px; padding: 9px 14px; font-weight: bold; font-size: 11.5px;
+      cursor: pointer; font-family: Tahoma, sans-serif; text-decoration: none;
+    }
+    .qr-modal-dl { background: #d97706; color: #fff; }
+    .qr-modal-close { background: #2b1409; color: #ffedd5; }
   </style>
 </head>
 <body>
@@ -592,24 +242,20 @@
     <header class="hero-card">
       <div class="hero-top-row">
         <div class="logo-circle">
-          <img
-            src="./1760785858698.jpg"
-            alt="لوگوی کلبه چای و قهوه سیمرغ"
+          <img src="./1760785858698.jpg" alt="لوگوی کلبه چای و قهوه سیمرغ"
             onload="var fb=document.getElementById('idxLogoFb');if(fb)fb.style.display='none';"
-            onerror="this.style.display='none';var fb=document.getElementById('idxLogoFb');if(fb)fb.style.display='block';"
-          />
+            onerror="this.style.display='none';var fb=document.getElementById('idxLogoFb');if(fb)fb.style.display='block';" />
           <span id="idxLogoFb">SIMORGH</span>
         </div>
 
-        <div class="hero-qr-mini" id="simorghHomeQrBox" aria-label="QR کد ورود به صفحه اول">
-          <canvas id="simorghHomeQrCanvas" class="hero-qr-canvas" width="320" height="320"></canvas>
+        <div class="hero-qr-mini" aria-label="QR کد ورود به صفحه اول">
+          <canvas id="simorghHomeQrCanvas" class="hero-qr-canvas" width="320" height="320" title="برای بزرگ‌نمایی لمس کنید"></canvas>
           <div class="hero-qr-btns">
-            <button type="button" id="simorghHomeQrDownload" class="hero-qr-dl-btn">دانلود QR</button>
-            <a href="./qr.html" class="hero-qr-link-btn">بزرگ</a>
+            <button type="button" id="simorghQrZoomBtn" class="hero-qr-zoom-btn">بزرگ‌نمایی</button>
+            <a href="./qr.html" class="hero-qr-link-btn">صفحه QR</a>
           </div>
         </div>
       </div>
-
       <h1 class="brand-title">کلبه چای و قهوه سیمرغ</h1>
       <p class="brand-sub">عطر اصیل قهوه تازه رست و چای منتخب در تهرانپارس</p>
     </header>
@@ -621,22 +267,10 @@
     </section>
 
     <nav class="cat-grid" aria-label="دسته‌بندی محصولات">
-      <a class="cat-card" href="./coffee.html">
-        <strong>بار قهوه و دان</strong>
-        <span>تک‌خاستگاه، ترکیبی و کاکائو فله</span>
-      </a>
-      <a class="cat-card" href="./tea.html">
-        <strong>چای و دمنوش</strong>
-        <span>اصیل و معطر</span>
-      </a>
-      <a class="cat-card" href="./souvenirs.html">
-        <strong>سوغاتی و شیرین‌کام</strong>
-        <span>نبات، قند، حلوا ارده و ارده</span>
-      </a>
-      <a class="cat-card" href="./spices.html">
-        <strong>چاشنی و معطرکننده</strong>
-        <span>هل سبز، چوب دارچین و گل محمدی</span>
-      </a>
+      <a class="cat-card" href="./coffee.html"><strong>بار قهوه و دان</strong><span>تک‌خاستگاه، ترکیبی و فله</span></a>
+      <a class="cat-card" href="./tea.html"><strong>چای و دمنوش</strong><span>اصیل و معطر</span></a>
+      <a class="cat-card" href="./souvenirs.html"><strong>سوغاتی و شیرین‌کام</strong><span>نبات، قند، حلوا ارده و ارده</span></a>
+      <a class="cat-card" href="./spices.html"><strong>چاشنی و معطرکننده</strong><span>هل سبز، چوب دارچین و گل محمدی</span></a>
     </nav>
 
     <section class="quick-order-box">
@@ -645,7 +279,7 @@
         <p>مورد «مشاوره و انتخاب قهوه سیمرغ» را به فاکتور اضافه کنید یا در بله راهنمایی بگیرید.</p>
       </div>
       <div class="quick-btns">
-        <button type="button" class="q-add-btn" id="quickAddConsultBtn" data-add-invoice data-item-id="quick-consult-coffee" data-item-name="مشاوره و انتخاب قهوه سیمرغ">+ به فاکتور</button>
+        <button type="button" class="q-add-btn" data-add-invoice data-item-id="quick-consult-coffee" data-item-name="مشاوره و انتخاب قهوه سیمرغ">+ به فاکتور</button>
         <a class="q-bale-btn" id="quickConsultBaleLink" href="https://ble.ir/simorgh_coffee" target="_blank" rel="noopener noreferrer">مشاوره بله</a>
       </div>
     </section>
@@ -658,23 +292,15 @@
     <section class="hours-box">
       <div class="hours-top">
         <strong>ساعت کاری فروشگاه</strong>
-        <span id="storeStatusBadge" class="status-pill">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span id="storeStatusText">بررسی وضعیت...</span>
-        </span>
+        <span id="storeStatusBadge" class="status-pill"><span class="status-dot"></span><span id="storeStatusText">بررسی وضعیت...</span></span>
       </div>
-      <div class="hours-lines">
-        <div>شنبه تا پنجشنبه: <span class="ltr-pin">08:00</span> الی <span class="ltr-pin">22:00</span> • جمعه‌ها: <span class="ltr-pin">08:00</span> الی <span class="ltr-pin">13:00</span></div>
-      </div>
+      <div class="hours-lines">شنبه تا پنجشنبه: <span class="ltr-pin">08:00</span> الی <span class="ltr-pin">22:00</span> • جمعه‌ها: <span class="ltr-pin">08:00</span> الی <span class="ltr-pin">13:00</span></div>
       <div id="storeCountdown" class="hours-note">در حال محاسبه زمان...</div>
     </section>
 
     <div class="acc-box" id="accSocial">
       <button type="button" class="acc-trigger" aria-expanded="false" aria-controls="panelSocial">
-        <span class="acc-trigger-inner">
-          <span class="acc-title">شبکه‌های اجتماعی و پیام‌رسان</span>
-          <span class="acc-arrow" aria-hidden="true">▾</span>
-        </span>
+        <span class="acc-trigger-inner"><span>شبکه‌های اجتماعی و پیام‌رسان</span><span class="acc-arrow">▾</span></span>
       </button>
       <div class="acc-panel" id="panelSocial">
         <div class="acc-btn-row">
@@ -682,16 +308,13 @@
           <a class="acc-action-btn primary" href="https://instagram.com/simorgh_coffee" target="_blank" rel="noopener noreferrer">اینستاگرام</a>
           <a class="acc-action-btn" href="https://www.aparat.com/simorgh_coffee" target="_blank" rel="noopener noreferrer">آپارات</a>
         </div>
-        <div class="contact-info-line">شناسه رسمی در بله، اینستاگرام و آپارات: <span class="ltr-pin">@simorgh_coffee</span></div>
+        <div class="contact-info-line">شناسه رسمی: <span class="ltr-pin">@simorgh_coffee</span></div>
       </div>
     </div>
 
     <div class="acc-box" id="accContact">
       <button type="button" class="acc-trigger" aria-expanded="false" aria-controls="panelContact">
-        <span class="acc-trigger-inner">
-          <span class="acc-title">تماس با ما و راه‌های ارتباطی</span>
-          <span class="acc-arrow" aria-hidden="true">▾</span>
-        </span>
+        <span class="acc-trigger-inner"><span>تماس با ما و راه‌های ارتباطی</span><span class="acc-arrow">▾</span></span>
       </button>
       <div class="acc-panel" id="panelContact">
         <div class="contact-info-line">نشانی: تهران، تهرانپارس، خیابان جشنواره، روبروی بهزیستی، پلاک ۴۸</div>
@@ -709,6 +332,18 @@
     </footer>
   </div>
 
+  <div class="qr-modal-backdrop" id="simorghQrModal" role="dialog" aria-modal="true" aria-label="بزرگ‌نمایی QR کد">
+    <div class="qr-modal-card">
+      <strong>QR کد ورود به صفحه اول سیمرغ</strong>
+      <canvas id="simorghQrModalCanvas" class="qr-modal-canvas" width="440" height="440"></canvas>
+      <div class="qr-modal-url">https://hoomamirs-ctrl.github.io/simorgh-blog/index.html</div>
+      <div class="qr-modal-actions">
+        <button type="button" id="simorghQrModalDownload" class="qr-modal-btn qr-modal-dl">دانلود PNG</button>
+        <button type="button" id="simorghQrModalClose" class="qr-modal-btn qr-modal-close">بستن</button>
+      </div>
+    </div>
+  </div>
+
   <nav class="bottom-bar" aria-label="دسترسی سریع">
     <div class="bottom-bar-inner">
       <a class="bar-call" href="tel:02177341312">تماس</a>
@@ -719,364 +354,212 @@
 
   <script>
     (function () {
+      var TARGET_URL = "https://hoomamirs-ctrl.github.io/simorgh-blog/index.html";
+
       function initAccordions() {
-        try {
-          var triggers = document.querySelectorAll(".acc-trigger");
-          for (var i = 0; i < triggers.length; i++) {
-            triggers[i].addEventListener("click", function (ev) {
-              ev.preventDefault();
-              var box = this.closest ? this.closest(".acc-box") : this.parentElement;
-              if (!box) return;
-              var willOpen = !box.classList.contains("is-open");
-              box.classList.toggle("is-open", willOpen);
-              this.setAttribute("aria-expanded", willOpen ? "true" : "false");
-              var arrow = this.querySelector(".acc-arrow");
-              if (arrow) arrow.textContent = willOpen ? "▴" : "▾";
-              var btn = this;
-              setTimeout(function () {
-                if (btn && typeof btn.blur === "function") btn.blur();
-              }, 0);
-            });
-          }
-        } catch (e) {}
+        document.querySelectorAll(".acc-trigger").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var box = btn.closest(".acc-box");
+            if (!box) return;
+            var open = !box.classList.contains("is-open");
+            box.classList.toggle("is-open", open);
+            btn.setAttribute("aria-expanded", open ? "true" : "false");
+            var arr = btn.querySelector(".acc-arrow");
+            if (arr) arr.textContent = open ? "▴" : "▾";
+          });
+        });
       }
 
-      function pad2(n) {
-        return n < 10 ? "0" + n : String(n);
-      }
-
-      function formatHms(totalSeconds) {
-        if (totalSeconds < 0) totalSeconds = 0;
-        var h = Math.floor(totalSeconds / 3600);
-        var m = Math.floor((totalSeconds % 3600) / 60);
-        var s = totalSeconds % 60;
-        return '<span class="timer-digits">' + pad2(h) + ":" + pad2(m) + ":" + pad2(s) + "</span>";
+      function pad2(n) { return n < 10 ? "0" + n : String(n); }
+      function formatHms(sec) {
+        sec = Math.max(0, sec);
+        return '<span class="timer-digits">' + pad2(Math.floor(sec / 3600)) + ":" + pad2(Math.floor((sec % 3600) / 60)) + ":" + pad2(sec % 60) + "</span>";
       }
 
       function renderStoreStatus() {
-        try {
-          var badge = document.getElementById("storeStatusBadge");
-          var statusText = document.getElementById("storeStatusText");
-          var countdownEl = document.getElementById("storeCountdown");
-          if (!badge || !statusText) return;
-
-          var now = new Date();
-          var day = now.getDay();
-          var secNow = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
-
-          var openSec = 8 * 3600;
-          var closeSec = (day === 5) ? (13 * 3600) : (22 * 3600);
-          var isOpen = secNow >= openSec && secNow <= closeSec;
-
-          statusText.textContent = isOpen ? "باز است" : "بسته است";
-          badge.classList.toggle("open", isOpen);
-
-          if (!countdownEl) return;
-
-          if (isOpen) {
-            countdownEl.innerHTML = "<span>پایان کار امروز در:</span>" + formatHms(closeSec - secNow);
-          } else if (secNow < openSec) {
-            countdownEl.innerHTML = "<span>باز شدن امروز (08:00) در:</span>" + formatHms(openSec - secNow);
-          } else {
-            var remToday = (24 * 3600) - secNow;
-            countdownEl.innerHTML = "<span>شروع به کار فردا (08:00) در:</span>" + formatHms(remToday + openSec);
-          }
-        } catch (e) {}
+        var badge = document.getElementById("storeStatusBadge");
+        var txt = document.getElementById("storeStatusText");
+        var cd = document.getElementById("storeCountdown");
+        if (!badge || !txt) return;
+        var now = new Date();
+        var secNow = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+        var openSec = 8 * 3600;
+        var closeSec = (now.getDay() === 5) ? 13 * 3600 : 22 * 3600;
+        var isOpen = secNow >= openSec && secNow <= closeSec;
+        txt.textContent = isOpen ? "باز است" : "بسته است";
+        badge.classList.toggle("open", isOpen);
+        if (!cd) return;
+        if (isOpen) cd.innerHTML = "<span>پایان کار امروز در:</span>" + formatHms(closeSec - secNow);
+        else if (secNow < openSec) cd.innerHTML = "<span>باز شدن امروز (08:00) در:</span>" + formatHms(openSec - secNow);
+        else cd.innerHTML = "<span>شروع به کار فردا (08:00) در:</span>" + formatHms((86400 - secNow) + openSec);
       }
 
-      function initCopyAddress() {
-        try {
-          var copyAddrBtn = document.getElementById("copyAddressBtn");
-          if (!copyAddrBtn) return;
-          copyAddrBtn.addEventListener("click", function () {
-            var addrText = "تهران، تهرانپارس، خیابان جشنواره، روبروی بهزیستی، پلاک ۴۸";
-            try {
-              var ta = document.createElement("textarea");
-              ta.value = addrText;
-              ta.style.position = "fixed";
-              ta.style.opacity = "0";
-              document.body.appendChild(ta);
-              ta.select();
-              document.execCommand("copy");
-              document.body.removeChild(ta);
-            } catch (e) {}
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(addrText).catch(function () {});
+      function buildQrMatrix(text) {
+        var EXP = new Array(256), LOG = new Array(256), x = 1;
+        for (var i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+        for (var j = 255; j < 512; j++) EXP[j] = EXP[j - 255];
+        function gfMul(a, b) { return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
+        function rsEncode(data, ecLen) {
+          var poly = [1];
+          for (var i = 0; i < ecLen; i++) {
+            var next = new Array(poly.length + 1).fill(0);
+            for (var j = 0; j < poly.length; j++) { next[j] ^= poly[j]; next[j + 1] ^= gfMul(poly[j], EXP[i]); }
+            poly = next;
+          }
+          var buf = data.slice().concat(new Array(ecLen).fill(0));
+          for (var r = 0; r < data.length; r++) {
+            var f = buf[r];
+            if (f !== 0) for (var k = 0; k < poly.length; k++) buf[r + k] ^= gfMul(poly[k], f);
+          }
+          return buf.slice(data.length);
+        }
+        var bytes = Array.from(new TextEncoder().encode(text));
+        var SPECS = [null, [1, 26, 7], [2, 44, 10], [3, 70, 15], [4, 100, 20], [5, 134, 26], [6, 172, 36]];
+        var version = 1;
+        for (var v = 1; v <= 6; v++) {
+          if (bytes.length <= Math.floor(((SPECS[v][1] - SPECS[v][2]) * 8 - 12) / 8)) { version = v; break; }
+        }
+        var spec = SPECS[version], dataCap = spec[1] - spec[2], bits = [];
+        function pushBits(val, len) { for (var b = len - 1; b >= 0; b--) bits.push((val >> b) & 1); }
+        pushBits(4, 4); pushBits(bytes.length, 8);
+        bytes.forEach(function (by) { pushBits(by, 8); });
+        var term = Math.min(4, dataCap * 8 - bits.length);
+        if (term > 0) pushBits(0, term);
+        while (bits.length % 8 !== 0) bits.push(0);
+        var dataCw = [];
+        for (var i = 0; i < bits.length; i += 8) {
+          var val = 0; for (var n = 0; n < 8; n++) val = (val << 1) | bits[i + n];
+          dataCw.push(val);
+        }
+        var toggle = 0;
+        while (dataCw.length < dataCap) { dataCw.push(toggle === 0 ? 0xec : 0x11); toggle ^= 1; }
+        var cw = dataCw.concat(rsEncode(dataCw, spec[2]));
+        var size = version * 4 + 17;
+        var grid = Array.from({ length: size }, function () { return new Array(size).fill(null); });
+        var reserved = Array.from({ length: size }, function () { return new Array(size).fill(false); });
+        function put(r, c, d, res) { if (r >= 0 && c >= 0 && r < size && c < size) { grid[r][c] = d ? 1 : 0; if (res) reserved[r][c] = true; } }
+        function drawFinder(tr, lc) {
+          for (var r = -1; r <= 7; r++) for (var c = -1; c <= 7; c++) {
+            put(tr + r, lc + c, (r === 0 || r === 6 || c === 0 || c === 6) || (r >= 2 && r <= 4 && c >= 2 && c <= 4), true);
+          }
+        }
+        drawFinder(0, 0); drawFinder(0, size - 7); drawFinder(size - 7, 0);
+        var ALIGN = { 2: [6, 18], 3: [6, 22], 4: [6, 26], 5: [6, 30], 6: [6, 34] };
+        if (ALIGN[version]) {
+          ALIGN[version].forEach(function (cr) { ALIGN[version].forEach(function (cc) {
+            if (reserved[cr][cc]) return;
+            for (var dr = -2; dr <= 2; dr++) for (var dc = -2; dc <= 2; dc++) {
+              put(cr + dr, cc + dc, Math.abs(dr) === 2 || Math.abs(dc) === 2 || (!dr && !dc), true);
             }
-            copyAddrBtn.textContent = "آدرس کپی شد ✓";
-            setTimeout(function () { copyAddrBtn.textContent = "کپی آدرس فروشگاه"; }, 1800);
+          }); });
+        }
+        for (var t = 8; t < size - 8; t++) { put(6, t, t % 2 === 0, true); put(t, 6, t % 2 === 0, true); }
+        put(size - 8, 8, true, true);
+        for (var k = 0; k < 9; k++) { reserved[8][k] = true; reserved[k][8] = true; }
+        for (var m = 0; m < 8; m++) { reserved[8][size - 1 - m] = true; reserved[size - 1 - m][8] = true; }
+        var stream = []; cw.forEach(function (cwi) { for (var b = 7; b >= 0; b--) stream.push((cwi >> b) & 1); });
+        var sIdx = 0, up = true;
+        for (var col = size - 1; col >= 1; col -= 2) {
+          if (col === 6) col = 5;
+          for (var step = 0; step < size; step++) {
+            var row = up ? size - 1 - step : step;
+            for (var off = 0; off <= 1; off++) {
+              var c = col - off;
+              if (!reserved[row][c]) { grid[row][c] = sIdx < stream.length ? stream[sIdx] : 0; sIdx++; }
+            }
+          }
+          up = !up;
+        }
+        for (var r = 0; r < size; r++) for (var c = 0; c < size; c++) if (!reserved[r][c] && ((r + c) % 2 === 0)) grid[r][c] ^= 1;
+        var mask = [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0];
+        var f1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+        var f2 = [[size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],[8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]];
+        for (var i = 0; i < 15; i++) { grid[f1[i][0]][f1[i][1]] = mask[i]; grid[f2[i][0]][f2[i][1]] = mask[i]; }
+        return { grid: grid, size: size };
+      }
+
+      function drawQrToCanvas(canvas, mat) {
+        if (!canvas || !mat) return;
+        var ctx = canvas.getContext("2d");
+        var pad = Math.round(canvas.width * 0.07);
+        var cell = (canvas.width - pad * 2) / mat.size;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#241007";
+        for (var r = 0; r < mat.size; r++) for (var c = 0; c < mat.size; c++) {
+          if (mat.grid[r][c] === 1) ctx.fillRect(Math.floor(pad + c * cell), Math.floor(pad + r * cell), Math.ceil(cell), Math.ceil(cell));
+        }
+      }
+
+      function initQr() {
+        var mat = buildQrMatrix(TARGET_URL);
+        var miniCanvas = document.getElementById("simorghHomeQrCanvas");
+        var modalCanvas = document.getElementById("simorghQrModalCanvas");
+        var modal = document.getElementById("simorghQrModal");
+        drawQrToCanvas(miniCanvas, mat);
+        drawQrToCanvas(modalCanvas, mat);
+
+        function openModal() { if (modal) modal.classList.add("open"); }
+        if (miniCanvas) miniCanvas.addEventListener("click", openModal);
+        var zoomBtn = document.getElementById("simorghQrZoomBtn");
+        if (zoomBtn) zoomBtn.addEventListener("click", openModal);
+        var closeBtn = document.getElementById("simorghQrModalClose");
+        if (closeBtn) closeBtn.addEventListener("click", function () { modal.classList.remove("open"); });
+        if (modal) modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("open"); });
+        var dlBtn = document.getElementById("simorghQrModalDownload");
+        if (dlBtn && modalCanvas) {
+          dlBtn.addEventListener("click", function () {
+            var a = document.createElement("a");
+            a.download = "simorgh-first-page-qr.png";
+            a.href = modalCanvas.toDataURL("image/png");
+            a.click();
           });
-        } catch (e) {}
+        }
       }
 
-      function initHomeQr() {
-        try {
-          var TARGET_URL = "https://hoomamirs-ctrl.github.io/simorgh-blog/index.html";
-          var EXP = new Array(256);
-          var LOG = new Array(256);
-          var x = 1;
-          for (var i = 0; i < 255; i++) {
-            EXP[i] = x;
-            LOG[x] = i;
-            x <<= 1;
-            if (x & 0x100) x ^= 0x11d;
-          }
-          for (var j = 255; j < 512; j++) EXP[j] = EXP[j - 255];
-
-          function gfMul(a, b) {
-            return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
-          }
-
-          function rsEncode(data, ecLen) {
-            var poly = [1];
-            for (var i = 0; i < ecLen; i++) {
-              var next = new Array(poly.length + 1).fill(0);
-              for (var j = 0; j < poly.length; j++) {
-                next[j] ^= poly[j];
-                next[j + 1] ^= gfMul(poly[j], EXP[i]);
-              }
-              poly = next;
-            }
-            var buf = data.slice();
-            for (var z = 0; z < ecLen; z++) buf.push(0);
-            for (var r = 0; r < data.length; r++) {
-              var factor = buf[r];
-              if (factor !== 0) {
-                for (var k = 0; k < poly.length; k++) buf[r + k] ^= gfMul(poly[k], factor);
-              }
-            }
-            return buf.slice(data.length);
-          }
-
-          var SPECS = [null, [1, 26, 7], [2, 44, 10], [3, 70, 15], [4, 100, 20], [5, 134, 26], [6, 172, 36]];
-          var ALIGN = { 2: [6, 18], 3: [6, 22], 4: [6, 26], 5: [6, 30], 6: [6, 34] };
-          var FORMAT_MASK_0_L = [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0];
-
-          function toUtf8Bytes(str) {
-            if (typeof TextEncoder !== "undefined") return Array.from(new TextEncoder().encode(str));
-            var utf8 = unescape(encodeURIComponent(str));
-            var out = [];
-            for (var i = 0; i < utf8.length; i++) out.push(utf8.charCodeAt(i));
-            return out;
-          }
-
-          var bytes = toUtf8Bytes(TARGET_URL);
-          var version = null;
-          for (var v = 1; v <= 6; v++) {
-            var sp = SPECS[v];
-            var maxB = Math.floor(((sp[1] - sp[2]) * 8 - 12) / 8);
-            if (bytes.length <= maxB) { version = v; break; }
-          }
-          if (!version) return;
-
-          var spec = SPECS[version];
-          var dataCap = spec[1] - spec[2];
-          var bits = [];
-          function pushBits(val, len) {
-            for (var b = len - 1; b >= 0; b--) bits.push((val >> b) & 1);
-          }
-          pushBits(4, 4);
-          pushBits(bytes.length, 8);
-          for (var d = 0; d < bytes.length; d++) pushBits(bytes[d], 8);
-          var term = Math.min(4, dataCap * 8 - bits.length);
-          if (term > 0) pushBits(0, term);
-          while (bits.length % 8 !== 0) bits.push(0);
-
-          var dataCw = [];
-          for (var idx = 0; idx < bits.length; idx += 8) {
-            var val = 0;
-            for (var n = 0; n < 8; n++) val = (val << 1) | bits[idx + n];
-            dataCw.push(val);
-          }
-          var toggle = 0;
-          while (dataCw.length < dataCap) {
-            dataCw.push(toggle === 0 ? 0xec : 0x11);
-            toggle ^= 1;
-          }
-          var cw = dataCw.concat(rsEncode(dataCw, spec[2]));
-
-          var size = version * 4 + 17;
-          var grid = Array.from({ length: size }, function () { return new Array(size).fill(null); });
-          var reserved = Array.from({ length: size }, function () { return new Array(size).fill(false); });
-
-          function put(row, col, isDark, res) {
-            if (row < 0 || col < 0 || row >= size || col >= size) return;
-            grid[row][col] = isDark ? 1 : 0;
-            if (res) reserved[row][col] = true;
-          }
-
-          function drawFinder(tr, lc) {
-            for (var r = -1; r <= 7; r++) {
-              for (var c = -1; c <= 7; c++) {
-                var dark = (r === 0 || r === 6 || c === 0 || c === 6) || (r >= 2 && r <= 4 && c >= 2 && c <= 4);
-                put(tr + r, lc + c, dark, true);
-              }
-            }
-          }
-
-          drawFinder(0, 0);
-          drawFinder(0, size - 7);
-          drawFinder(size - 7, 0);
-
-          if (ALIGN[version]) {
-            var centers = ALIGN[version];
-            for (var ci = 0; ci < centers.length; ci++) {
-              for (var cj = 0; cj < centers.length; cj++) {
-                var cr = centers[ci], cc = centers[cj];
-                if (reserved[cr][cc]) continue;
-                for (var dr = -2; dr <= 2; dr++) {
-                  for (var dc = -2; dc <= 2; dc++) {
-                    put(cr + dr, cc + dc, Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0), true);
-                  }
-                }
-              }
-            }
-          }
-
-          for (var t = 8; t < size - 8; t++) {
-            put(6, t, t % 2 === 0, true);
-            put(t, 6, t % 2 === 0, true);
-          }
-          put(size - 8, 8, true, true);
-
-          for (var rk = 0; rk < 9; rk++) {
-            reserved[8][rk] = true;
-            reserved[rk][8] = true;
-          }
-          for (var rm = 0; rm < 8; rm++) {
-            reserved[8][size - 1 - rm] = true;
-            reserved[size - 1 - rm][8] = true;
-          }
-
-          var stream = [];
-          for (var cwi = 0; cwi < cw.length; cwi++) {
-            for (var bit = 7; bit >= 0; bit--) stream.push((cw[cwi] >> bit) & 1);
-          }
-
-          var sIdx = 0;
-          var upward = true;
-          for (var col = size - 1; col >= 1; col -= 2) {
-            if (col === 6) col = 5;
-            for (var step = 0; step < size; step++) {
-              var row = upward ? size - 1 - step : step;
-              for (var off = 0; off <= 1; off++) {
-                var c = col - off;
-                if (!reserved[row][c]) {
-                  grid[row][c] = sIdx < stream.length ? stream[sIdx] : 0;
-                  sIdx++;
-                }
-              }
-            }
-            upward = !upward;
-          }
-
-          for (var mr = 0; mr < size; mr++) {
-            for (var mc = 0; mc < size; mc++) {
-              if (!reserved[mr][mc] && ((mr + mc) % 2 === 0)) grid[mr][mc] ^= 1;
-            }
-          }
-
-          var f1 = [[8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8], [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]];
-          var f2 = [[size - 1, 8], [size - 2, 8], [size - 3, 8], [size - 4, 8], [size - 5, 8], [size - 6, 8], [size - 7, 8], [8, size - 8], [8, size - 7], [8, size - 6], [8, size - 5], [8, size - 4], [8, size - 3], [8, size - 2], [8, size - 1]];
-          for (var fi = 0; fi < 15; fi++) {
-            grid[f1[fi][0]][f1[fi][1]] = FORMAT_MASK_0_L[fi];
-            grid[f2[fi][0]][f2[fi][1]] = FORMAT_MASK_0_L[fi];
-          }
-
-          var canvas = document.getElementById("simorghHomeQrCanvas");
-          if (!canvas) return;
-          var ctx = canvas.getContext("2d");
-          var pad = 22;
-          var cell = (canvas.width - pad * 2) / size;
-
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-          ctx.fillStyle = "#241007";
-          for (var gr = 0; gr < size; gr++) {
-            for (var gc = 0; gc < size; gc++) {
-              if (grid[gr][gc] === 1) {
-                ctx.fillRect(Math.floor(pad + gc * cell), Math.floor(pad + gr * cell), Math.ceil(cell), Math.ceil(cell));
-              }
-            }
-          }
-
-          var dlBtn = document.getElementById("simorghHomeQrDownload");
-          if (dlBtn) {
-            dlBtn.addEventListener("click", function () {
-              var link = document.createElement("a");
-              link.download = "simorgh-first-page-qr.png";
-              link.href = canvas.toDataURL("image/png");
-              link.click();
-            });
-          }
-        } catch (e) {}
-      }
-
-      function initPageExtras() {
-        try {
-          var quickBaleLink = document.getElementById("quickConsultBaleLink");
-          if (quickBaleLink) {
-            var consultMsg = "سلام، برای انتخاب قهوه مناسب (نوع دان، میکس یا آسیاب) در کلبه چای و قهوه سیمرغ نیاز به مشاوره دارم.";
-            quickBaleLink.href = "https://ble.ir/simorgh_coffee?text=" + encodeURIComponent(consultMsg);
-          }
-
-          var shareBtn = document.getElementById("shareSiteBtn");
-          if (shareBtn) {
-            shareBtn.addEventListener("click", function () {
-              var shareData = {
-                title: "کلبه چای و قهوه سیمرغ",
-                text: "منو و سفارش آنلاین کلبه چای و قهوه سیمرغ (تهرانپارس)",
-                url: window.location.href
-              };
-              if (navigator.share) {
-                navigator.share(shareData).catch(function () {});
-              } else if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(window.location.href).catch(function () {});
-                shareBtn.textContent = "لینک کپی شد ✓";
-                setTimeout(function () { shareBtn.textContent = "اشتراک‌گذاری"; }, 1600);
-              }
-            });
-          }
-
-          var deferredPrompt = null;
-          window.addEventListener("beforeinstallprompt", function (e) {
-            e.preventDefault();
-            deferredPrompt = e;
+      function initExtras() {
+        var quickBale = document.getElementById("quickConsultBaleLink");
+        if (quickBale) {
+          quickBale.href = "https://ble.ir/simorgh_coffee?text=" + encodeURIComponent("سلام، برای انتخاب قهوه مناسب در کلبه چای و قهوه سیمرغ نیاز به مشاوره دارم.");
+        }
+        var copyBtn = document.getElementById("copyAddressBtn");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", function () {
+            var addr = "تهران، تهرانپارس، خیابان جشنواره، روبروی بهزیستی، پلاک ۴۸";
+            navigator.clipboard && navigator.clipboard.writeText && navigator.clipboard.writeText(addr).catch(function () {});
+            copyBtn.textContent = "آدرس کپی شد ✓";
+            setTimeout(function () { copyBtn.textContent = "کپی آدرس فروشگاه"; }, 1800);
           });
-
-          var installBtn = document.getElementById("installPwaBtn");
-          if (installBtn) {
-            installBtn.addEventListener("click", function () {
-              if (deferredPrompt && deferredPrompt.prompt) {
-                deferredPrompt.prompt();
-                deferredPrompt = null;
-              } else {
-                installBtn.textContent = "از منوی مرورگر نصب کنید";
-                setTimeout(function () { installBtn.textContent = "نصب روی گوشی"; }, 1800);
-              }
-            });
-          }
-        } catch (e) {}
+        }
+        var shareBtn = document.getElementById("shareSiteBtn");
+        if (shareBtn) {
+          shareBtn.addEventListener("click", function () {
+            if (navigator.share) navigator.share({ title: "کلبه چای و قهوه سیمرغ", url: location.href }).catch(function () {});
+            else if (navigator.clipboard) {
+              navigator.clipboard.writeText(location.href).catch(function () {});
+              shareBtn.textContent = "لینک کپی شد ✓";
+              setTimeout(function () { shareBtn.textContent = "اشتراک‌گذاری"; }, 1600);
+            }
+          });
+        }
+        var deferredPrompt = null;
+        window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredPrompt = e; });
+        var installBtn = document.getElementById("installPwaBtn");
+        if (installBtn) {
+          installBtn.addEventListener("click", function () {
+            if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
+            else { installBtn.textContent = "از منوی مرورگر نصب کنید"; setTimeout(function () { installBtn.textContent = "نصب روی گوشی"; }, 1800); }
+          });
+        }
       }
 
-      function startPageUi() {
-        initAccordions();
-        initCopyAddress();
-        initHomeQr();
-        initPageExtras();
-        renderStoreStatus();
-        setInterval(renderStoreStatus, 1000);
-      }
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", startPageUi);
-      } else {
-        startPageUi();
-      }
-      window.addEventListener("load", renderStoreStatus);
+      initAccordions();
+      initQr();
+      initExtras();
+      renderStoreStatus();
+      setInterval(renderStoreStatus, 1000);
     })();
   </script>
-
-  <script src="./simorgh-cart.js?v=20261128"></script>
+  <script src="./simorgh-cart.js?v=20261225"></script>
 </body>
 </html>
